@@ -158,7 +158,7 @@ Levez la main.
 
 ---
 
-## Montrez l'endroit précis
+## A. Montrez l'endroit précis
 
 <!-- Le vote a eu lieu à l'ouverture, sur l'écran projeté : on ne le relance pas ici, on révèle, un repère à la fois. -->
 
@@ -175,7 +175,7 @@ Levez la main.
 
 ---
 
-## Ce que la révélation montre, point par point
+## B. Ce que la révélation montre, point par point
 
 <!-- Le vote a eu lieu à l'ouverture, sur l'écran projeté. On ne le relance pas ici : on révèle, en montrant l'endroit précis. -->
 
@@ -198,7 +198,7 @@ Levez la main.
 
 ---
 
-## Entre ce que vous avez dit et l'écran affiché, un trou
+## A. Entre ce que vous avez dit et l'écran affiché, un trou
 
 | Ce que vous n'aviez pas dit | Ce que l'écran affiche | À qui la décision |
 |---|---|---|
@@ -214,7 +214,7 @@ Levez la main.
 
 ---
 
-## Ce qui vient de la base, ce qui n'y est pas
+## B. Ce qui vient de la base, ce qui n'y est pas
 
 <div class="split">
 <div class="split-media"><img src="assets/une-demande-un-ecran-rempli.svg" alt="En haut, la demande « Fais-moi une page e-commerce moderne et épurée pour des produits locaux », une flèche étiquetée la machine, puis un extrait d'écran où sont surlignés le bandeau promotionnel, la photo, le badge « En stock », les étoiles et le nombre d'avis, la ville et l'année du producteur, le sélecteur de quantité. En bas, deux cartouches : « base », avec la ligne du catalogue telle qu'elle existe, et « hors base », avec les éléments de l'écran qui ne viennent d'aucun champ"></div>
@@ -226,7 +226,7 @@ Le catalogue ne contient **aucune quantité** : ce panier en a pourtant, donc u
 
 ---
 
-## Deux mots, deux contrats
+## C. Deux mots, deux contrats
 
 <div class="split">
 <div class="split-media"><img src="assets/deux-boutons-deux-contrats.svg" alt="Deux boutons de même taille et même forme : à gauche « Valider le panier », sous lequel il est écrit « engage un paiement » ; à droite « Continuer mes achats », sous lequel « remet la commande à demain »"></div>
@@ -244,7 +244,7 @@ Personne n'a écrit ces deux verbes.
 
 ---
 
-## Le même panier, trois fois
+## A. Le même panier, trois fois
 
 <div class="split">
 <div class="split-media"><img src="assets/meme-ecran-trois-niveaux-de-fidelite.svg" alt="Trois panneaux posés en crans montants : le panier en croquis tracé à la main, puis en maquette léchée statique avec photo, prix, badge « En stock », étoiles et bouton vert « Valider le panier », puis en prototype cliquable avec un anneau de focus sur le bouton et une seconde fenêtre qui dépasse derrière ; sous les trois, une large flèche étiquetée « ce que jeter coûte »"></div>
@@ -254,7 +254,7 @@ Personne n'a écrit ces deux verbes.
 
 ---
 
-## Chaque niveau répond à une question, et à aucune autre
+## B. Chaque niveau répond à une question, et à aucune autre
 
 | Niveau | La question qu'il répond | Ce que les gens osent dire | Ce que coûte son abandon |
 |---|---|---|---|
@@ -274,7 +274,7 @@ Personne n'a écrit ces deux verbes.
 
 ---
 
-## Quatre familles pour regarder un écran à deux et se comprendre
+## A. Quatre familles pour regarder un écran à deux et se comprendre
 
 | Famille | Ce qu'on regarde | Ce qu'un écran généré fait typiquement |
 |---|---|---|
@@ -329,7 +329,7 @@ La qualité ne se juge pas au nombre de défauts trouvés mais à la **forme** d
 
 ---
 
-## Quatre absences qui ne sont pas des ratés
+## A. Quatre absences qui ne sont pas des ratés
 
 | Ce qui manque | Ce que l'écran laisse voir à la place | Face à un utilisateur |
 |---|---|---|
@@ -346,7 +346,7 @@ La qualité ne se juge pas au nombre de défauts trouvés mais à la **forme** d
 ---
 
 
-## Panier Local, le sujet d'étude
+## B. Panier Local, le sujet d'étude
 
 - Des paniers composés par des producteurs du département, retirés le jeudi.
 - Une vingtaine de producteurs, qui envoient leurs produits par courriel, photo, vocal ou papier.
@@ -358,7 +358,7 @@ La fiche est fournie, on ne la refait pas — on l'ouvre quatre fois sur les deu
 
 ---
 
-## Trois personnes, trois contraintes que l'on peut vérifier
+## C. Trois personnes, trois contraintes que l'on peut vérifier
 
 | Qui | Ce qui le bloque | Ce que ça rend vérifiable |
 |---|---|---|
@@ -368,7 +368,7 @@ La fiche est fournie, on ne la refait pas — on l'ouvre quatre fois sur les deu
 
 ---
 
-## L'écran des deux jours : recherche, résultats, panier
+## D. L'écran des deux jours : recherche, résultats, panier
 
 | Dans le champ | Hors champ |
 |---|---|
@@ -383,7 +383,7 @@ La fiche est fournie, on ne la refait pas — on l'ouvre quatre fois sur les deu
 
 ---
 
-## Ce que ces deux jours laissent derrière elle
+## E. Ce que ces deux jours laissent derrière elle
 
 - Une spec en trois blocs, dans un fichier versionné, avec sa frontière écrite.
 - Un écran généré et ses quatre états : vide, chargement, erreur, cas limites.
@@ -421,7 +421,7 @@ Une spec d'écran ne décrit pas un goût : elle écrit ce qui doit être vrai 
 
 ---
 
-## Une machine ne devine pas, elle remplit
+## A. Une machine ne devine pas, elle remplit
 
 - Ce que vous laissez vide ne reste pas vide : il se remplit de **ses** hypothèses.
 - Une demande incomplète ne produit pas un écran incomplet : elle produit un écran **complet**.
@@ -430,7 +430,7 @@ Une spec d'écran ne décrit pas un goût : elle écrit ce qui doit être vrai 
 
 ---
 
-## Trois blocs, dans cet ordre
+## B. Trois blocs, dans cet ordre
 
 | Bloc | Ce qu'il contient | Ce qu'il coupe |
 | --- | --- | --- |
@@ -442,7 +442,7 @@ Un bloc absent ne rend pas l'écran plus simple : il rend **une décision orphe
 
 ---
 
-## Le triptyque, et sa quatrième flèche
+## C. Le triptyque, et sa quatrième flèche
 
 <div class="split">
 <div class="split-media"><img src="assets/triptyque-et-quatrieme-fleche.svg" alt="Diagramme : trois boîtes — Bloc 1 Surface produit, Bloc 2 Contexte d’usage, Bloc 3 Contraintes et goût — pointent chacune par une flèche pleine vers une seule boîte, Écran. Une quatrième boîte, couleur brique, porte « Ce que personne n’a décidé : le modèle le prend » ; une flèche en pointillés, plus épaisse, part d’elle, longe le bas du schéma, remonte et entre elle aussi dans l’écran. Elle est étiquetée « là où un bloc est silencieux »."></div>
@@ -452,7 +452,7 @@ Retenez la dernière flèche : elle entre dans l'écran par là où un bloc est
 
 ---
 
-## Le triptyque n'est pas une longueur
+## D. Le triptyque n'est pas une longueur
 
 ```text
 Fais-moi une page e-commerce moderne et épurée pour des produits locaux.
@@ -470,7 +470,7 @@ Fais-moi une page e-commerce moderne et épurée pour des produits locaux.
 
 ---
 
-## La même demande, mesurée
+## A. La même demande, mesurée
 
 Mesure publiée par **Vercel en décembre 2025**, sur ses propres outils : mesure de fournisseur, méthode non publiée.
 
@@ -487,7 +487,7 @@ Mesure publiée par **Vercel en décembre 2025**, sur ses propres outils : mesu
 
 ---
 
-## Si je retire cette ligne, qu'est-ce que la machine aurait choisi à la place ?
+## B. Si je retire cette ligne, qu'est-ce que la machine aurait choisi à la place ?
 
 - « À peu près la même chose » → la ligne est **décorative** : elle ne protège rien.
 - « Autre chose, et je sais quoi » → la ligne est une **contrainte** : gardez-la.
@@ -496,7 +496,7 @@ Mesure publiée par **Vercel en décembre 2025**, sur ses propres outils : mesu
 
 ---
 
-## Des contraintes qui travaillent
+## C. Des contraintes qui travaillent
 
 | Ce que vous écrivez | Ce que cela interdit |
 | --- | --- |
@@ -516,7 +516,7 @@ La dernière ligne n'interdit pas : elle **prescrit** ce qui, sans elle, n'aura
 
 ---
 
-## Un adjectif n'est pas une information, c'est une direction
+## A. Un adjectif n'est pas une information, c'est une direction
 
 | Adjectif | Ce que la machine entend | L'artefact qui le remplace |
 | --- | --- | --- |
@@ -529,7 +529,7 @@ Chacun résout le mot avec **sa propre moyenne** — et vous ignorez avec laquel
 
 ---
 
-## Un même mot, trois écrans
+## B. Un même mot, trois écrans
 
 <div class="split">
 <div class="split-media"><img src="assets/un-adjectif-trois-ecrans.svg" alt="En haut, le mot « épuré ». Trois flèches le relient à trois fenêtres légendées Personne 1, Personne 2 et Personne 3, dessinées en blocs gris sans contenu : la première garde six lignes dont les informations secondaires sont en pointillés, la deuxième deux lignes complètes puis un vide et quatre lignes en pointillés, la troisième quatre lignes décalées à gauche avec une colonne et un bloc d’action en pointillés. Le pointillé marque ce que l’écran ne montre plus."></div>
@@ -539,7 +539,7 @@ Le mot est le même ; trois personnes l'ont reçu, trois écrans sont sortis.
 
 ---
 
-## Trois artefacts, par effort croissant
+## C. Trois artefacts, par effort croissant
 
 - **Le croquis** : au feutre, ou en ASCII directement dans le fichier de spec.
 - Il vit dans la spec, se relit dans un diff, se versionne avec elle.
@@ -556,7 +556,7 @@ Le mot est le même ; trois personnes l'ont reçu, trois écrans sont sortis.
 
 ---
 
-## La forme d'une assertion vérifiable
+## A. La forme d'une assertion vérifiable
 
 - **Ce qui doit être vrai** : une phrase qui se dit vraie ou fausse, jamais un goût.
 - **Comment on le vérifie** : à l'œil sur le rendu, ou par une commande.
@@ -566,7 +566,7 @@ Le mot est le même ; trois personnes l'ont reçu, trois écrans sont sortis.
 
 ---
 
-## Les cinq familles : écrites, ou pas
+## B. Les cinq familles : écrites, ou pas
 
 | Famille | Ce qui ne vérifie rien | Ce qui se vérifie |
 | --- | --- | --- |
@@ -580,7 +580,7 @@ Un rendu ne montre **jamais qu'un seul état**. Les quatre entrent ici, ou n'exi
 
 ---
 
-## Une définition de fini qui n'est pas une opinion
+## C. Une définition de fini qui n'est pas une opinion
 
 ```bash
 # le rendu passe le validateur HTML
@@ -603,7 +603,7 @@ grep -o 'alt='  rendus/02-recherche-produits/index.html | wc -l   # attendu : é
 
 ---
 
-## Où vit votre spec décide de tout le reste
+## A. Où vit votre spec décide de tout le reste
 
 - Dans une conversation elle meurt : trois semaines plus tard, **qui a décidé ça ?**
 - Dans le dépôt elle devient un objet **relisible**, un objet **à différentiel**, une **trace**.
@@ -695,7 +695,7 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 
 ---
 
-## Avant de toucher à l'outil
+## A. Avant de toucher à l'outil
 
 - Le compte est le vôtre : le chapitre se joue dessus, ou chez le voisin.
 - Le service est chez quelqu'un d'autre : il change sans prévenir, sans version épinglable.
@@ -707,7 +707,7 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 
 ---
 
-## Le repli n'est pas une consolation
+## B. Le repli n'est pas une consolation
 
 - Votre poste n'ouvre pas l'outil : vous travaillez **sur la sortie d'un autre binôme**.
 - Vous menez la relecture en quatre axes et remplissez la fiche de contrôle.
@@ -725,7 +725,7 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 
 ---
 
-## Des objets, pas des adjectifs
+## A. Des objets, pas des adjectifs
 
 Un adjectif ne se vérifie pas sur un rendu. Un objet, ou il est là, ou il n'y est pas.
 
@@ -741,7 +741,7 @@ La spec est écrite : on ne la réécrit pas pour l'occasion, **on la colle**.
 
 ---
 
-## DESIGN.md, le contrat de style
+## B. DESIGN.md, le contrat de style
 
 - Des règles **dures**, versionnées à côté de la spec, relues **avant chaque demande**.
 - Les interdits viennent de la fiche *Panier Local*, § V, en lignes lisibles par l'outil.
@@ -763,7 +763,7 @@ Interdits : note en etoiles, badge de promotion, photo produit, jauge de
 
 ---
 
-## Trois formulations, trois écrans
+## C. Trois formulations, trois écrans
 
 | La demande | Ce qui sort le plus souvent | Décisions qui vous appartiennent |
 |---|---|---|
@@ -775,7 +775,7 @@ La troisième n'est pas plus longue à écrire : elle rend chaque élément **a
 
 ---
 
-## Ce que la meilleure demande ne fabrique pas
+## D. Ce que la meilleure demande ne fabrique pas
 
 - **Les quatre états** : ils ne viennent pas d'une demande mieux tournante — chapitre 04.
 - **La finition** : ce qu'elle fabrique le mieux ; un appât, jamais un sujet de remarque.
@@ -790,7 +790,7 @@ La troisième n'est pas plus longue à écrire : elle rend chaque élément **a
 
 ---
 
-## La grille, en quatre axes
+## A. La grille, en quatre axes
 
 | Axe | La question |
 |---|---|
@@ -804,7 +804,7 @@ La troisième n'est pas plus longue à écrire : elle rend chaque élément **a
 
 ---
 
-## Ce qui manque, et ce qui arrive à la place
+## B. Ce qui manque, et ce qui arrive à la place
 
 Ce qui manque n'est pas un hasard : c'est ce que la machine a peu vu (chapitre 01, II).
 
@@ -825,7 +825,7 @@ Ce qui manque n'est pas un hasard : c'est ce que la machine a peu vu (chapitre 
 
 ---
 
-## Le piège de la finition, en version auteur
+## C. Le piège de la finition, en version auteur
 
 - Vous discutez de la couleur avant d'avoir compté ce qui manque.
 - Vous avez déjà dit « on nettoiera après » — l'adverbe le plus coûteux du métier.
@@ -835,7 +835,7 @@ Ce qui manque n'est pas un hasard : c'est ce que la machine a peu vu (chapitre 
 
 ---
 
-## Un outil en bêta, des libellés qui bougent
+## D. Un outil en bêta, des libellés qui bougent
 
 - L'outil est **déclaré en bêta** ; ses libellés bougent plus vite qu'un support écrit.
 - Un export non daté ne se discute plus : datez fichier, commit, déclaration.
@@ -844,7 +844,7 @@ Ce qui manque n'est pas un hasard : c'est ce que la machine a peu vu (chapitre 
 
 ---
 
-## Ce que l'archive contient vraiment
+## E. Ce que l'archive contient vraiment
 
 - Par écran : du HTML, ses classes Tailwind, une capture, le tout dans un `.zip`.
 - Tailwind : une bibliothèque de classes utilitaires CSS, écrites dans le HTML.
@@ -861,7 +861,7 @@ Ouvrez l'archive **ailleurs que dans les téléchargements** ; si ce qu'elle d�
 
 ---
 
-## La sortie se sépare en deux
+## F. La sortie se sépare en deux
 
 <div class="split">
 <div class="split-media"><img src="assets/sortie-outil-deux-branches.svg" alt="Schéma : la sortie de l'outil se divise en deux branches. La branche du haut, « Ce qui survit sans vous », mène à trois éléments : la structure HTML de l'écran plein, les valeurs de style écrites en dur, la capture de démonstration. La branche du bas, « Ce que vous devez redemander », mène à quatre éléments : les états de l'écran, les données réelles de la fiche, le clavier, les titres et le contraste, ce que le dossier ne déclare pas."></div>
@@ -871,7 +871,7 @@ Ce que l'archive ne contient pas : rien qui serve de vraies données, rien qui 
 
 ---
 
-## Ce que la sortie dit de votre spec
+## G. Ce que la sortie dit de votre spec
 
 Chaque élément inventé désigne **un trou de votre spec** : pas une faute, une décision que personne n'a prise.
 
@@ -898,7 +898,7 @@ Chaque élément inventé désigne **un trou de votre spec** : pas une faute, u
 
 ---
 
-## Anatomie d'une relance
+## A. Anatomie d'une relance
 
 - **Ce qui ne va pas, localisé** : « la ligne "Noix fraîches décortiquées" affiche un prix ».
 - **Ce qui est attendu**, écrit comme vous l'auriez fait : « le catalogue n'en a pas ».
@@ -911,7 +911,7 @@ Le quatrième point est celui qu'on saute : c'est le seul qui distingue une rel
 
 ---
 
-## La fiche de contrôle : cinq colonnes
+## B. La fiche de contrôle : cinq colonnes
 
 Un fichier, à côté de la spec — une ligne par chose que vous voulez voir changer.
 
@@ -923,7 +923,7 @@ Un fichier, à côté de la spec — une ligne par chose que vous voulez voir ch
 
 ---
 
-## Trois règles d'écriture, trois relances
+## C. Trois règles d'écriture, trois relances
 
 - **Une ligne, une chose** : deux choses, et un échec ne se lit plus.
 - **Ce que vous ne pouvez pas regarder n'est pas une ligne** : « plus clair » ne se remplit pas.
@@ -932,7 +932,7 @@ Un fichier, à côté de la spec — une ligne par chose que vous voulez voir ch
 
 ---
 
-## Une ligne, une chose
+## D. Une ligne, une chose
 
 <div class="split">
 <div class="split-media"><img src="assets/une-ligne-une-chose.svg" alt="Deux rangées sur trois colonnes : la relance, le rendu, le Verdict. En haut, trois étiquettes de relance — retirer le prix de Noix fraîches décortiquées, retirer les étoiles, résultats atteignables au clavier — convergent en un seul point, un seul rendu, et une cellule Verdict encadrée de rouge marquée d'un point d'interrogation. En bas, une seule étiquette, une flèche, un rendu, et une cellule Verdict lisible portant « non pris »."></div>
@@ -942,7 +942,7 @@ Laquelle des trois n'a pas pris ? Une relance qui porte trois choses ne se reli
 
 ---
 
-## L'annonce ne remplit pas la colonne
+## E. L'annonce ne remplit pas la colonne
 
 <div class="split">
 <div class="split-media"><img src="assets/corrige-contre-prix-affiche.svg" alt="À gauche, une bulle sans cadre d'outil ni marque portant « C'est corrigé ! », qu'une croix rouge empêche de descendre vers la cellule Obtenu ; à droite, le rendu après la relance : la ligne de catalogue « Noix fraîches décortiquées » suivie d'un montant cerclé de rouge pointillé ; une flèche pleine part du rendu et entre dans la cellule Obtenu, qui porte « prix toujours présent »."></div>
@@ -952,7 +952,7 @@ Rien ne se relit de ce que la machine écrit à propos de ce qu'elle a fait : c
 
 ---
 
-## Une capture prouve, ou elle décore
+## F. Une capture prouve, ou elle décore
 
 - **Quelle affirmation** : « après la relance 2, la ligne sans prix n'affiche aucun prix ».
 - **Quel état** elle montre : l'écran plein ne dit rien de l'écran vide.
@@ -1021,7 +1021,7 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 
 ---
 
-## La reprise
+## G. La reprise
 
 - Ce qui n'est pas bouclé se débriefe avec la salle.
 - Les points qui ont bloqué se rejouent en binômes, à deux sur le même écran.
@@ -1054,13 +1054,13 @@ Ce sera à vous de les demander.
 
 ---
 
-## Les quatre écrans, dessinés
+## A. Les quatre écrans, dessinés
 
 <div class="flex justify-center"><img src="assets/ecran-quatre-etats.svg" alt="Le même écran de panier dessiné quatre fois : vide avec une issue, chargement en squelette de formes grises avec bouton neutralisé, erreur avec un champ signalé et une seule action, et les données réelles qui débordent"></div>
 
 ---
 
-## Le même écran, quatre problèmes
+## B. Le même écran, quatre problèmes
 
 Le dossier d'export que vous avez en main contient **un** écran.
 
@@ -1075,7 +1075,7 @@ Quatre questions différentes : quatre contenus, quatre sorties, quatre tonalit
 
 ---
 
-## L'état vide — un fait, une explication, une sortie
+## C. L'état vide — un fait, une explication, une sortie
 
 ```html
 <!-- ce que la machine produit si on ne lui demande que « l'écran de mes commandes » -->
@@ -1097,7 +1097,7 @@ Le premier bloc n'est pas une faute de goût : c'est une information manquante.
 
 ---
 
-## L'état de chargement — rassurer, et ne pas laisser cliquer deux fois
+## D. L'état de chargement — rassurer, et ne pas laisser cliquer deux fois
 
 - **Dire ce qui est en cours** : un squelette vaut mieux qu'un rotor sans contexte
 - **Neutraliser l'action** le temps de la réponse
@@ -1109,7 +1109,7 @@ Un écran qui attend sans rien dire est un écran que l'on quitte. C'est un déf
 
 ---
 
-## L'état d'erreur — trois informations, une action
+## E. L'état d'erreur — trois informations, une action
 
 1. **Ce qui a échoué**, dans les mots de l'utilisateur : « Votre adresse de livraison n'a pas pu être enregistrée », pas `HTTP 500`
 2. **Si c'est rattrapable par lui**, et comment : le champ en cause est signalé, sans tout ressaisir
@@ -1121,7 +1121,7 @@ Un écran qui attend sans rien dire est un écran que l'on quitte. C'est un déf
 
 ---
 
-## Les cas limites — quand la donnée réelle arrive
+## F. Les cas limites — quand la donnée réelle arrive
 
 - un libellé beaucoup plus long que celui de la maquette
 - un montant plus long que sa colonne, ou avec des décimales
@@ -1135,13 +1135,13 @@ Ce n'est pas une finition, c'est une donnée de conception. Un écran qui casse 
 
 ---
 
-## La ligne de panier face à la donnée réelle
+## G. La ligne de panier face à la donnée réelle
 
 <div class="flex justify-center"><img src="assets/ligne-panier-donnee-reelle.svg" alt="À gauche la ligne de panier de la maquette : photo, nom court, producteur et prix à sa place ; à droite quatre lignes du catalogue réel sans photo : un nom qui tourne sur quatre lignes avec son prix qui déborde de la colonne, deux lignes au nom identique chez deux producteurs à deux prix, et une ligne dont la colonne de prix reste vide"></div>
 
 ---
 
-## Voyez-le comme une machine à états
+## H. Voyez-le comme une machine à états
 
 Vous codez des machines à états toute la journée : un écran d'application en est une.
 
@@ -1155,7 +1155,7 @@ Cette phrase se vérifie. C'est ce qui la distingue de « l'écran est beau »
 
 ---
 
-## Pourquoi la machine ne sert que l'état par défaut
+## I. Pourquoi la machine ne sert que l'état par défaut
 
 - Entraînée sur des écrans publiés : accueils, démos, captures marketing, composants en vitrine
 - Sur ces écrans, **il y a toujours des données**
@@ -1167,7 +1167,7 @@ Et la finition rend le blanc invisible : on ne conteste pas volontiers ce qui e
 
 ---
 
-## Trois formulations, trois résultats
+## J. Trois formulations, trois résultats
 
 | Ce que vous demandez | Ce que vous obtenez | Ce qui manque |
 |---|---|---|
@@ -1185,7 +1185,7 @@ La troisième ligne ne coûte pas plus de mots que la première. Elle déplace l
 
 ---
 
-## Deux référentiels nommés, avec leur version
+## A. Deux référentiels nommés, avec leur version
 
 - **RGAA 4.1.2** — le référentiel opposable en France : arrêté du 18 décembre 2024, 106 critères, 258 tests
 - Adossé au **WCAG 2.1, niveaux A et AA** : c'est la base d'un audit légal dans notre contexte
@@ -1196,7 +1196,7 @@ On nomme le référentiel *avec sa version*, jamais « les règles d'accessibil
 
 ---
 
-## Six points qui se vérifient
+## B. Six points qui se vérifient
 
 | Point | Ce qui doit être vrai | Le geste qui vérifie |
 |---|---|---|
@@ -1211,7 +1211,7 @@ Chaque ligne : une exigence écrite, un geste qui la mesure, un verdict. Aucun 
 
 ---
 
-## Ce que l'export produit souvent
+## C. Ce que l'export produit souvent
 
 - le `placeholder` pris pour étiquette — il disparaît dès la saisie
 - `outline: none` dans le CSS exporté, par esthétique : le focus devient invisible
@@ -1224,7 +1224,7 @@ Six défauts, six verdicts mesurables — et non six discussions de goût.
 
 ---
 
-## Ces six points, ce sont les trois personnes de Panier Local
+## D. Ces six points, ce sont les trois personnes de Panier Local
 
 | Qui | Sa contrainte | Ce qu'elle rend vérifiable |
 |---|---|---|
@@ -1236,7 +1236,7 @@ Aucune des trois ne réclame une opinion : chacune se vérifie sur le rendu.
 
 ---
 
-## Ce que le clavier voit, ce que le lecteur annonce
+## E. Ce que le clavier voit, ce que le lecteur annonce
 
 - **Le test du clavier, sans souris** : atteignable, visible, dans l'ordre de lecture, refermable
 - Le lecteur d'écran annonce **le nom, le rôle et l'état** de ce qui reçoit le focus
@@ -1247,7 +1247,7 @@ Techniquement conforme et parfaitement inutilisable : aucun outil automatique n
 
 ---
 
-## Deux écritures du même bouton
+## F. Deux écritures du même bouton
 
 ```html
 <!-- passe le contrôle de style, rate l'utilisateur -->
@@ -1264,7 +1264,7 @@ La seconde coûte deux lignes : atteignable au clavier, annoncée par un lecteu
 
 ---
 
-## Lancer l'audit, lire les items — pas la note
+## G. Lancer l'audit, lire les items — pas la note
 
 - **Lighthouse** : l'audit d'accessibilité de Chrome et Edge, aucune installation
 - Ouvrir le rendu, lancer l'audit, **lire les items un par un**
@@ -1275,7 +1275,7 @@ Ce sont des violations **objectives, localisées, corrigeables une par une**. C'
 
 ---
 
-## Ce qu'un audit ne trouvera jamais
+## H. Ce qu'un audit ne trouvera jamais
 
 **Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité** — donnée du Government Digital Service, reprise dans la documentation de l'outil de test `jest-axe`.
 
@@ -1293,7 +1293,7 @@ Un rapport vert n'est pas un écran accessible : c'est un rapport vert. D'où q
 
 <!-- Repère formateur : reprise d'`ecran-quatre-etats.svg` (§ X, reprise choisie à « Ce qu'un audit ne trouvera jamais » plutôt qu'à la clôture du ch. 06). On re-projette la même figure, un audit par état affiché. -->
 
-## Quatre audits, un par état
+## I. Quatre audits, un par état
 
 <div class="flex justify-center"><img src="assets/ecran-quatre-etats.svg" alt="Le même écran de panier dessiné quatre fois : vide avec une issue, chargement en squelette de formes grises avec bouton neutralisé, erreur avec un champ signalé et une seule action, et les données réelles qui débordent"></div>
 
@@ -1305,7 +1305,7 @@ Un rapport vert n'est pas un écran accessible : c'est un rapport vert. D'où q
 
 ---
 
-## Ce que dit l'étude, et ce qu'on en garde
+## A. Ce que dit l'étude, et ce qu'on en garde
 
 Doush et Kassem (2025), *Universal Access in the Information Society*, vol. 24, p. 3483-3506 : **quatre modèles**, **onze composants**, évalués au clavier et au lecteur d'écran.
 
@@ -1317,7 +1317,7 @@ Des chiffres, nous n'en gardons que ce qu'ils disent du geste : **les nôtres, 
 
 ---
 
-## La liste n'est pas une politesse, c'est un capteur
+## B. La liste n'est pas une politesse, c'est un capteur
 
 - une **liste numérotée** d'items indépendants : un item = une violation relevée
 - pour chaque item, **l'écart mesuré** — ce que l'outil affiche
@@ -1329,7 +1329,7 @@ Sur cette liste, la machine joue sur son terrain : appliquer des correctifs loc
 
 ---
 
-## Écrire une relance qui porte (1/2)
+## C. Écrire une relance qui porte (1/2)
 
 > **Ce qui ne produit rien —** « Améliore l'accessibilité de cet écran. »
 >
@@ -1341,7 +1341,7 @@ Sur cette liste, la machine joue sur son terrain : appliquer des correctifs loc
 
 ---
 
-## Le gris de l'item 2, mesuré
+## D. Le gris de l'item 2, mesuré
 
 <div class="split">
 <div class="split-media"><img src="assets/contraste-mesure.svg" alt="Trois panneaux alignés : un aplat gris légendé « le texte » et la valeur #9ca3af, un aplat très clair légendé « le fond » et la valeur #f9fafb, puis le même couple rendu, le texte « #9ca3af sur #f9fafb » écrit en gris sur fond très clair. Au-dessous, la mesure : ratio des deux valeurs 2,43:1, exigé en texte courant 4,5:1, verdict échoue, et la mention que la mesure porte sur les deux valeurs et non sur ce tirage."></div>
@@ -1355,7 +1355,7 @@ Un gris « à peu près » échoue : c'est un item de plus dans la liste, pas
 
 ---
 
-## Écrire une relance qui porte (2/2)
+## E. Écrire une relance qui porte (2/2)
 
 4. Le focus est invisible sur les liens : retire `outline: none` et remplace-le par un style de focus visible contrasté.
 5. Le titre de section est un paragraphe en gras : remplace-le par un titre de niveau 2, sans sauter de niveau.
@@ -1365,7 +1365,7 @@ Six items, six verdicts. Après la sortie, vous ne demandez pas « as-tu tout c
 
 ---
 
-## Mesurer l'écart — le tableau que vous remplirez
+## F. Mesurer l'écart — le tableau que vous remplirez
 
 | | Passe 1, sans capteur | Passe 2, avec capteur | Après la relance |
 |---|---|---|---|
@@ -1445,7 +1445,7 @@ Même écran, même état — on compare des listes, pas des impressions.
 <!-- 34 diapositives · ~25 min de projection hors atelier (jour 1 : cours 35 min, EX-04 joué 55 min les deux passes, § 4.5 20 min) · exercices projetés : EX-04 (énoncé + consigne, puis 2 corrections) -->
 ---
 
-## Jour 2 - la reprise
+## G. Jour 2 - la reprise
 
 - Les maquettes sont rouvertes : la spec en trois blocs, l'écran généré, son budget de crédits.
 - Les quatre états reviennent à l'écran : vide, chargement, erreur, cas limites.
@@ -1535,7 +1535,7 @@ Ce n'est pas une liste de défauts : ce sont les **décisions que la maquette a
 
 ---
 
-## Trois façons de récupérer le dossier
+## A. Trois façons de récupérer le dossier
 
 | Ce que vous récupérez | Ce que ça ne contient pas | À la réception |
 |---|---|---|
@@ -1547,7 +1547,7 @@ L'archive est complète **pour elle** : de quoi afficher la page, pas de quoi f
 
 ---
 
-## Le geste, pas le libellé
+## B. Le geste, pas le libellé
 
 - le fichier qui déclare dépendances et scripts est ce qui **fait projet**
 - lisez-le avant tout le reste : ce qui est requis, ce qui se lance
@@ -1560,7 +1560,7 @@ Relevé du 23/11/2026 : les libellés des menus changent tous les trois mois, o
 
 ---
 
-## L'arborescence qui arrive
+## C. L'arborescence qui arrive
 
 Archive d'exemple téléchargée un 23/11/2026, commentaires ajoutés pour la lecture.
 
@@ -1585,7 +1585,7 @@ Les noms exacts bougent d'une version à l'autre : les relever est le travail, 
 
 ---
 
-## Trois questions à poser aux fichiers
+## D. Trois questions à poser aux fichiers
 
 | Question | Où on la pose | Ce que ça veut dire sinon |
 |---|---|---|
@@ -1597,7 +1597,7 @@ Elles se posent avec vos outils : recherche dans les fichiers, lecture, exécut
 
 ---
 
-## Huit signes à chercher dans le code généré
+## E. Huit signes à chercher dans le code généré
 
 | Signe dans le fichier | Ce que ça veut dire | Le geste |
 |---|---|---|
@@ -1656,7 +1656,7 @@ Le handoff est un instant, la synchro est une pratique.
 
 ---
 
-## Quatre couches, dont trois ne sont pas dans l'archive
+## A. Quatre couches, dont trois ne sont pas dans l'archive
 
 | Couche | Ce qui casse si rien n'est dit | La pratique qui tient |
 |---|---|---|
@@ -1667,7 +1667,7 @@ Le handoff est un instant, la synchro est une pratique.
 
 ---
 
-## Trois pratiques, et elles suffisent
+## B. Trois pratiques, et elles suffisent
 
 - ce que l'outil écrit porte un **signe** qui dit que ce n'est pas vous
 - une personne **relit** avant ce qui devient public ou publié, et elle est nommée
@@ -1677,7 +1677,7 @@ Un outil qui sait pousser **et** tirer ne donne pas un gain de temps : il donne
 
 ---
 
-## Ce qui survit, ce qui meurt
+## C. Ce qui survit, ce qui meurt
 
 | Objet | Survit si | Meurt si |
 |---|---|---|
@@ -1692,7 +1692,7 @@ Le tableau se remplit en binôme, à la fin de l'atelier.
 
 ---
 
-## Ce qui survit, ce qui meurt
+## D. Ce qui survit, ce qui meurt
 
 <div class="split">
 <div class="split-media"><img src="assets/contenu-de-l-archive.svg" alt="Deux zones séparées par une ligne verticale épaisse, la ligne d'archive. À gauche, zone grise « le projet, à la fin des deux jours » : six étiquettes — trois bleues sous « à déposer vous-même » (l'écran voté, la spec versionnée, les décisions d'écran), trois grises en pointillés sous « ce qui n'a jamais été commité » (la conversation avec la machine, les variantes non votées, les captures, dans un fil). À droite, zone à contour bleu épais « l'archive, six mois plus tard » : trois cartes alignées sur les bleues, chacune prolongeant sa flèche — l'écran voté avec un petit écran et « et le prototype, versionné », la spec versionnée avec un fichier et « trois blocs, un fichier », les décisions d'écran avec une liste et « noms · valeurs », « ce qui a été écarté ». Les trois flèches bleues traversent la ligne ; les trois grises s'arrêtent sur une barre posée devant. En bas de la zone de droite : « quelqu'un d'autre peut le refaire »."></div>
@@ -1704,7 +1704,7 @@ La spec, l'écran voté, la liste des décisions — ce qui est écrit se rejoue
 
 ---
 
-## Note de lecture : les outils écartés, et pourquoi
+## E. Note de lecture : les outils écartés, et pourquoi
 
 - Penpot : maquette libre, le CSS écrit par la machine reste visible
 - vous n'en ferez rien aujourd'hui, et ce n'est pas demandé
@@ -1738,7 +1738,7 @@ il récupère des engagements.
 
 ---
 
-## Le code est surveillé. L'écran, regardé.
+## A. Le code est surveillé. L'écran, regardé.
 
 | Ce qui est surveillé | Par quoi | Ce que le capteur empêche |
 | --- | --- | --- |
@@ -1753,13 +1753,13 @@ il récupère des engagements.
 
 ---
 
-## Deux entonnoirs, un seul geste
+## B. Deux entonnoirs, un seul geste
 
 <div class="flex justify-center"><img src="assets/surveillance-code-et-ecran.svg" alt="Deux entonnoirs. Trois boîtes — Tests, Typage, Linter — convergent vers le cadre « Ce que vous surveillez déjà : le code ». Six boîtes — contraste des textes, focus et tabulation, libellés de formulaire, ce qui déborde en petit écran, Lighthouse, html-validate — convergent vers le cadre « Ce que rien ne surveille : l'écran ». Une liaison pointillée relie les deux cadres, annotée « le même geste sur l'autre objet »." style="width:800px"></div>
 
 ---
 
-## L'œil ne compte pas comme capteur
+## C. L'œil ne compte pas comme capteur
 
 - Il juge la finition en même temps que le contenu
 - Il se lasse
@@ -1787,7 +1787,7 @@ On écrit ce qui doit être vrai, et on le fait contrôler.
 
 ---
 
-## Le relevé du 23/11/2026 : dix candidats, deux faits
+## A. Le relevé du 23/11/2026 : dix candidats, deux faits
 
 | Ce que le relevé a trouvé | Conséquence en salle |
 | --- | --- |
@@ -1800,7 +1800,7 @@ On écrit ce qui doit être vrai, et on le fait contrôler.
 
 ---
 
-## Les deux retenus, et leur limite à chacun
+## B. Les deux retenus, et leur limite à chacun
 
 | | html-validate | Lighthouse |
 | --- | --- | --- |
@@ -1813,7 +1813,7 @@ Chacun est aveugle de l'aveuglement de l'autre — c'est exactement pour cela qu
 
 ---
 
-## Deux capteurs, deux objets
+## C. Deux capteurs, deux objets
 
 <!-- Repère formateur : 06-tenez-ecran.md — § II.B. Le tableau de la diapositive précédente garde l'analyse ; ici on ne montre que les deux objets et le vide entre eux. -->
 
@@ -1823,7 +1823,7 @@ Chacun est aveugle de l'aveuglement de l'autre — c'est exactement pour cela qu
 
 ---
 
-## html-validate rend `fichier:ligne:colonne`
+## D. html-validate rend `fichier:ligne:colonne`
 
 ```bash
 npx html-validate rendus/02-recherche-produits/index.html
@@ -1841,7 +1841,7 @@ rendus/02-recherche-produits/index.html
 
 ---
 
-## Lighthouse rend un rapport par catégorie
+## E. Lighthouse rend un rapport par catégorie
 
 ```text
 Lighthouse · Accessibilité
@@ -1859,7 +1859,7 @@ Lighthouse · Accessibilité
 
 ---
 
-## En salle : on sert la page, on ne l'ouvre pas
+## F. En salle : on sert la page, on ne l'ouvre pas
 
 ```bash
 cd rendus/02-recherche-produits && python -m http.server 8000
@@ -1874,7 +1874,7 @@ cd rendus/02-recherche-produits && python -m http.server 8000
 
 ---
 
-## Servir la page, ou n'importe quoi d'autre
+## G. Servir la page, ou n'importe quoi d'autre
 
 <!-- Repère formateur : 06-tenez-ecran.md — § II.B, point de salle. La page du bas a deux lignes manquantes et le même voyant vert que celle du haut. -->
 
@@ -1886,7 +1886,7 @@ cd rendus/02-recherche-produits && python -m http.server 8000
 
 ---
 
-## Un rapport vert n'est pas un écran accessible
+## H. Un rapport vert n'est pas un écran accessible
 
 - Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité
 - Donnée du Government Digital Service, reprise par le README de `jest-axe`
@@ -1945,7 +1945,7 @@ Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu 
 
 ---
 
-## La dette est là à la sortie de la machine
+## I. La dette est là à la sortie de la machine
 
 - Valeurs de style qui dérivent : un bleu posé, dix écrits par l'outil
 - Chaque valeur est une décision que vous n'avez pas prise
@@ -1958,7 +1958,7 @@ Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu 
 
 ---
 
-## Ce que le dossier contient déjà
+## J. Ce que le dossier contient déjà
 
 <div class="split">
 <div class="split-media"><img src="assets/dette-immediate.svg" alt="Trois panneaux côte à côte. « les valeurs qui dérivent » : dix aplats de bleu presque identiques en deux lignes de cinq, un seul cerclé de noir et légendé « le contrat », sous-légende « un bleu posé / dix écrits par l'outil ». « les composants dupliqués » : trois cartes produit voisines mais légèrement différentes, la première coiffée d'une pastille verte de correction, les deux autres d'une pastille pointillée à point d'interrogation, sous-légende « une copie corrigée / deux, jamais signalées ». « les fonctionnalités fantaisie » : trois boutons — Favoris avec une étoile, Code promo, Voir plus — chacun relié par un trait pointillé qui bute sur un trait plein, avec le mot « rien ». Sous l'ensemble, une plaque : « à l'écran, personne ne voit la dérive »."></div>
@@ -1970,7 +1970,7 @@ Le troisième ne se compte pas : c'est celui qu'aucun des deux capteurs ne surv
 
 ---
 
-## Un commit pour la machine, un commit pour vous
+## K. Un commit pour la machine, un commit pour vous
 
 ```text
 gen(panier) : export de l'outil de design, aucun fichier retouché
@@ -1988,7 +1988,7 @@ fix(panier) : état vide de la liste, absent de l'export
 
 ---
 
-## Et si l'outil disparaît
+## L. Et si l'outil disparaît
 
 - Datez : l'outil et la date, dans le commit, le fichier, la déclaration
 - Épinglez : la version locale est fixée dans le kit ; chez l'éditeur, on ne peut pas
@@ -2000,7 +2000,7 @@ fix(panier) : état vide de la liste, absent de l'export
 
 ---
 
-## Ce qui survit, et où cela se pose
+## M. Ce qui survit, et où cela se pose
 
 <div class="split">
 <div class="split-media"><img src="assets/ce-qui-survit-a-l-outil.svg" alt="Deux zones et une flèche. En haut, zone au contour pointillé intitulée « chez l'éditeur » : une seule étiquette, « la maquette », avec la mention « elle est empruntée · elle change, ou ferme ». En bas, zone au contour plein intitulée « votre dépôt » : trois colonnes — les trois temps, avec spec(panier), gen(panier), fix(panier) ; les traces, avec sorties des capteurs datées, export .zip versionné, fichier de dépendances ; la déclaration, avec ce qui est généré, ce qui est vérifié et ce qui reste non vérifié. La flèche descend de la zone du haut dans celle du bas et s'intitule « la copie, versionnée et datée »."></div>
