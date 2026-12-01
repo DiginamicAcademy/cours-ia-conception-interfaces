@@ -84,38 +84,30 @@ Deux journées · deux outils · un écran vérifié
 
 ## Jour 1 - de la spec à l'audit relancé
 
-| Créneau | Min | Ce qui se joue |
-|---|---|---|
-| 09:00 | 25 | Ouverture, cadre des deux jours, l'écran soumis au vote |
-| 09:25 | 30 | Chapitre 01 et EX-01 : la finition comme risque, quatre défauts classés |
-| 10:10 | 50 | Chapitre 02 et EX-02 : la spec en trois blocs, la grille remplie |
-| 11:15 | 30 | Chapitre 03, cours : les faits avant d'y toucher, le budget |
-| 12:00 | 30 | Reprise : `DESIGN.md` écrit avant midi, décompte au tableau |
-| 13:30 | 45 | **EX-03 joué** : deux ou trois écrans, crédits décomptés au tableau |
-| 14:30 | 35 | Chapitre 04, cours : les quatre états, l'accès qui n'est pas une opinion |
-| 15:15 | 55 | **EX-04 joué, les deux passes** : audit croisé, relance, la différence |
-| 16:20 | 20 | § 4.5 et points clés : la relance change le résultat |
-| 16:40 | 20 | Clôture du jour 1 : la trace laissée, ce que demain vient vérifier |
-
-290 min de matière, 130 de solde. Pauses de 10 à 15 min, méridienne 12:30-13:30, marges annoncées.
+- Ouverture, cadre des deux jours, l'écran soumis au vote
+- Chapitre 01 et EX-01 : la finition comme risque, quatre défauts classés
+- Chapitre 02 et EX-02 : la spec en trois blocs, la grille remplie
+- Chapitre 03, cours : les faits avant d'y toucher, le budget
+- Reprise : `DESIGN.md` écrit avant midi, décompte au tableau
+- **EX-03 joué** : deux ou trois écrans, crédits décomptés au tableau
+- Chapitre 04, cours : les quatre états, l'accès qui n'est pas une opinion
+- **EX-04 joué, les deux passes** : audit croisé, relance, la différence
+- § 4.5 et points clés : la relance change le résultat
+- Clôture du jour 1 : la trace laissée, ce que demain vient vérifier
 
 ---
 
 ## Jour 2 - l'enchaînement, les capteurs, la synthèse
 
-| Créneau | Min | Ce qui se joue |
-|---|---|---|
-| 09:00 | 40 | Reprise du jour 1 ; quota AI Studio vérifié par binôme |
-| 09:40 | 35 | Chapitre 05, cours : l'hypothèse, le clic, le dossier, les huit signes |
-| 10:30 | 55 | **EX-05 joué** : trois écrans reliés, le dossier ouvert en local |
-| 11:40 | 35 | Chapitre 06, cours : qui surveille l'écran, les deux capteurs, le kit |
-| 13:30 | 45 | **EX-06 joué** : les deux capteurs sur le rendu d'à côté, une correction |
-| 14:30 | 30 | Chapitre 06, cours : la dette immédiate, déclarer l'usage, les traces |
-| 15:00 | 60 | **EX-07** : la boucle entière sur un second écran, en autonomie |
-| 16:20 | 30 | **QCM** : 15 items, une tentative, sans IA — seule note du cours |
-| 16:50 | 10 | Retour sur l'accroche : l'écran du jour 1, jugé à nouveau |
-
-300 min de matière, 120 de solde. Pauses de 10 à 15 min, méridienne 12:30-13:30, marges annoncées.
+- Reprise du jour 1 ; quota AI Studio vérifié par binôme
+- Chapitre 05, cours : l'hypothèse, le clic, le dossier, les huit signes
+- **EX-05 joué** : trois écrans reliés, le dossier ouvert en local
+- Chapitre 06, cours : qui surveille l'écran, les deux capteurs, le kit
+- **EX-06 joué** : les deux capteurs sur le rendu d'à côté, une correction
+- Chapitre 06, cours : la dette immédiate, déclarer l'usage, les traces
+- **EX-07** : la boucle entière sur un second écran, en autonomie
+- **QCM** : 15 items, une tentative, sans IA — seule note du cours
+- Retour sur l'accroche : l'écran du jour 1, jugé à nouveau
 
 ---
 
@@ -1029,7 +1021,7 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 
 ---
 
-## 12:00 — la reprise, 30 minutes
+## La reprise
 
 - Ce qui n'est pas bouclé se débriefe avec la salle.
 - Les points qui ont bloqué se rejouent en binômes, à deux sur le même écran.
@@ -1453,7 +1445,7 @@ Même écran, même état — on compare des listes, pas des impressions.
 <!-- 34 diapositives · ~25 min de projection hors atelier (jour 1 : cours 35 min, EX-04 joué 55 min les deux passes, § 4.5 20 min) · exercices projetés : EX-04 (énoncé + consigne, puis 2 corrections) -->
 ---
 
-## Jour 2 - la reprise (09:00, 40 min)
+## Jour 2 - la reprise
 
 - Les maquettes sont rouvertes : la spec en trois blocs, l'écran généré, son budget de crédits.
 - Les quatre états reviennent à l'écran : vide, chargement, erreur, cas limites.
