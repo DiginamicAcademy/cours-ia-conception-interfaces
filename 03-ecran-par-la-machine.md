@@ -176,7 +176,7 @@ Au chapitre 01, la salle a voté sur l'écran de quelqu'un d'autre. Ici le pièg
 - vous avez déjà dit « on nettoiera après » — l'adverbe le plus coûteux du métier ;
 - vous songez à le montrer en réunion, alors que la fiche exige un écran **présentable** aux producteurs, ce qui n'est pas la même chose.
 
-Deux défenses, et aucune ne demande d'avoir du goût : **relire l'écran contre la spec, jamais contre le rendu** — un rendu ne se compare qu'à lui-même ; et **dire à voix haute ce que l'écran n'est pas encore**, la phrase que vous avez écrite au chapitre 02, § II.A, avant de générer, est faite pour être redite maintenant.
+Deux défenses, et aucune ne demande d'avoir du goût : **relire l'écran contre la spec, jamais contre le rendu** — un rendu ne se compare qu'à lui-même ; et **dire à voix haute ce que l'écran n'est pas encore**, la phrase que vous avez écrite au chapitre 01, § III, avant de générer, est faite pour être redite maintenant.
 
 Un dernier mot sur la durée de vie de tout ceci. L'outil est **déclaré en bêta** par son éditeur, ses libellés d'interface bougent plus vite qu'un support écrit, et un export que vous ne pouvez pas dater ne se discute plus. Datez tout — nom de fichier, commit, déclaration — et gardez les sorties dans le dépôt (chapitre 06, IV et V) : ce qui ne survivrait pas à la disparition de l'outil doit être chez vous.
 

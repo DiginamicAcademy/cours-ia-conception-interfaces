@@ -27,7 +27,7 @@
 
 ## I. Un écran, un vote
 
-**Accroche (sondage) :** le jour 1 commence sans annonce de plan ni présentation de logiciel. Un écran est projeté, et c'est tout.
+**Accroche (sondage) :** pas de plan annoncé, pas de présentation de logiciel. Un écran est projeté, et c'est tout.
 
 > 🎯 **Le vote.** Une question, une consigne : « **Livrable, ou pas livrable ?** » On lève la main.
 > Le nombre est écrit au tableau, et il n'y sera plus touché.

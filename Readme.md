@@ -23,7 +23,7 @@ Sa finition tient lieu de substance, et c'est ce qui la rend plus dangereuse qu'
 
 **Un compte Google à vous.** Le centre n'en fournit pas et l'outil de maquettage refuse les adresses qui ne sont pas sur `gmail.com` : prenez un compte personnel que vous pouvez ouvrir en salle, vérifié la veille.
 
-**Node 22 sur le poste où vous travaillerez.** Le second jour, deux capteurs travaillent en ligne de commande et l'un des deux est écrit pour la branche 22 : `node -v` doit répondre 22.22 ou plus, ou 24.8 ou plus dans la branche 24. Vous n'installez rien en salle — le kit de capteurs vous est distribué déjà installé — mais votre version de Node se relève à l'accueil : un poste plus ancien installe sans bruit, puis échoue sur une erreur qui ne dit rien de sa cause.
+**Node 22 sur le poste où vous travaillerez.** Le second jour, deux capteurs travaillent en ligne de commande et l'un des deux est écrit pour la branche 22 : `node -v` doit répondre 22.22 ou plus, ou 24.8 ou plus dans la branche 24. Vous n'installez rien en salle — le kit de capteurs vous est distribué déjà installé (`kit-capteurs/CAPTEURS.md` en donne la liste) — mais votre version de Node se relève à l'accueil : un poste plus ancien installe sans bruit, puis échoue sur une erreur qui ne dit rien de sa cause.
 
 Bases du HTML et du CSS, bases de Git et de GitHub. C'est tout — aucune connaissance en design graphique n'est attendue. Aucun logiciel à installer en salle, aucune licence payante : deux outils gratuits suffisent, et les capteurs sont déjà dans le navigateur ou tiennent sur une ligne de commande.
 
