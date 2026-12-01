@@ -52,6 +52,8 @@ Deux journées · deux outils · un écran vérifié
 
 <!-- _class: statement -->
 
+# Une maquette générée, plus dangereuse qu'un croquis
+
 > **Une maquette générée est plus dangereuse qu'un croquis.**
 
 ---
