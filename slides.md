@@ -92,7 +92,7 @@ Deux journées · deux outils · un écran vérifié
 - **EX-03 joué** : deux ou trois écrans, crédits décomptés au tableau
 - Chapitre 04, cours : les quatre états, l'accès qui n'est pas une opinion
 - **EX-04 joué, les deux passes** : audit croisé, relance, la différence
-- § 4.5 et points clés : la relance change le résultat
+- Section V et points clés : la relance change le résultat
 - Clôture du jour 1 : la trace laissée, ce que demain vient vérifier
 
 ---
