@@ -36,7 +36,7 @@ style: |
   .media-reduit {display: flex; justify-content: center}
   .media-reduit img {max-height: 310px; width: auto}
 paginate: true
-header: "Concevoir des interfaces avec l'IA — du besoin au prototype"
+header: "Concevoir des interfaces avec l'IA - du besoin au prototype"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 ---
 
