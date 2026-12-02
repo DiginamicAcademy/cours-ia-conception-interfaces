@@ -43,7 +43,7 @@ On repart d'une fiche persona fournie — [Panier Local](B-Persona-Panier-Local.
 | A | Vocabulaire, outils et ressources | — | — | Tout le vocabulaire du cours, défini ici |
 | B | Panier Local, le sujet d'étude | — | — | La fiche sur laquelle on travaille de bout en bout |
 
-Les durées ci-dessus sont celles des documents : en salle, les ateliers se jouent et prennent plus de temps que leur énoncé.
+Les durées ci-dessus sont celles des documents : en salle, les ateliers se jouent et prennent plus de temps que leur énoncé. Les ateliers se font individuellement, chacun sur son poste ; EX-07 est le seul en binôme, et il le dit.
 
 ## Comment le cours est évalué
 
