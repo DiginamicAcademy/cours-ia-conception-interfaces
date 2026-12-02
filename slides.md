@@ -190,11 +190,7 @@ Le catalogue ne contient **aucune quantité** : ce panier en a pourtant, donc u
 
 ## C. Deux mots, deux contrats
 
-<div class="split">
-<div class="split-media"><img src="assets/deux-boutons-deux-contrats.svg" alt="Deux boutons de même taille et même forme : à gauche « Valider le panier », sous lequel il est écrit « engage un paiement » ; à droite « Continuer mes achats », sous lequel « remet la commande à demain »"></div>
-
-Personne n'a écrit ces deux verbes.
-</div>
+<div class="flex justify-center"><img style="max-height:380px" src="assets/deux-boutons-deux-contrats.svg" alt="Deux boutons de même taille et même forme : à gauche « Valider le panier », sous lequel il est écrit « engage un paiement » ; à droite « Continuer mes achats », sous lequel « remet la commande à demain »"></div>
 
 ---
 
