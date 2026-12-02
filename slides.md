@@ -111,15 +111,14 @@ Levez la main.
 
 ---
 
-## Livrable, ou pas livrable : votre tour
+# Livrable, ou pas livrable : correction
 
-En binôme, deux minutes, sur l'écran que vous venez de juger.
+- **La moitié de ce que vous lisez n'existe pas.** Le stock, la note, le nombre d'avis, la ville du producteur : personne ne les a écrits. Seuls les prix viennent du catalogue.
+- **Les deux boutons ne déclenchent rien.** La forme de l'action, pas l'action.
+- **L'écran n'existe qu'à une largeur.** La vôtre, peut-être. Pas celle de vos utilisateurs.
+- **Aucun état vide, ni erreur, ni chargement.** Un seul cas est dessiné, celui où tout va bien.
 
-- Ce que vous pouvez **vérifier** sur cet écran : trois points.
-- Ce que vous devez **croire sur parole** : trois points.
-- Écrivez-les quelque part : on les reprend après.
-
-**Le cours ne commence pas tout de suite. On revote d'abord, et on confronte vos listes.**
+**La seule chose sur laquelle la salle avait de l'assurance était la moins vérifiable de toutes.**
 
 ---
 
