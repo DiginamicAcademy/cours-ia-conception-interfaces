@@ -199,7 +199,7 @@ Les quatre absences qui suivent ne sont pas des ratés que la génération suiva
 | Ce qui manque | Ce que l'écran laisse voir à la place | Ce que ça donne face à un utilisateur |
 | --- | --- | --- |
 | **Les états** : vide, chargement, erreur, cas limites de données (zéro résultat, un résultat, trois cents, un libellé qui dépasse) | l'état « tout va bien, quatre articles avec photo », le seul qu'on lui a montré | le panier vide affiche une page blanche ; un titre trop long casse la carte ; une connexion lente ne montre rien |
-| **La validation** : ce qui est accepté, ce qui est refusé, et ce qu'on dit alors | un formulaire qui ne refuse rien, avec ses bordures roses de « champ requis » | un code postal de onze caractères passe, et le refus arrive trois écrans plus loin, ou jamais |
+| **La validation** : ce qui est accepté, ce qui est refusé, et ce qu'on dit alors | un formulaire qui ne refuse presque rien, avec ses bordures roses de « champ requis » | un code postal de onze caractères passe, et le refus arrive trois écrans plus loin, ou jamais |
 | **La persistance** : ce qui survit au rafraîchissement, au retour arrière, à la semaine suivante | un écran qui a l'air de retenir, parce qu'il affiche des données | on remplit, on change d'écran, on revient : tout est perdu, et rien n'avait été décidé |
 | **Le comportement** : ce que fait le clic, le retour arrière, ce que devient une liste qui se vide | une position de bouton, une forme de curseur, une ombre au survol | le bouton « Valider le panier » ne fait rien ; le retour arrière sort de l'application ; personne ne sait ce qui est enregistré |
 

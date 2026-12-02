@@ -303,7 +303,7 @@ La qualité ne se juge pas au nombre de défauts trouvés mais à la **forme** d
 | Ce qui manque | Ce que l'écran laisse voir à la place | Face à un utilisateur |
 |---|---|---|
 | Les états : vide, chargement, erreur, cas limites | l'état « tout va bien, quatre articles avec photo » | le panier vide affiche une page blanche |
-| La validation | un formulaire qui ne refuse rien | un code postal de onze caractères passe |
+| La validation | un formulaire qui ne refuse presque rien | un code postal de onze caractères passe |
 | La persistance | un écran qui a l'air de retenir | on revient : tout est perdu |
 | Le comportement | une position de bouton, une ombre au survol | le bouton « Valider le panier » ne fait rien |
 
@@ -557,7 +557,7 @@ Le mot est le même ; trois personnes l'ont reçu, trois écrans sont sortis.
 | **États** | l'état où tout marche | vide, chargement, erreur, cas limites : demandés |
 | **Ce qui a été inventé** | rien n'est listé | « tri par pertinence ajouté : non demandé, à valider ou retirer » |
 
-Un rendu ne montre **jamais qu'un seul état**. Les quatre entrent ici, ou n'existeront jamais.
+Un rendu ne montre **qu'un seul état, en général**. Les quatre entrent ici, ou n'existeront jamais.
 
 ---
 
@@ -766,12 +766,12 @@ La troisième n'est pas plus longue à écrire : elle rend chaque élément **a
 
 ---
 
-## D. Ce que la meilleure demande ne fabrique pas
+## D. Ce que la meilleure demande fabrique le moins bien
 
-- **Les quatre états** : ils ne viennent pas d'une demande mieux tournante — chapitre 04.
+- **Les quatre états** : ils viennent rarement d'une demande mieux tournante — chapitre 04.
 - **La finition** : ce qu'elle fabrique le mieux ; un appât, jamais un sujet de remarque.
 - **Le comportement** : des liens marchent **dans l'outil** — chapitre 05 pour le code.
-- **La largeur réelle** : le responsive est réglé à l'œil sur la capture, pas sur vos données.
+- **La largeur réelle** : le responsive est réglé à l'œil sur la capture, rarement sur vos données.
 
 ---
 
@@ -1279,7 +1279,7 @@ Ce sont des violations **objectives, localisées, corrigeables une par une**. C'
 
 **Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité** — donnée du Government Digital Service, reprise dans la documentation de l'outil de test `jest-axe`.
 
-| Ce que la machine ne juge pas | Pourquoi elle passe à côté |
+| Ce que l'audit ne juge pas | Pourquoi il passe à côté |
 |---|---|
 | un message d'erreur muet | le texte est bien contrasté, bien balisé, correctement annoncé |
 | un ordre de tabulation illogique | l'ordre est valide ; seul un humain sait ce qui devrait venir après |
@@ -1617,7 +1617,7 @@ Elles se posent avec vos outils : recherche dans les fichiers, lecture, exécut
 |---|---|---|
 | une `div` avec un clic, à la place d'un `button` | le clic marche à la souris, plus au clavier | remplacer par l'élément qui porte le rôle |
 | une couleur écrite en dur, à un seul endroit | le jeton de style n'a pas survécu au passage | remplacer par le jeton, ou créer le jeton |
-| le même composant recopié avec une classe de différence | la machine a ressemblé, elle n'a pas réutilisé | extraire, nommer, vérifier les deux usages |
+| le même composant recopié avec une classe de différence | la machine a mieux ressemblé que réutilisé | extraire, nommer, vérifier les deux usages |
 | un nom, un prix, une date figés dans le corps | donnée de démonstration sans permission | la déplacer là où vivent les données |
 | `TODO`, « bientôt disponible », un bouton sans effet | fonctionnalité fantaisie | le bouton part, ou la fonction arrive |
 | une clé recopiée dans un fichier du client | elle est lisible dans le navigateur de n'importe qui | elle repasse côté serveur, traitée comme compromise |
