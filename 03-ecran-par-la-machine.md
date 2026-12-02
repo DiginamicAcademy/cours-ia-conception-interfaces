@@ -2,8 +2,8 @@
 
 # 03 - L'écran par la machine
 
-> Vous avez écrit la demande : trois blocs, des critères, une frontière. La machine, elle, ne lit
-> pas une demande — elle produit un écran. Et elle le produit bien : typographie soignée,
+> Vous avez écrit la demande : trois blocs, des critères, une frontière. La machine, elle, lit
+> mal une demande — elle produit un écran. Et elle le produit bien : typographie soignée,
 > alignements justes, données crédibles. Ce qui sort d'ici n'est pas un résultat, c'est **une
 > hypothèse très bien présentée**. Il reste à la donner, à la regarder, à la faire bouger — et à ne
 > jamais acheter ce qu'elle ne veut pas donner.
@@ -123,13 +123,13 @@ Et il sert : la dette que vous contractez à la sortie de la machine se mesure 
 | « Voici la spec : recherche, résultats, panier, voilà les champs. » | votre ordre et vos champs, plus les hypothèses de la machine sur les visuels, les notes, les quantités et les états | celles que la spec nomme explicitement |
 | « La spec, `DESIGN.md`, les huit contraintes, et rien qui ne soit pas là. » | votre ordre, vos champs, et **tout ce qui dépasse est signalable** | tout ce que vous avez écrit, plus une liste courte de ce qui reste à retirer |
 
-La troisième ligne n'est pas deux fois plus longue à écrire que la deuxième. Elle ne rend pas la machine obéissante : elle rend **chaque élément de l'écran accusable**, c'est-à-dire identifiable comme venant de vous ou de nulle part. C'est tout ce qu'on lui demande.
+La troisième ligne n'est pas deux fois plus longue à écrire que la deuxième. Elle ne rend pas la machine plus obéissante : elle rend **chaque élément de l'écran accusable**, c'est-à-dire identifiable comme venant de vous ou de nulle part. C'est tout ce qu'on lui demande.
 
-### D. Ce que la meilleure demande ne fabrique pas
+### D. Ce que la meilleure demande fabrique le moins bien
 
-À force de préciser, on finit par croire que la formulation suffit. Quatre choses lui résistent, et elles ne se discutent pas en salle :
+À force de préciser, on finit par croire que la formulation suffit. Quatre choses qu'elle tient mal, et elles ne se discutent pas en salle :
 
-- **les quatre états.** Vide, chargement, erreur, cas limites ne viennent pas d'une demande mieux tournante : le chapitre 04 explique pourquoi la machine ne les produit que si on les exige ;
+- **les quatre états.** Vide, chargement, erreur, cas limites viennent rarement d'une demande mieux tournante : le chapitre 04 explique pourquoi la machine ne les produit que si on les exige ;
 - **la finition.** C'est ce que la machine fabrique le mieux. Vous en aurez besoin comme appât — jamais comme sujet de vos remarques ;
 - **le comportement.** Vous obtenez un écran, avec des liens qui fonctionnent **dans l'outil** ; le jour où ils doivent fonctionner dans du code, c'est le chapitre 05 ;
 - **la largeur réelle.** Le responsive d'une sortie est réglé à l'œil pour la largeur de la capture. On le vérifie à la largeur étroite que votre spec nomme, avec vos données — pas en regardant la capture.

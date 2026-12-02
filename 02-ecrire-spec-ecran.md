@@ -35,7 +35,7 @@ C'est la première chose à intégrer, et elle déplace le problème. Une demand
 
 Une demande d'écran se tient en trois blocs. Pas trois documents, pas trois pages : trois blocs, dans cet ordre.
 
-| Bloc | Ce qu'il contient | Ce qu'il coupe — ce que la machine ne peut plus inventer |
+| Bloc | Ce qu'il contient | Ce qu'il coupe — ce que la machine inventerait sans lui |
 | --- | --- | --- |
 | **1. Surface produit** | ce qui est à l'écran : les données affichées, leur provenance, les actions possibles, l'ordre et la hiérarchie de lecture, ce qui est visible sans faire défiler | un modèle de données qui n'existe pas, un champ que vous n'avez pas demandé, un ordre de priorité entre deux actions |
 | **2. Contexte d'usage** | qui utilise l'écran, sur quel type de matériel, dans quelle situation, à quelle fréquence ; la première chose que cette personne vient faire | un public, une taille d'écran, une urgence, un usage intensif ou occasionnel |

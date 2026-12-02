@@ -152,7 +152,7 @@ Ces trois questions sont l'atelier, et c'est aussi la checklist que vous emporte
 | --- | --- | --- |
 | une `div` avec un gestionnaire de clic à la place d'un `button` | le clic marche à la souris, plus au clavier ni au lecteur d'écran | remplacer par l'élément qui porte le rôle |
 | une couleur écrite en dur, une seule fois, à un seul endroit | le jeton de style n'a pas survécu au passage | le remplacer par le jeton, ou créer le jeton |
-| le même composant recopié avec une classe de différence | la machine a produit ce qui ressemblait, pas ce qui se réutilise | extraire, nommer, vérifier les deux usages |
+| le même composant recopié avec une classe de différence | la machine a mieux produit ce qui ressemblait que ce qui se réutilise | extraire, nommer, vérifier les deux usages |
 | un nom de client, un prix, une date figés dans le corps | donnée de démonstration sans permission | la déplacer là où vivent les données, et le dire |
 | `TODO`, « bientôt disponible », un bouton sans effet | fonctionnalité fantaisie : l'écran promet ce que le code ne tient pas | le bouton part, ou la fonction arrive |
 | une clé recopiée dans un fichier du client | elle est lisible dans le navigateur de n'importe qui | elle repasse côté serveur, et on la traite comme compromise |

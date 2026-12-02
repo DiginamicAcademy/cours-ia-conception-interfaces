@@ -15,7 +15,7 @@
 - **Distinguer** la finition de la justesse : un écran peut être très beau et entièrement faux.
 - **Évaluer** ce que répond chaque niveau de fidélité, et ce que coûte l'abandon d'un écran léché.
 - **Classer** les défauts d'une interface en quatre familles, avec des mots que deux personnes peuvent s'échanger.
-- **Anticiper** les quatre choses qu'une interface générée ne produira jamais d'elle-même.
+- **Anticiper** les quatre choses qu'une interface générée a le plus de mal à produire d'elle-même.
 
 ## Sommaire
 
@@ -112,7 +112,7 @@ En découlent trois réflexes qui tiennent ces deux jours : **le niveau de fid�
 - Savoir si le chemin de l'intention à l'action tient → un prototype cliquable, et seulement là.
 - Tester la réaction d'un utilisateur à un panier qu'il reconnaît → la maquette est légitime, à condition de dire à voix haute ce qu'elle ne teste pas.
 
-Une machine change la donne sur un point précis : **elle ne vous propose pas le niveau dont vous avez besoin, elle vous propose le plus coûteux à abandonner, dès la première demande.** Elle vous donne la finition du troisième cran avec les garanties du premier. Ce n'est pas un défaut qu'une meilleure invite corrige : c'est ce qu'elle est, une fabrique d'écrans finis, parce que ce sont des écrans finis qu'on lui a montrés.
+Une machine change la donne sur un point précis : **elle ne vous propose presque jamais le niveau dont vous avez besoin, elle vous propose le plus coûteux à abandonner, dès la première demande.** Elle vous donne la finition du troisième cran avec les garanties du premier. Ce n'est pas un défaut qu'une meilleure invite corrige : c'est ce qu'elle est, une fabrique d'écrans finis, parce que ce sont des écrans finis qu'on lui a montrés.
 
 Si vous voulez garder la liberté de jeter, **décidez du niveau avant de générer**, et écrivez ce que l'écran n'a pas encore à être.
 
@@ -194,7 +194,7 @@ Sont aussi recevables : une image qui avale le nom du produit, un séparateur q
 
 ## V. Ce qu'une interface générée rate par construction
 
-Les quatre absences qui suivent ne sont pas des ratés que la génération suivante comblera. Elles tiennent à ce qu'est un écran généré : **une image de logiciel**, pas un logiciel.
+Les quatre absences qui suivent ne sont pas des ratés que la génération suivante comblera d'elle-même. Elles tiennent à ce qu'est un écran généré : **une image de logiciel**, pas un logiciel.
 
 | Ce qui manque | Ce que l'écran laisse voir à la place | Ce que ça donne face à un utilisateur |
 | --- | --- | --- |
@@ -203,7 +203,7 @@ Les quatre absences qui suivent ne sont pas des ratés que la génération suiva
 | **La persistance** : ce qui survit au rafraîchissement, au retour arrière, à la semaine suivante | un écran qui a l'air de retenir, parce qu'il affiche des données | on remplit, on change d'écran, on revient : tout est perdu, et rien n'avait été décidé |
 | **Le comportement** : ce que fait le clic, le retour arrière, ce que devient une liste qui se vide | une position de bouton, une forme de curseur, une ombre au survol | le bouton « Valider le panier » ne fait rien ; le retour arrière sort de l'application ; personne ne sait ce qui est enregistré |
 
-Pourquoi *par construction*, et non par paresse du modèle ? Parce qu'un modèle a appris sur des **captures d'écrans publiés**, et un écran publié montre son état plein : un état d'erreur est rarement une capture, un panier vide encore moins. Il reproduit ce qui est représenté, pas ce qui est juste. Les trois dernières lignes, elles, n'existent pas du tout dans une image — rien ne se sauvegarde, ne se refuse, ne s'exécute dans une maquette. Ces trois-là ne peuvent pas être devinées : elles se **décident**. Et une décision qu'on ne prend pas est quand même prise, elle s'appelle « on verra plus tard ».
+Pourquoi *par construction*, et non par paresse du modèle ? Parce qu'un modèle a appris sur des **captures d'écrans publiés**, et un écran publié montre son état plein : un état d'erreur est rarement une capture, un panier vide encore moins. Il reproduit ce qui est représenté, et mal ce qui est juste. Les trois dernières lignes, elles, n'existent pas du tout dans une image — rien ne se sauvegarde, ne se refuse, ne s'exécute dans une maquette. Ces trois-là se devinent mal : elles se **décident**. Et une décision qu'on ne prend pas est quand même prise, elle s'appelle « on verra plus tard ».
 
 Un seul point commun à ces quatre absences, et c'est ce qui rend ces deux jours utiles : **elles s'écrivent.** Elles s'écrivent avant de générer, se complètent après, se contrôlent avec des outils qui les trouvent, se prouvent par des traces. Ce chapitre vous a montré un écran qui ne tenait que par sa finition ; les cinq qui suivent écrivent ce qui manque, et le font vérifier.
 
@@ -269,7 +269,7 @@ Un seul point commun à ces quatre absences, et c'est ce qui rend ces deux jours
 **Pourquoi :** le rythme des espacements est ce qui signale l'appartenance — des éléments rapprochés vont ensemble. Une valeur irrégulière donne un écran « aéré » qui ne se reproduit pas et ne se tient pas dans la suite du projet.
 
 **3. B.** Les états, la validation, la persistance et le comportement.
-**Pourquoi :** un écran généré est une image de logiciel ; il reproduit l'état plein, celui qu'on lui a montré, et n'a aucun mécanisme qui sauvegarde, refuse ou exécute. Les trois autres groupes sont justement ce qu'une machine génère le mieux, puisqu'on le voit sur toutes les interfaces publiées.
+**Pourquoi :** un écran généré est une image de logiciel ; il reproduit l'état plein, celui qu'on lui a montré, et n'a le plus souvent aucun mécanisme qui sauvegarde, refuse ou exécute. Les trois autres groupes sont justement ce qu'une machine génère le mieux, puisqu'on le voit sur toutes les interfaces publiées.
 
 **4. B.** Ce que vous testez est l'enchaînement : il faut pouvoir passer d'un écran à l'autre.
 **Pourquoi :** le niveau de fidélité doit être celui de la question posée. Une maquette soignée (A) déplacerait la discussion sur la finition ; trois croquis non reliés (C) ne montrent pas l'enchaînement, précisément ; le code (D) répond à la question, mais au prix de ne plus rien oser changer.
