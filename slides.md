@@ -129,13 +129,7 @@ Deux journées · deux outils · un écran vérifié
 
 <!-- Le vote a eu lieu à l'ouverture, sur l'écran projeté : on ne le relance pas ici, on révèle, un repère à la fois. -->
 
-<div class="split">
-<div class="split-media"><img src="assets/grille-revelation-ecran-panier.svg" alt="Le même écran de panier, avec quatre repères numérotés : 1 sur le badge « En stock » et les étoiles de la première ligne de produit, 2 sur les deux boutons du récapitulatif, 3 sur une bande hachurée collée au bord droit de la fenêtre, 4 sur trois cadres vides en pointillés sous la fenêtre"></div>
-
-[Écran testable en HTML : mêmes prix, mêmes boutons, à essayer](assets/ecran-panier.html)
-
-**Qui, dans cette salle, aurait pu dire à l'avance ce que cet écran affiche ?**
-</div>
+<div class="flex justify-center"><img src="assets/grille-revelation-ecran-panier.svg" alt="Le même écran de panier, avec quatre repères numérotés : 1 sur le badge « En stock » et les étoiles de la première ligne de produit, 2 sur les deux boutons du récapitulatif, 3 sur une bande hachurée collée au bord droit de la fenêtre, 4 sur trois cadres vides en pointillés sous la fenêtre" style="max-height:58vh"></div>
 
 ---
 
