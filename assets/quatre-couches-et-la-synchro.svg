@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-labelledby="qc qs" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="qc">Les quatre couches transmises au handoff, et la boucle de la synchro</title>
+  <desc id="qs">Diagramme en flowchart de gauche à droite. Quatre boîtes alignées, reliées par trois flèches pleines : « 1. Jetons — couleurs, espacements, typographies nommés », « 2. Noms — le mot du métier, un seul par objet », « 3. Outillage — ce qui lance, ce qui contrôle, ce qui formate », « 4. Gouvernance — qui écrit, qui relit, ce que le dépôt accepte ». Une flèche en pointillés, couleur brique, part du bas de la quatrième boîte, longe le bas du schéma de droite à gauche, puis remonte entrer dans le bas de la première boîte. Elle est étiquetée « la synchro rouvre le lien ».</desc>
+
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#3b5b8d"/>
+    </marker>
+    <marker id="fleche-alerte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#a4343a"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1279" height="379" rx="6" fill="#ffffff"/>
+
+  <!-- Couche 1 : jetons de style -->
+  <rect x="18" y="70" width="281" height="170" rx="10" fill="#eef2f9" stroke="#3b5b8d" stroke-width="1.8"/>
+  <text x="34" y="108" font-size="28" font-weight="700" fill="#1f3b5f">1. Jetons</text>
+  <text x="34" y="146" font-size="22" fill="#1f3b5f">couleurs,</text>
+  <text x="34" y="174" font-size="22" fill="#1f3b5f">espacements,</text>
+  <text x="34" y="202" font-size="22" fill="#1f3b5f">typographies nommés</text>
+
+  <!-- Couche 2 : noms de composants -->
+  <rect x="339" y="70" width="281" height="170" rx="10" fill="#eef2f9" stroke="#3b5b8d" stroke-width="1.8"/>
+  <text x="355" y="108" font-size="28" font-weight="700" fill="#1f3b5f">2. Noms</text>
+  <text x="355" y="146" font-size="22" fill="#1f3b5f">le mot du métier,</text>
+  <text x="355" y="174" font-size="22" fill="#1f3b5f">un seul</text>
+  <text x="355" y="202" font-size="22" fill="#1f3b5f">par objet</text>
+
+  <!-- Couche 3 : outillage -->
+  <rect x="660" y="70" width="281" height="170" rx="10" fill="#eef2f9" stroke="#3b5b8d" stroke-width="1.8"/>
+  <text x="676" y="108" font-size="28" font-weight="700" fill="#1f3b5f">3. Outillage</text>
+  <text x="676" y="146" font-size="22" fill="#1f3b5f">ce qui lance,</text>
+  <text x="676" y="174" font-size="22" fill="#1f3b5f">ce qui contrôle,</text>
+  <text x="676" y="202" font-size="22" fill="#1f3b5f">ce qui formate</text>
+
+  <!-- Couche 4 : gouvernance -->
+  <rect x="981" y="70" width="281" height="170" rx="10" fill="#dbe6f5" stroke="#3b5b8d" stroke-width="1.8"/>
+  <text x="997" y="108" font-size="28" font-weight="700" fill="#1f3b5f">4. Gouvernance</text>
+  <text x="997" y="146" font-size="22" fill="#1f3b5f">qui écrit, qui relit,</text>
+  <text x="997" y="174" font-size="22" fill="#1f3b5f">ce que le dépôt</text>
+  <text x="997" y="202" font-size="22" fill="#1f3b5f">accepte</text>
+
+  <!-- Les trois fleches pleines -->
+  <path d="M299,155 H335" fill="none" stroke="#3b5b8d" stroke-width="2.4" marker-end="url(#fleche)"/>
+  <path d="M620,155 H656" fill="none" stroke="#3b5b8d" stroke-width="2.4" marker-end="url(#fleche)"/>
+  <path d="M941,155 H977" fill="none" stroke="#3b5b8d" stroke-width="2.4" marker-end="url(#fleche)"/>
+
+  <!-- La boucle de la synchro : la quatrieme rouvre la premiere -->
+  <path d="M1121,240 V320 H158 V246" fill="none" stroke="#a4343a" stroke-width="2.8" stroke-dasharray="9 6" marker-end="url(#fleche-alerte)"/>
+  <text x="640" y="310" font-size="26" font-weight="700" fill="#a4343a" text-anchor="middle">la synchro rouvre le lien</text>
+
+  <rect x="0.5" y="0.5" width="1279" height="379" rx="6" fill="none" stroke="#d5d8de"/>
+</svg>

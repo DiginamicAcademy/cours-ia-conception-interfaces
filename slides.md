@@ -1681,6 +1681,14 @@ Le handoff est un instant, la synchro est une pratique.
 
 ---
 
+<!-- _class: lead -->
+
+**Quatre couches se transmettent. La synchro, elle, ne se transmet pas : elle se tient.**
+
+<div class="flex justify-center"><img src="assets/quatre-couches-et-la-synchro.svg" alt="Quatre boîtes alignées de gauche à droite, reliées par trois flèches pleines : 1. Jetons — couleurs, espacements, typographies nommés ; 2. Noms — le mot du métier, un seul par objet ; 3. Outillage — ce qui lance, ce qui contrôle, ce qui formate ; 4. Gouvernance — qui écrit, qui relit, ce que le dépôt accepte. La quatrième boîte est d'un bleu plus soutenu. Une flèche en pointillés couleur brique part du bas de cette quatrième boîte, longe le bas du schéma de droite à gauche, puis remonte entrer dans le bas de la première boîte ; elle est étiquetée « la synchro rouvre le lien »." style="width:1040px"></div>
+
+---
+
 ## B. Trois pratiques, et elles suffisent
 
 - ce que l'outil écrit porte un **signe** qui dit que ce n'est pas vous
