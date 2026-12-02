@@ -129,7 +129,9 @@ Deux journées · deux outils · un écran vérifié
 
 <!-- Le vote a eu lieu à l'ouverture, sur l'écran projeté : on ne le relance pas ici, on révèle, un repère à la fois. -->
 
-<div class="flex justify-center"><img src="assets/grille-revelation-ecran-panier.svg" alt="Le même écran de panier, avec quatre repères numérotés : 1 sur le badge « En stock » et les étoiles de la première ligne de produit, 2 sur les deux boutons du récapitulatif, 3 sur une bande hachurée collée au bord droit de la fenêtre, 4 sur trois cadres vides en pointillés sous la fenêtre" style="max-height:58vh"></div>
+<div class="flex justify-center"><img src="assets/grille-revelation-ecran-panier.svg" alt="Le même écran de panier, avec quatre repères numérotés : 1 sur le badge « En stock » et les étoiles de la première ligne de produit, 2 sur les deux boutons du récapitulatif, 3 sur une bande hachurée collée au bord droit de la fenêtre, 4 sur trois cadres vides en pointillés sous la fenêtre" style="max-height:380px"></div>
+
+<p style="text-align:center;font-size:0.8em"><a href="https://github.com/DiginamicAcademy/cours-ia-conception-interfaces/blob/main/assets/ecran-panier.html">Écran testable : github.com/DiginamicAcademy/cours-ia-conception-interfaces - assets/ecran-panier.html</a></p>
 
 ---
 
