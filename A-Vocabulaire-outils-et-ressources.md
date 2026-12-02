@@ -60,6 +60,8 @@ pour briller dans un compte rendu.
 ### B. Les mots du cours
 
 - **Brouillon de haute finition** — ce qu'est une interface générée : prête à montrer, rien de vérifié. Sa finition tient lieu de substance, et c'est ce qui la rend plus dangereuse qu'un croquis.
+- **Modèle** - un programme entraîné sur des exemples, pas écrit à la main : on lui donne un début, il produit la suite la plus probable. Le plus probable n'est pas le vrai : c'est ce qui reste quand personne n'a décidé.
+- **Libellé (d'un bouton)** - le verbe qui nomme l'action et, quand elle engage, la valeur qui part. Il s'entend seul au lecteur d'écran : il se relit comme une facture.
 - **Rendre l'écran vérifiable** — le geste qui occupe ces deux jours : écrire ce qui doit être vrai, le faire contrôler, itérer avec des preuves, transmettre en code.
 - **Spec (d'écran)** — la demande écrite en trois blocs, versionnée dans le dépôt, qui dit aussi ce qui n'est pas demandé. Une spec n'est pas un message.
 - **Triptyque** — les trois blocs d'une spec : surface produit, contexte d'usage, contraintes et goût. Un bloc absent ne simplifie pas l'écran, il laisse une décision orpheline.
@@ -72,6 +74,7 @@ pour briller dans un compte rendu.
 - **Croquis** — le premier niveau de fidélité : l'ordre et le nombre, quitte à le jeter sans que personne moufte. Le coût d'abandon est le vrai sujet.
 - **Maquette** — l'écran léché statique. Elle déplace la conversation sur la finition, et le fond disparaît sous sa présentation.
 - **Prototype cliquable** — l'écran relié aux autres. C'est le seul cran qui réponde à « est-ce le bon chemin ? ».
+- **Chemin (le parcours)** - la route de l'intention de l'utilisateur à l'action achevée, et reconnue par lui. Le mot du métier pour le point d'engagement est le *call to action*. Un écran n'est jamais seul : il est une étape de ce chemin.
 - **Enchaînement** — le mot du référentiel pour relier les écrans. Ce n'est pas un réglage d'outil, c'est une décision, et elle engage l'accessibilité.
 - **Handoff** — la transmission à l'équipe de développement. Le mot dit « passer par-dessus » : c'est le contresens à éviter, on ne balance pas une archive.
 - **Synchro** — la pratique continue qui remplace l'envoi unique : un lien ouvert dans les deux sens, que l'on entretient.

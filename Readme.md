@@ -47,4 +47,4 @@ Les durées ci-dessus sont celles des documents : en salle, les ateliers se jou
 
 ## Comment le cours est évalué
 
-Une seule note : un **QCM de 15 items**, en fin de second jour, 30 minutes, une tentative, sans IA. Il porte sur les six chapitres. L'atelier de synthèse (EX-07) ne se note pas : il se rend, comme la trace que vous savez faire le trajet entier de la demande à l'écran vérifié.
+Une seule note : un **QCM de 15 items dont trois à réponses multiples**, en fin de second jour, 30 minutes, une tentative, sans IA. Il porte sur les six chapitres. L'atelier de synthèse (EX-07) ne se note pas : il se rend, comme la trace que vous savez faire le trajet entier de la demande à l'écran vérifié. Les six autres ateliers ne sont pas notés non plus : ils servent à s'exercer, et ce qui se rend est une trace de travail, pas une note.

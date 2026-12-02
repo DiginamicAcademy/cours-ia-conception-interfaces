@@ -57,6 +57,8 @@ Deux choses sont écrites au tableau avec le vote, et volontairement pas dans ce
 
 ## II. Ce qu'un modèle remplit en silence
 
+Un **modèle** : un programme entraîné sur des exemples, et pas écrit à la main. On lui donne un début, il produit la suite la plus probable. Le plus probable n'est pas le vrai : c'est ce qui reste quand personne n'a décidé.
+
 Une demande d'écran n'est jamais complète : vous décrivez une intention, quelques champs, deux ou trois contraintes. Entre ce que vous avez dit et l'écran affiché, il y a un trou, et le modèle ne s'arrête pas au trou — il le comble, avec ce qui est **plausible**.
 
 | Ce que vous n'aviez pas dit | Ce que l'écran affiche | À qui appartient la décision |
@@ -78,7 +80,16 @@ Avec un collègue, l'affaire se règle par une question : « le prix avant le 
 2. **je ne l'avais pas dit** : la machine a choisi, et son choix se défend ;
 3. **je ne l'aurais pas dit comme ça** : la machine a choisi, et ce choix me déplace.
 
-La troisième colonne est la seule qui coûte quelque chose si on la laisse vide. Les deux premières se règlent en une phrase ; la troisième se règle en production, quand un utilisateur bute dessus.
+La troisième colonne est la seule qui coûte quelque chose si on la laisse vide.
+
+**Écrire un libellé : un verbe, une action.**
+
+- **Un verbe, une action.** Deux boutons, deux verbes différents : le même verbe sur deux actions promet deux fois le même contrat, et l'un des deux sera cliqué par erreur.
+- **Le verbe d'abord, la valeur si elle engage.** « Payer 20,20 € » dit ce qui part et ce qui est débité ; « Valider » laisse le lecteur deviner.
+- **Pas de phrase dans un bouton.** Un libellé se lit d'un coup. Au-delà de l'action nommée il se survole : les explications vont autour du bouton, pas dedans.
+- **Un mot, une chose.** « Continuer » ici, « Poursuivre » là, « Reprendre » plus bas : trois libellés pour la même action, et le lecteur croit en avoir trois.
+- **Le libellé s'entend seul.** Un lecteur d'écran annonce le bouton sans la page autour : « Valider » entendu seul ne dit ni l'action ni ce qu'elle coûte.
+- **Voilà pourquoi ce cours en parle.** Ces mots engagent votre action et votre montant. La machine, elle, rend ceux que son corpus voit partout : un libellé se relit comme une facture. Les deux premières se règlent en une phrase ; la troisième se règle en production, quand un utilisateur bute dessus.
 
 ## III. La fidélité est un niveau de question
 
@@ -125,7 +136,9 @@ Si vous voulez garder la liberté de jeter, **décidez du niveau avant de géné
 | **Hiérarchie et groupement** | ce qui est premier, ce qui va ensemble, ce qui est secondaire | tout a la même force : le prix et le nom à la même taille ; un séparateur qui coupe en deux ce qui formait un bloc | Un bel alignement ne dit pas ce qui va ensemble : l'espace blanc est un signe, pas une décoration |
 | **Couleur et contraste** | ce que l'œil lit vraiment, et ce que la couleur est seule à porter | texte gris pâle sur fond blanc ; deux gris voisins ; la couleur seule à porter un état | Un texte que tout le monde ne lit pas n'est pas du contenu, et ce n'est pas une affaire de goût |
 | **Rythme des espacements** | la régularité qui fait groupement, et se reproduit | 13 px là, 21 px plus bas, 27 px plus loin ; des cartes de hauteurs inégales | « Aéré » n'est pas une règle : une valeur irrégulière ne se reproduit pas et ne se tient pas |
-| **Parcours** | le chemin de l'intention à l'action, et ce qui le coupe | le bouton visible ne mène nulle part ; deux chemins pour une action ; pas de retour ; rien après la validation | Un bel écran isolé ne dit rien de la suite : un écran n'est jamais seul |
+| **Parcours** | le chemin de l'intention à l'action, et ce qui le coupe (le *call to action*) | le bouton visible ne mène nulle part ; deux chemins pour une action ; pas de retour ; rien après la validation | Un bel écran isolé ne dit rien de la suite : un écran n'est jamais seul |
+
+Le **chemin**, dans ce cours, c'est le parcours de l'utilisateur : de son intention à l'action achevée, et reconnue comme telle par celui qui l'a faite. Un écran n'est jamais seul, il est une étape de ce parcours.
 
 Le haut et le bas de cette liste se voient sans être designer. Le milieu se lit dans les valeurs, pas dans le rendu. Le bloc ci-dessous n'est pas un cours de CSS : c'est le même morceau d'écran avant et après, et les deux défauts sont lisibles dans les chiffres.
 
