@@ -2038,6 +2038,8 @@ Sans l'outil, le dossier répond quand même : d'où vient chaque couche, ce qu
 
 ## EX-07 - Un écran neuf, de la spec à la trace (60 min, binôme)
 
+**Le seul atelier du cours qui se fait à deux.** Les six autres se font seuls ; celui-ci tient soixante minutes d'affilée sur un seul poste, et sa trace se rend à deux.
+
 **Sujet : « Ce qui sort cette semaine »** — un second écran de *Panier Local*, la demande de Youssef au comptoir : tablette à plat, gants aux mains, une minute pour répondre.
 
 - **12 min** la spec en trois blocs, la valeur de contrôle, les quatre états — l'outil reste fermé.
