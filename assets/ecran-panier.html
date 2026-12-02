@@ -42,7 +42,6 @@
   .ligne {width: 508px}
   article.produit {display: flex; align-items: center; gap: 8px;
                    border-bottom: 1px solid #eef0f2; padding-bottom: 13px}
-  article.produit + article.produit {margin-top: 21px}
   article.produit.deux {margin-top: 13px}
   article.produit.trois {margin-top: 21px}
   article.produit.quatre {margin-top: 27px; border-bottom: 0}
@@ -69,7 +68,7 @@
   .montants {display: flex; justify-content: space-between; margin: 10px 0;
              font-size: 15px; color: #374151}
   .montants span:last-child {color: #111827}
-  .offerte {color: #1a7f43 !important}
+  .montants span.offerte {color: #1a7f43}
   .total {display: flex; justify-content: space-between; align-items: baseline;
           border-top: 1px solid #e5e7eb; margin-top: 14px; padding-top: 18px}
   .total span:first-child {font-size: 17px; font-weight: 700}
@@ -97,7 +96,7 @@
       <span>Points de retrait</span>
       <span>Mon compte</span>
     </nav>
-    <span class="badge-panier" aria-label="4 articles dans le panier">4</span>
+    <span class="badge-panier">4</span>
   </header>
 
   <p class="promo">−15 % sur votre première commande avec le code RENTREE</p>
@@ -157,7 +156,7 @@
       </article>
 
       <article class="produit trois">
-        <svg class="vignette" viewBox="0 0 48 48" role="img" aria-label="Filet de pommes de terre">
+        <svg class="vignette" viewBox="0 0 48 48" role="img" aria-label="Sac de pommes de terre">
           <rect width="48" height="48" rx="4" fill="#f6efe4"/>
           <path d="M14 42q-4-22 3-36h14q7 14 3 36z" fill="#d8b98b"/>
           <ellipse cx="21" cy="18" rx="5" ry="3.5" fill="#b17a3f"/>
