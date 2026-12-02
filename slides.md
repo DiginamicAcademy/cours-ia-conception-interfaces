@@ -36,13 +36,8 @@ style: |
   .media-reduit {display: flex; justify-content: center}
   .media-reduit img {max-height: 310px; width: auto}
   section.intercalaire {text-align: center}
-  section.intercalaire > p {font-size: 0.8em}
-  section.intercalaire .cols-2 {text-align: left; gap: 1.6em}
-  section.intercalaire ul {font-size: 0.62em; line-height: 1.3; margin: 0; padding-left: 1em}
-  section.intercalaire li {margin: 0; list-style: none}
-  section.intercalaire li.rubrique {color: #8393f0; font-weight: bolder; margin-top: 0.3em}
-  section.intercalaire li.detail {margin-left: 1.2em; list-style: circle}
-  section.intercalaire li.detail::marker {color: #8393f0}
+  section.intercalaire ul {display: inline-block; text-align: left; font-size: 0.95em; line-height: 1.45}
+  section.intercalaire li {color: #ccc}
 paginate: true
 header: "Concevoir des interfaces avec l'IA - du besoin au prototype"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
@@ -73,13 +68,7 @@ Deux journées · deux outils · un écran vérifié
 
 ---
 
-<!-- _class: statement -->
-
 > « Une maquette générée est plus dangereuse qu'un croquis. »
-
----
-
-## Pourquoi c'est plus dangereux qu'un croquis
 
 - Un croquis ne persuade personne ; une maquette bien typographiée persuade son auteur.
 - Sa finition tient lieu de substance, et dispense de vérifier.
@@ -155,39 +144,15 @@ En binôme, deux minutes, sur l'écran que vous venez de juger.
 > et son auteur est justement celui qui doit la vérifier.
 
 ---
-
 <!-- _class: intercalaire -->
 
-**Chapitre 01 - Une maquette finie est un risque**
+<h2>Sommaire</h2>
 
-<div class="cols-2">
-<div>
-<ul>
-<li class="rubrique">I. Un écran, un vote</li>
-<li class="detail">A. Montrez l'endroit précis</li>
-<li class="detail">B. Ce que la révélation montre, point par point</li>
-<li class="rubrique">II. Ce qu'un modèle remplit en silence</li>
-<li class="detail">A. Entre ce que vous avez dit et l'écran affiché, un trou</li>
-<li class="detail">B. Ce qui vient de la base, ce qui n'y est pas</li>
-<li class="detail">C. Deux mots, deux contrats</li>
-<li class="rubrique">III. La fidélité est un niveau de question</li>
-<li class="detail">A. Le même panier, trois fois</li>
-</ul>
-</div>
-<div>
-<ul>
-<li class="detail">B. Chaque niveau répond à une question, et à aucune autre</li>
-<li class="rubrique">IV. Quatre classes de défaut que la finition n'efface pas</li>
-<li class="detail">A. Quatre familles pour regarder un écran à deux et se comprendre</li>
-<li class="rubrique">V. Ce qu'une interface générée rate par construction</li>
-<li class="detail">A. Quatre absences qui ne sont pas des ratés</li>
-<li class="detail">B. Panier Local, le sujet d'étude</li>
-<li class="detail">C. Trois personnes, trois contraintes que l'on peut vérifier</li>
-<li class="detail">D. L'écran des deux jours : recherche, résultats, panier</li>
-<li class="detail">E. Ce que ces deux jours laissent derrière elle</li>
-</ul>
-</div>
-</div>
+- I. Un écran, un vote
+- II. Ce qu'un modèle remplit en silence
+- III. La fidélité est un niveau de question
+- IV. Quatre classes de défaut que la finition n'efface pas
+- V. Ce qu'une interface générée rate par construction
 
 ---
 
@@ -439,41 +404,16 @@ Un travail de binôme, mené en salle — et rien de tout cela ne porte sur l'ap
 # 02 - Écrire une spec d'écran
 
 ---
-
 <!-- _class: intercalaire -->
 
-**Chapitre 02 - Écrire une spec d'écran**
+<h2>Sommaire</h2>
 
-<div class="cols-2">
-<div>
-<ul>
-<li class="rubrique">Avant d'écrire quoi que ce soit</li>
-<li class="rubrique">I. Le triptyque : ce que votre demande doit couvrir</li>
-<li class="detail">A. Une machine ne devine pas, elle remplit</li>
-<li class="detail">B. Trois blocs, dans cet ordre</li>
-<li class="detail">C. Le triptyque, et sa quatrième flèche</li>
-<li class="detail">D. Le triptyque n'est pas une longueur</li>
-<li class="rubrique">II. Ce qu'une contrainte interdit d'inventer</li>
-<li class="detail">A. La même demande, mesurée</li>
-<li class="detail">B. Si je retire cette ligne, qu'est-ce que la machine aurait choisi à la place ?</li>
-<li class="detail">C. Des contraintes qui travaillent</li>
-</ul>
-</div>
-<div>
-<ul>
-<li class="rubrique">III. Un artefact vaut mieux qu'un adjectif</li>
-<li class="detail">A. Un adjectif n'est pas une information, c'est une direction</li>
-<li class="detail">B. Un même mot, trois écrans</li>
-<li class="detail">C. Trois artefacts, par effort croissant</li>
-<li class="rubrique">IV. Les critères d'acceptation d'un écran, et une définition de fini</li>
-<li class="detail">A. La forme d'une assertion vérifiable</li>
-<li class="detail">B. Les cinq familles : écrites, ou pas</li>
-<li class="detail">C. Une définition de fini qui n'est pas une opinion</li>
-<li class="rubrique">V. La spec est un fichier versionné, pas un message</li>
-<li class="detail">A. Où vit votre spec décide de tout le reste</li>
-</ul>
-</div>
-</div>
+- Avant d'écrire quoi que ce soit
+- I. Le triptyque : ce que votre demande doit couvrir
+- II. Ce qu'une contrainte interdit d'inventer
+- III. Un artefact vaut mieux qu'un adjectif
+- IV. Les critères d'acceptation d'un écran, et une définition de fini
+- V. La spec est un fichier versionné, pas un message
 
 ---
 
@@ -764,45 +704,14 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 > Ce qui sort d'ici n'est pas un résultat, c'est **une hypothèse très bien présentée**.
 
 ---
-
 <!-- _class: intercalaire -->
 
-**Chapitre 03 - L'écran par la machine**
+<h2>Sommaire</h2>
 
-<div class="cols-2">
-<div>
-<ul>
-<li class="rubrique">I. Ce qu'on vérifie avant d'ouvrir l'outil</li>
-<li class="detail">A. Avant de toucher à l'outil</li>
-<li class="detail">B. Le repli n'est pas une consolation</li>
-<li class="rubrique">II. Ce qu'on lui donne</li>
-<li class="detail">A. Des objets, pas des adjectifs</li>
-<li class="detail">B. DESIGN.md, le contrat de style</li>
-<li class="detail">C. Trois formulations, trois écrans</li>
-<li class="detail">D. Ce que la meilleure demande ne fabrique pas</li>
-<li class="rubrique">III. Ce qui en sort</li>
-<li class="detail">A. La grille, en quatre axes</li>
-<li class="detail">B. Ce qui manque, et ce qui arrive à la place</li>
-<li class="detail">C. Le piège de la finition, en version auteur</li>
-</ul>
-</div>
-<div>
-<ul>
-<li class="detail">D. Un outil en bêta, des libellés qui bougent</li>
-<li class="detail">E. Ce que l'archive contient vraiment</li>
-<li class="detail">F. La sortie se sépare en deux</li>
-<li class="detail">G. Ce que la sortie dit de votre spec</li>
-<li class="rubrique">IV. Itérer avec des preuves</li>
-<li class="detail">A. Anatomie d'une relance</li>
-<li class="detail">B. La fiche de contrôle : cinq colonnes</li>
-<li class="detail">C. Trois règles d'écriture, trois relances</li>
-<li class="detail">D. Une ligne, une chose</li>
-<li class="detail">E. L'annonce ne remplit pas la colonne</li>
-<li class="detail">F. Une capture prouve, ou elle décore</li>
-<li class="detail">G. La reprise</li>
-</ul>
-</div>
-</div>
+- I. Ce qu'on vérifie avant d'ouvrir l'outil
+- II. Ce qu'on lui donne
+- III. Ce qui en sort
+- IV. Itérer avec des preuves
 
 ---
 
@@ -1156,50 +1065,13 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 **Les quatre écrans que personne n'a dessinés**
 
 ---
-
 <!-- _class: intercalaire -->
 
-**Chapitre 04 - Les états et l'accès**
+<h2>Sommaire</h2>
 
-<div class="cols-2">
-<div>
-<ul>
-<li class="rubrique">I. Un écran n'est pas un écran, c'est quatre</li>
-<li class="detail">A. Les quatre écrans, dessinés</li>
-<li class="detail">B. Le même écran, quatre problèmes</li>
-<li class="detail">C. L'état vide — un fait, une explication, une sortie</li>
-<li class="detail">D. L'état de chargement — rassurer, et ne pas laisser cliquer deux fois</li>
-<li class="detail">E. L'état d'erreur — trois informations, une action</li>
-<li class="detail">F. Les cas limites — quand la donnée réelle arrive</li>
-<li class="detail">G. La ligne de panier face à la donnée réelle</li>
-<li class="detail">H. Voyez-le comme une machine à états</li>
-<li class="detail">I. Pourquoi la machine ne sert que l'état par défaut</li>
-<li class="detail">J. Trois formulations, trois résultats</li>
-<li class="rubrique">III. L'accessibilité n'est pas une opinion</li>
-<li class="detail">A. Deux référentiels nommés, avec leur version</li>
-<li class="detail">B. Six points qui se vérifient</li>
-</ul>
-</div>
-<div>
-<ul>
-<li class="detail">C. Ce que l'export produit souvent</li>
-<li class="detail">D. Ces six points, ce sont les trois personnes de Panier Local</li>
-<li class="detail">E. Ce que le clavier voit, ce que le lecteur annonce</li>
-<li class="detail">F. Deux écritures du même bouton</li>
-<li class="detail">G. Lancer l'audit, lire les items — pas la note</li>
-<li class="detail">H. Ce qu'un audit ne trouvera jamais</li>
-<li class="detail">I. Quatre audits, un par état</li>
-<li class="rubrique">V. La relance change le résultat</li>
-<li class="detail">A. Ce que dit l'étude, et ce qu'on en garde</li>
-<li class="detail">B. La liste n'est pas une politesse, c'est un capteur</li>
-<li class="detail">C. Écrire une relance qui porte (1/2)</li>
-<li class="detail">D. Le gris de l'item 2, mesuré</li>
-<li class="detail">E. Écrire une relance qui porte (2/2)</li>
-<li class="detail">F. Mesurer l'écart — le tableau que vous remplirez</li>
-<li class="detail">G. Jour 2 - la reprise</li>
-</ul>
-</div>
-</div>
+- I. Un écran n'est pas un écran, c'est quatre
+- III. L'accessibilité n'est pas une opinion
+- V. La relance change le résultat
 
 ---
 
@@ -1627,39 +1499,18 @@ Aucune matière nouvelle n'est apportée : le jour 2 repart de ce qui tient dé
 Un écran tout seul ne dit pas s'il est juste : il dit qu'il est joli.
 
 ---
-
 <!-- _class: intercalaire -->
 
-**Chapitre 05 - Le prototype qui devient du code**
+<h2>Sommaire</h2>
 
-<div class="cols-2">
-<div>
-<ul>
-<li class="rubrique">Quatre crans, quatre questions</li>
-<li class="rubrique">Écrire la question avant de cliquer</li>
-<li class="rubrique">Le référentiel a un mot : enchaînement</li>
-<li class="rubrique">Relier les trois écrans, dans les deux sens</li>
-<li class="rubrique">Ce que l'enchaînement montre</li>
-<li class="rubrique">Relier sans retravailler</li>
-<li class="rubrique">III. Récupérer le dossier, et le relire</li>
-<li class="detail">A. Trois façons de récupérer le dossier</li>
-<li class="detail">B. Le geste, pas le libellé</li>
-</ul>
-</div>
-<div>
-<ul>
-<li class="detail">C. L'arborescence qui arrive</li>
-<li class="detail">D. Trois questions à poser aux fichiers</li>
-<li class="detail">E. Huit signes à chercher dans le code généré</li>
-<li class="rubrique">IV. Le handoff n'est pas un envoi</li>
-<li class="detail">A. Quatre couches, dont trois ne sont pas dans l'archive</li>
-<li class="detail">B. Trois pratiques, et elles suffisent</li>
-<li class="detail">C. Ce qui survit, ce qui meurt</li>
-<li class="detail">D. Ce qui survit, ce qui meurt</li>
-<li class="detail">E. Note de lecture : les outils écartés, et pourquoi</li>
-</ul>
-</div>
-</div>
+- Quatre crans, quatre questions
+- Écrire la question avant de cliquer
+- Le référentiel a un mot : enchaînement
+- Relier les trois écrans, dans les deux sens
+- Ce que l'enchaînement montre
+- Relier sans retravailler
+- III. Récupérer le dossier, et le relire
+- IV. Le handoff n'est pas un envoi
 
 ---
 
@@ -1927,39 +1778,12 @@ il récupère des engagements.
 ## Les capteurs, la dette immédiate, les traces
 
 ---
-
 <!-- _class: intercalaire -->
 
-**Chapitre 06 - Tenez l'écran**
+<h2>Sommaire</h2>
 
-<div class="cols-2">
-<div>
-<ul>
-<li class="rubrique">I. Vous surveillez le code</li>
-<li class="detail">A. Le code est surveillé. L'écran, regardé.</li>
-<li class="detail">B. Deux entonnoirs, un seul geste</li>
-<li class="detail">C. L'œil ne compte pas comme capteur</li>
-<li class="rubrique">II. Deux capteurs</li>
-<li class="detail">A. Le relevé du 23/11/2026 : dix candidats, deux faits</li>
-<li class="detail">B. Les deux retenus, et leur limite à chacun</li>
-<li class="detail">C. Deux capteurs, deux objets</li>
-<li class="detail">D. html-validate rend <code>fichier:ligne:colonne</code></li>
-</ul>
-</div>
-<div>
-<ul>
-<li class="detail">E. Lighthouse rend un rapport par catégorie</li>
-<li class="detail">F. En salle : on sert la page, on ne l'ouvre pas</li>
-<li class="detail">G. Servir la page, ou n'importe quoi d'autre</li>
-<li class="detail">H. Un rapport vert n'est pas un écran accessible</li>
-<li class="detail">I. La dette est là à la sortie de la machine</li>
-<li class="detail">J. Ce que le dossier contient déjà</li>
-<li class="detail">K. Un commit pour la machine, un commit pour vous</li>
-<li class="detail">L. Et si l'outil disparaît</li>
-<li class="detail">M. Ce qui survit, et où cela se pose</li>
-</ul>
-</div>
-</div>
+- I. Vous surveillez le code
+- II. Deux capteurs
 
 ---
 
