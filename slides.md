@@ -91,9 +91,7 @@ Deux journées · deux outils · un écran vérifié
 
 ---
 
-## Le compte Google : une consigne, pas une note de bas de page
-
-- Le CFA ne fournit pas de compte : chacun arrive avec le sien.
+## Le compte Google
 - Une adresse qui n'est pas une adresse @gmail.com peut être refusée.
 - Un compte d'entreprise peut ne pas charger l'application.
 - Testez la veille, avec le compte exact que vous utiliserez en séance.
