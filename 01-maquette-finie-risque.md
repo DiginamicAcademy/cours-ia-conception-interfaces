@@ -24,6 +24,7 @@
 - [III. La fidélité est un niveau de question](#iii-la-fidélité-est-un-niveau-de-question)
 - [IV. Quatre classes de défaut que la finition n'efface pas](#iv-quatre-classes-de-défaut-que-la-finition-nefface-pas)
 - [V. Ce qu'une interface générée rate par construction](#v-ce-quune-interface-générée-rate-par-construction)
+- [VI. Ce que le métier a déjà nommé](#vi-ce-que-le-métier-a-déjà-nommé)
 
 ## I. Un écran, un vote
 
@@ -219,6 +220,33 @@ Les quatre absences qui suivent ne sont pas des ratés que la génération suiva
 Pourquoi *par construction*, et non par paresse du modèle ? Parce qu'un modèle a appris sur des **captures d'écrans publiés**, et un écran publié montre son état plein : un état d'erreur est rarement une capture, un panier vide encore moins. Il reproduit ce qui est représenté, et mal ce qui est juste. Les trois dernières lignes, elles, n'existent pas du tout dans une image — rien ne se sauvegarde, ne se refuse, ne s'exécute dans une maquette. Ces trois-là se devinent mal : elles se **décident**. Et une décision qu'on ne prend pas est quand même prise, elle s'appelle « on verra plus tard ».
 
 Un seul point commun à ces quatre absences, et c'est ce qui rend ces deux jours utiles : **elles s'écrivent.** Elles s'écrivent avant de générer, se complètent après, se contrôlent avec des outils qui les trouvent, se prouvent par des traces. Ce chapitre vous a montré un écran qui ne tenait que par sa finition ; les cinq qui suivent écrivent ce qui manque, et le font vérifier.
+
+## VI. Ce que le métier a déjà nommé
+
+Ce cours parle d'écrans, de chemins et de libellés. Le métier a des mots pour ces choses, et vous les entendrez en entreprise comme dans une offre d'emploi. Deux d'entre eux manqueraient à tout ce qui précède, et il faut les poser d'abord.
+
+L'**UX** (*user experience*, l'expérience utilisateur) est ce que quelqu'un **traverse** pour finir son action : ce qu'il comprend, ce qu'il essaie, ce qui l'arrête, et s'il repart avec son panier payé. L'**UI** (*user interface*, l'interface) est ce qu'il **voit et touche** : les écrans, les boutons, les mots dessus. Ce cours travaille l'UI à chaque atelier, et l'UX par un bout : le chemin de l'intention à l'action, et ce qui le coupe. Il ne fait pas la méthode complète, pas d'entretien utilisateur ni de test d'usage avec des gens réels ; ces deux-là se rencontrent dans les cours de conception, ou sur le terrain.
+
+Ces mots viennent en paquets, et avec des règles. Certaines ont été mesurées, d'autres jamais, et la plus répandue du web est de celles-là.
+
+**La règle des trois clics** tient en une phrase : aucune information à plus de trois clics. Elle circule depuis au moins *Taking Your Talent to the Web* de Jeffrey Zeldman (2001), qui l'énonce sans une seule donnée à l'appui, et elle n'est toujours appuyée par aucune étude publiée. Le test de Joshua Porter, repris par le Nielsen Norman Group en 2019, ne trouve ni hausse de l'abandon ni baisse de satisfaction au-delà de trois clics. Jakob Nielsen, dans *Prioritizing Web Usability*, rapporte le contre-exemple exact : sur un site marchand, la capacité à retrouver un produit avait **augmenté de 600 %** quand les produits s'étaient éloignés d'un clic, quatre clics depuis la page d'accueil au lieu de trois.
+
+Compter les clics ne mesure rien, pour trois raisons posées par le Nielsen Norman Group : le nombre dépend de la complexité de la tâche et pas seulement du design ; tous les clics ne se valent pas, ouvrir un accordéon n'est pas charger une page ; et un décompte ne dit pas ce que l'utilisateur fait vraiment, ni où il se perd. Ce que la règle voulait protéger existe pourtant, et cela a un nom : le **coût d'interaction**, le temps et l'attention que chaque geste ajoute.
+
+Ce qui tient à la place se vérifie, et ce cours l'entraîne déjà : le **scent informationnel**, ce que le nom d'un lien promet de ce qu'il y a derrière, c'est la section II de ce chapitre ; le **repérage**, savoir où l'on est et combien il reste, ce sont les décisions d'écran du chapitre 05 ; et l'arbitrage **profondeur contre largeur** d'une arborescence se mesure du côté du nombre de choix par la **loi de Hick**. Deux mythes du web se contredisent d'ailleurs, pas plus de trois clics et pas plus de sept rubriques principales, et un catalogue un peu fourni ne peut pas tenir les deux. C'est la raison pour laquelle ce cours préfère un capteur mesuré à une règle héritée.
+
+Les mots que vous rencontrerez, ce qu'ils mesurent vraiment, et où ce cours les touche :
+
+| Mot | Ce qu'il mesure vraiment | Où ce cours le touche |
+| --- | --- | --- |
+| **Coût d'interaction** | le temps et l'attention ajoutés par chaque geste, pas le nombre de clics | la relance item par item du chapitre 03 |
+| **Scent informationnel** | ce que le nom d'un lien promet de ce qu'il y a derrière | les libellés de la section II, la couche « noms de composants » du chapitre 05 |
+| **Repérage** (*wayfinding*, fil d'Ariane) | si l'utilisateur sait où il est et ce qui lui reste à faire | « rien après la validation », la famille Parcours de la section IV |
+| **Affinage progressif** (*progressive disclosure*) | montrer le minimum, donner la suite sur demande | les quatre états du chapitre 04 : l'état par défaut n'est pas l'écran entier |
+| **Loi de Hick** | le temps de décision croît avec le nombre de choix proposés | « un mot, une chose » en section II, les rubriques d'un menu |
+| **Loi de Fitts** | le temps à atteindre une cible selon sa taille et la distance à parcourir | la taille minimale des cibles, item 4 du chapitre 04 (24 px sur 24 en WCAG 2.2) |
+| **Heuristiques de Nielsen** | dix contrôles d'utilisabilité, la liste la plus répandue du métier | la table des huit défauts typiques du code généré, chapitre 05, en est l'équivalent écrit pour la machine |
+| **Loi de Jakob** | l'utilisateur passe l'essentiel de son temps sur d'autres sites, et attend la même chose chez vous | la machine, elle, rend ce que son corpus voit partout |
 
 ## Aller plus loin
 

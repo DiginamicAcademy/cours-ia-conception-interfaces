@@ -30,6 +30,8 @@ pour briller dans un compte rendu.
 | Sigle ou nom | Développement | Ce que c'est, dans ces deux jours |
 |---|---|---|
 | IA | intelligence artificielle | Le générateur : il ne devine pas, il **remplit**, avec ce qu'il a le plus vu. |
+| UI | user interface | Ce que l'utilisateur **voit et touche** : les écrans, les boutons, les mots dessus. L'objet de chaque atelier de ces deux jours. |
+| UX | user experience | Ce que l'utilisateur **traverse** pour finir son action : ce qu'il comprend, ce qu'il essaie, ce qui l'arrête, et s'il repart avec son action achevée. Ces deux jours la travaillent par un bout, le chemin de l'intention à l'action. |
 | HTML | HyperText Markup Language | La structure de l'écran. Elle se valide, donc elle se contrôle. |
 | CSS | Cascading Style Sheets | La présentation : couleurs, tailles, espacements. C'est là que vivent les contrastes et les valeurs qui dérivent. |
 | Tailwind | — (bibliothèque de classes utilitaires CSS) | Ce que les exports écrivent le plus souvent : des utilitaires dans le HTML, donc des valeurs à relire à la source. |
@@ -98,6 +100,16 @@ pour briller dans un compte rendu.
 - **Donnée de démonstration** — les produits que vous n'avez jamais listés. Sans relecture, elle voyage jusqu'en production.
 - **Artefact** — un objet concret donné à la machine à la place d'un adjectif : un croquis, une capture datée, l'écran qui existe déjà.
 - **Dater, épingler, garder les sorties** — ce qui survit à l'outil. Une maquette qui n'existe que chez l'éditeur n'est pas à vous, elle est empruntée.
+
+- **Coût d'interaction** - le temps et l'attention que chaque geste ajoute. Ce n'est pas un nombre de clics : deux clics qui obligent à relire une page coûtent plus cher que dix qui coulent.
+- **Scent informationnel** - ce que le nom d'un lien ou d'un bouton promet de ce qu'il y a derrière. C'est ce qui fait qu'un chemin long se parcourt sans frustration. Le terme vient de la recherche d'information (Pirolli et Card) ; en salle, il se dit aussi : le libellé annonce-t-il la couleur ?
+- **Repérage** - savoir où l'on est et ce qui reste à faire : fil d'Ariane, titre de page, étape courante. Rien de tout cela n'apparaît dans une maquette statique, comme l'état vide.
+- **Affinage progressif** - montrer le minimum pour agir, donner la suite sur demande. Le contre-pied du menu qui affiche tout : l'état par défaut d'un écran n'est pas l'écran entier.
+- **Loi de Hick** - le temps de décision croît avec le nombre de choix proposés. Elle ne fixe pas de maximale de rubriques, elle explique pourquoi une liste de vingt options se lit lentement.
+- **Loi de Fitts** - le temps qu'il faut pour atteindre une cible dépend de sa taille et de la distance à parcourir. C'est le motif pour lequel une cible tactile a une taille minimale, et un point d'audit.
+- **Heuristiques de Nielsen** - dix contrôles d'utilisabilité énoncés par Jakob Nielsen, la liste la plus répandue du métier. Elles jugent un écran ; les huit signes du chapitre 05 jugent du code.
+- **Loi de Jakob** - l'utilisateur passe l'essentiel de son temps sur d'autres sites et arrive chez vous avec ces habitudes. C'est exactement ce que reproduit un modèle entraîné sur le web : la fréquence commune, pas votre produit.
+- **Règle des trois clics** - « aucune information à plus de trois clics ». Énoncée sans aucune donnée depuis Zeldman en 2001, jamais confirmée depuis : le nombre de clics ne prédit ni l'abandon ni la satisfaction. Ce qui prédit, c'est le scent informationnel et le repérage.
 
 ### C. Les mots de l'accessibilité
 

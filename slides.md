@@ -116,6 +116,7 @@ Deux journées · deux outils · un écran vérifié
 - III. La fidélité est un niveau de question
 - IV. Quatre classes de défaut que la finition n'efface pas
 - V. Ce qu'une interface générée rate par construction
+- VI. Ce que le métier a déjà nommé
 
 ---
 
@@ -361,6 +362,50 @@ La fiche est fournie, on ne la refait pas — on l'ouvre quatre fois sur les deu
 - Les traces : un commit pour la demande, un pour la sortie, les captures datées.
 
 Un travail individuel, mené en salle — et rien de tout cela ne porte sur l'apparence.
+
+---
+
+<!-- _class: section -->
+
+# VI. Ce que le métier a déjà nommé
+
+---
+
+## A. L'UX, l'UI, et une règle qui n'a jamais été mesurée
+
+- **UX** (*user experience*) : ce que quelqu'un **traverse** pour finir son action - ce qu'il comprend, ce qu'il essaie, ce qui l'arrête, et s'il repart avec son panier payé.
+- **UI** (*user interface*) : ce qu'il **voit et touche** - les écrans, les boutons, les mots dessus.
+
+Ce cours travaille l'UI à chaque atelier, et l'UX par un bout : le chemin de l'intention à l'action, et ce qui le coupe. Pas d'entretien utilisateur, pas de test d'usage avec des gens réels - la méthode complète est ailleurs.
+
+Ces mots viennent avec des règles. L'une des plus répétées du web n'a jamais été mesurée.
+
+---
+
+## B. La règle des trois clics n'est appuyée par aucune donnée
+
+« Aucune information à plus de trois clics » - énoncée sans une seule donnée par Zeldman, *Taking Your Talent to the Web* (2001), et jamais confirmée depuis.
+
+- Le test de Joshua Porter (repris par le Nielsen Norman Group, 2019) : au-delà de trois clics, ni hausse de l'abandon, ni baisse de satisfaction.
+- Jakob Nielsen, *Prioritizing Web Usability* : la capacité à retrouver un produit avait **augmenté de 600 %** quand les produits s'étaient **éloignés** d'un clic - quatre clics au lieu de trois.
+- Deux mythes se contredisent : pas plus de trois clics, et pas plus de sept rubriques. Un catalogue un peu fourni ne tient pas les deux.
+
+Compter les clics ne mesure rien : cela dépend de la tâche, tous les clics ne se valent pas, et un décompte ne dit pas où l'on se perd. Ce qui tient porte un nom - le **coût d'interaction**, et le **scent informationnel**.
+
+---
+
+## C. Les mots que vous rencontrerez
+
+| Mot | Ce qu'il mesure vraiment | Où ce cours le touche |
+|---|---|---|
+| Coût d'interaction | le temps et l'attention de chaque geste, pas les clics | la relance item par item, chapitre 03 |
+| Scent informationnel | ce que le nom d'un lien promet | les libellés, section II |
+| Repérage (*wayfinding*) | savoir où l'on est et ce qui reste | la famille Parcours, section IV |
+| Affinage progressif | le minimum d'abord, la suite sur demande | les quatre états, chapitre 04 |
+| Loi de Hick | le temps de décision croît avec le nombre de choix | « un mot, une chose », section II |
+| Loi de Fitts | le temps de atteindre une cible selon taille et distance | la taille des cibles, item 4 chapitre 04 |
+
+Les dix heuristiques de Nielsen jugent un écran ; nos huit signes jugent le code. La **loi de Jakob** rappelle que l'utilisateur arrive avec les habitudes des autres sites - et la machine, avec la fréquence des autres écrans.
 
 ---
 
