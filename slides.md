@@ -184,6 +184,8 @@ Un modèle : un programme entraîné sur des exemples, pas écrit à la main. On
 Le catalogue ne contient **aucune quantité** : ce panier en a pourtant, donc un total.
 
 **Rien à l'écran ne distingue les nombres qui viennent de la base de ceux qui ont été ajoutés pour remplir le cadre.**
+
+**Le nombre qui n'est nulle part devient un engagement :** une quantité inventée se compte, se facture, et s'exécute au premier client qui la croit.
 </div>
 
 ---
@@ -193,10 +195,19 @@ Le catalogue ne contient **aucune quantité** : ce panier en a pourtant, donc u
 <div class="split">
 <div class="split-media"><img src="assets/deux-boutons-deux-contrats.svg" alt="Deux boutons de même taille et même forme : à gauche « Valider le panier », sous lequel il est écrit « engage un paiement » ; à droite « Continuer mes achats », sous lequel « remet la commande à demain »"></div>
 
-**Un champ rempli n'est plus une question : c'est une réponse que personne n'a relue.**
-
 Personne n'a écrit ces deux verbes.
 </div>
+
+---
+
+## D. Écrire un libellé : un verbe, une action
+
+- **Un verbe, une action.** Deux boutons, deux verbes différents : le même verbe sur deux actions promet deux fois le même contrat, et l'un des deux sera cliqué par erreur.
+- **Le verbe d'abord, la valeur si elle engage.** « Payer 20,20 € » dit ce qui part et ce qui est débité ; « Valider » laisse le lecteur deviner.
+- **Pas de phrase dans un bouton.** Un libellé se lit d'un coup. Au-delà de l'action nommée il se survole : les explications vont autour du bouton, pas dedans.
+- **Un mot, une chose.** « Continuer » ici, « Poursuivre » là, « Reprendre » plus bas : trois libellés pour un seul chemin, et le lecteur croit en avoir trois.
+- **Le libellé s'entend seul.** Un lecteur d'écran annonce le bouton sans la page autour : « Valider » entendu seul ne dit ni l'action ni ce qu'elle coûte.
+- **Voilà pourquoi ce cours en parle.** Ces mots engagent votre action et votre montant. La machine, elle, rend ceux que son corpus voit partout : un libellé se relit comme une facture.
 
 ---
 
