@@ -41,7 +41,7 @@ Le risque est assumé, et il vaut mieux le lire ici que le découvrir en salle 
 
 ### B. Le repli n'est pas une consolation
 
-Si votre poste n'ouvre pas l'outil, vous ne sortez pas de l'atelier les mains vides : **vous travaillez sur la sortie d'un autre binôme.** Vous menez la relecture en quatre axes, vous remplissez la fiche de contrôle, vous écrivez les relances — le binôme qui a l'outil les joue sur son compte, et vous gardez chacune d'elles dans votre dépôt.
+Si votre poste n'ouvre pas l'outil, vous ne sortez pas de l'atelier les mains vides : **vous travaillez sur la sortie d'un voisin.** Vous menez la relecture en quatre axes, vous remplissez la fiche de contrôle, vous écrivez les relances — le voisin qui a l'outil les joue sur son compte, et vous gardez chacune d'elles dans votre dépôt.
 
 Ce n'est pas un lot de secours, c'est l'objet du chapitre : relire une sortie générée et conduire une relance. L'avoir produite de ses propres clics ne garantit rien — le chapitre 01 a montré une salle votant sur un écran que personne n'avait décidé.
 
@@ -50,7 +50,7 @@ Ce n'est pas un lot de secours, c'est l'objet du chapitre : relire une sortie g
 Aucun support, aucune page commerciale, aucun souvenir de septembre ne dit ce qu'un compte gratuit permet un matin de novembre. **Ce relevé se fait, il ne se récite pas.** Concrètement :
 
 - avant la séance, le formateur ouvre l'outil **avec un compte non payant** et note ce que ce compte autorise pour une journée : ce qu'une génération consomme, ce qu'une retouche ciblée consomme aussi, et ce qui s'affiche quand il ne reste plus rien. Ce relevé est fait pour la séance ; il n'est pas recopié dans ce support, où il vieillirait plus vite que le reste ;
-- à l'entrée de l'atelier, chaque binôme relève **son** état de compte, et note ce que l'outil annonce lorsqu'il est à sec.
+- à l'entrée de l'atelier, chacun relève l'état de **son** compte, et note ce que l'outil annonce lorsqu'il est à sec.
 
 Et la règle qui tranche d'avance toute discussion : **une barrière payante se remplace, elle ne se contourne pas.** Personne n'achète de quoi alimenter une séance, personne n'ouvre un second compte pour franchir un quota — ce serait changer l'exercice pour sauver l'outil. Si l'un des deux logiciels du cours passait derrière un paiement ou un quota bloquant en salle, on en prendrait un autre : les gestes de ce chapitre se transfèrent sans être réécrits, et rien de ce que vous rendez ici n'exige un compte ouvert — tout tient dans des fichiers que vous pouvez écrire sans lui.
 
@@ -265,17 +265,17 @@ Une capture n'est pas une preuve parce qu'elle montre quelque chose. Elle en est
 
 Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : une capture collée dans une messagerie n'est pas une trace (chapitre 06, IV). Le geste tient en une ligne : **une capture ne prouve que ce qu'elle nomme.**
 
-### EX-03 - Générer, confronter, relancer trois fois (25 min, binôme, débrief 5 min)
+### EX-03 - Générer, confronter, relancer trois fois (25 min, individuel, débrief 5 min)
 
 **Contexte.** Vous avez votre spec, écrite au chapitre 02, et votre compte, vérifié la veille. On ne produit **qu'un seul écran** : celui de la fiche *Panier Local* — la recherche, ses résultats, le panier. La consigne qui règle tout le reste : **jamais « refais-moi ça mieux »**.
 
 **Déroulé (25 min).**
 
-1. **3 min — ce qu'on donne.** Collez la spec telle quelle, ajoutez les quelques lignes de votre `DESIGN.md` (interdits compris) et la liste des contraintes de la fiche, § V. Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous prenez la sortie du binôme d'à côté** et vous faites tout le reste avec lui : relecture, fiche, relances — qu'il jouera sur son compte.
+1. **3 min — ce qu'on donne.** Collez la spec telle quelle, ajoutez les quelques lignes de votre `DESIGN.md` (interdits compris) et la liste des contraintes de la fiche, § V. Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous prenez la sortie du voisin d'à côté** et vous faites tout le reste avec lui : relecture, fiche, relances — qu'il jouera sur son compte.
 2. **4 min — la première sortie.** Générez. Ouvrez le rendu. Nommez et datez la capture : elle porte l'affirmation « première sortie, écran plein, largeur par défaut ».
 3. **6 min — la confrontation.** Les huit contraintes de la fiche, § V, une par une, avec un verdict à chaque ligne : présent, absent, ou absent de la spec. Vous complétez les deux premiers axes de la grille — composants et données. Les deux autres restent vides : c'est le chapitre suivant.
 4. **7 min — les trois relances, jouées dans l'ordre.** Chacune ne demande **qu'une chose** et dit ce que vous regarderez après. Vous remplissez la fiche de contrôle au fil de l'eau. Si le temps manque avant la troisième, vous la rendez **écrite**, avec ce que vous en attendiez et la mention « non jouée » : une relance écrite et non jouée est une trace, une relance jouée sans être consignée n'est rien.
-5. **5 min — débrief** avec le binôme d'à côté, puis la trace : fiche de contrôle remplie, les trois relances telles qu'écrites, la capture de la troisième sortie, et **une ligne sur ce qui reste à redemander**. Cette dernière ligne nourrit le chapitre 04 : ce n'est pas un aveu d'échec.
+5. **5 min — débrief** avec le voisin d'à côté, puis la trace : fiche de contrôle remplie, les trois relances telles qu'écrites, la capture de la troisième sortie, et **une ligne sur ce qui reste à redemander**. Cette dernière ligne nourrit le chapitre 04 : ce n'est pas un aveu d'échec.
 
 **Livrables, rendus en fin d'atelier :** la fiche de contrôle avec ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
 

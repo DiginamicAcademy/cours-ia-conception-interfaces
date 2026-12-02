@@ -151,7 +151,7 @@ Chacune de ces lignes ferme une porte, et se vérifie sur votre rendu sans discu
 
 ## VI. Le livrable des deux jours, et quand il est fini
 
-Le livrable du binôme : une spec en trois blocs, un écran généré, ses quatre états, un rapport
+Le livrable de chacun : une spec en trois blocs, un écran généré, ses quatre états, un rapport
 d'audit d'accessibilité et la relance qui l'a corrigé, un prototype cliquable, le dossier de code.
 Rien ci-dessous ne porte sur l'apparence.
 

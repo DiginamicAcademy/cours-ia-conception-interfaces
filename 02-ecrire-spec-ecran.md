@@ -191,7 +191,7 @@ grep -o 'alt='  rendus/02-recherche-produits/index.html | wc -l   # nombre d'alt
 
 C'est du bricolage, et c'est exactement l'intérêt : une définition de fini n'a pas besoin d'être élégante, elle a besoin de **ne pas être une opinion**. Ce que la commande ne peut pas atteindre reste à votre main — aucun texte qui chevauche son voisin à la largeur étroite, aucun bouton dont la cible est minuscule — et s'écrit comme tel, en ligne qu'un humain coche. Ce qui serait grave, c'est de ne rien écrire du tout et de s'en remettre à l'impression générale. Or l'impression générale, sur un écran fini, c'est précisément ce qui vous a menti au chapitre 01.
 
-### EX-02 - La même demande, deux fois (25 min, binôme, débrief collectif)
+### EX-02 - La même demande, deux fois (25 min, individuel, débrief collectif)
 
 **Contexte.** Nous travaillons sur *Panier Local*, une plateforme de commande auprès de producteurs locaux. L'écran de ces deux jours est celui par lequel tout passe : **la recherche de produits et son panier** — un champ de recherche, une liste de produits, des filtres, un panier accessible depuis l'en-tête.
 
@@ -219,7 +219,7 @@ C'est du bricolage, et c'est exactement l'intérêt : une définition de fini n
 - [ ] la ligne « ce qui a été inventé » n'est pas vide dans la colonne de gauche ;
 - [ ] vous pouvez désigner, sur l'un des deux rendus, **une ligne de votre spec qui a empêché une invention**.
 
-**Débrief collectif.** Chaque binôme lit une ligne de sa grille. Au tableau, on ne retient que deux choses : la case où le flou a coûté le plus cher, et la ligne de spec qui a le mieux tenu.
+**Débrief collectif.** Chacun lit une ligne de sa grille. Au tableau, on ne retient que deux choses : la case où le flou a coûté le plus cher, et la ligne de spec qui a le mieux tenu.
 
 <details>
 <summary>Voir la correction</summary>

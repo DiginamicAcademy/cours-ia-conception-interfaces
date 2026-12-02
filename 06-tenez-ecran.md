@@ -123,13 +123,13 @@ Un point de salle, sans lequel l'atelier ne démarre pas : **Lighthouse se lanc
 
 **Les tests visuels.** Capturer l'écran en image et comparer à une référence promet de surveiller le rendu : c'est le faux positif garanti d'une salle multi-postes. Le rendu dépend du système d'exploitation, des polices installées, du mode sans interface graphique et jusqu'à l'état d'alimentation du poste — les outils qui font cela le documentent eux-mêmes. Le rapport vous annoncera « l'image a changé » alors que seule la machine a changé, et vous passerez l'atelier à justifier du bruit.
 
-### EX-06 - Deux capteurs, une correction (20 min, binôme, avec débrief)
+### EX-06 - Deux capteurs, une correction (20 min, individuel, avec débrief)
 
-**Contexte.** Vous avez votre écran, votre code et vos critères d'acceptation. Vous n'avez plus votre objectivité : vous regardez ce rendu depuis qu'il est sorti de l'outil. Le binôme d'à côté, lui, n'a pas écrit ce code — c'est la seule objectivité disponible en salle.
+**Contexte.** Vous avez votre écran, votre code et vos critères d'acceptation. Vous n'avez plus votre objectivité : vous regardez ce rendu depuis qu'il est sorti de l'outil. Le voisin d'à côté, lui, n'a pas écrit ce code — c'est la seule objectivité disponible en salle.
 
 **Consigne.**
 
-1. Récupérez le dossier de rendu du binôme voisin — celui que vous avez téléchargé au chapitre 05, pas une capture d'écran.
+1. Récupérez le dossier de rendu du voisin — celui que vous avez téléchargé au chapitre 05, pas une capture d'écran.
 2. Servez-le en HTTP et lancez **Lighthouse** sur la page, catégorie Accessibilité.
 3. Lancez **html-validate** sur les fichiers du dossier.
 4. Rassemblez ce que les deux capteurs ont trouvé, et **ne rendez qu'une seule correction** : la violation que vous jugez la plus grave pour la personne qui utilisera l'écran, la ligne où elle se trouve, ce que vous changez, ce qui sera différent après. Une, justifiée — pas dix listées.
@@ -137,7 +137,7 @@ Un point de salle, sans lequel l'atelier ne démarre pas : **Lighthouse se lanc
 
 **Avant de rendre**, vérifiez que :
 
-- [ ] Les deux capteurs ont tourné sur le rendu **du binôme voisin**, servi en HTTP.
+- [ ] Les deux capteurs ont tourné sur le rendu **du voisin**, servi en HTTP.
 - [ ] Ma correction cite le fichier et la ligne, tels que la sortie les a donnés.
 - [ ] Je dis **pourquoi** celle-ci plutôt qu'une autre, et non seulement « c'est une erreur ».
 - [ ] Ma ligne de l'étape 5 nomme un défaut qu'aucun rapport ne contient.
@@ -219,7 +219,7 @@ Ce qui ne se garde pas : les chiffres de l'offre, les noms de modes, les quotas
 
 ### EX-07 - Un écran neuf, de la spec à la trace (60 min, binôme, correction collective projetée)
 
-**Contexte.** Les six ateliers de ces deux jours vous ont menés, étape par étape : un écran à classer, une demande à comparer, une sortie à confronter, un rendu d'à côté à auditer. Celui-ci est le seul où vous produisez tout, de bout en bout, sur un écran que personne ne vous a montré. Vous restez en binôme, devant un seul poste ; personne ne touche à votre clavier, et la consigne n'est plus découpée en étapes jouées ensemble. Soixante minutes, un écran à faire tenir debout, une trace à rendre.
+**Contexte.** Les six ateliers de ces deux jours vous ont menés, étape par étape : un écran à classer, une demande à comparer, une sortie à confronter, un rendu d'à côté à auditer. Celui-ci est le seul où vous produisez tout, de bout en bout, sur un écran que personne ne vous a montré. Vous restez en binôme, devant un seul poste : c'est le seul atelier du cours qui se fait à deux, les six autres se font seuls ; personne ne touche à votre clavier, et la consigne n'est plus découpée en étapes jouées ensemble. Soixante minutes, un écran à faire tenir debout, une trace à rendre.
 
 Rien ici n'est noté : la note du cours est le QCM (questionnaire à choix multiples) qui suit cet atelier, individuel et sans outil. Ce que vous rendez se garde comme preuve de fin de parcours, pas comme une note de plus.
 

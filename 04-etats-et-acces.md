@@ -288,18 +288,18 @@ Trois lectures à en tirer : l'écart entre la colonne 1 et la colonne 2 dit ce
 
 ## VI. L'atelier — deux passes sur l'écran d'un autre
 
-### EX-04 - Auditer en deux passes (35 min, binômes croisés, débrief 8 min)
+### EX-04 - Auditer en deux passes (35 min, individuel, rendus croisés, débrief 8 min)
 
-**Contexte.** Chaque binôme a récupéré au chapitre précédent le dossier d'export d'un écran de *Panier Local*, avec ses quatre états plus ou moins demandés. Vous n'allez pas auditer votre écran : vous auditez **celui du binôme d'à côté**. Ce n'est pas une consigne de confort — on juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige.
+**Contexte.** Chacun a récupéré au chapitre précédent le dossier d'export d'un écran de *Panier Local*, avec ses quatre états plus ou moins demandés. Vous n'allez pas auditer votre écran : vous auditez **celui du voisin d'à côté**. Ce n'est pas une consigne de confort — on juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige.
 
 **Déroulé (35 min).**
 
-1. **4 min — échange.** Chaque binôme ouvre le rendu du voisin dans le navigateur. On note quelle donnée on a sous les yeux : le rendu n'est peut-être pas l'écran vide.
+1. **4 min — échange.** Chacun ouvre le rendu du voisin dans le navigateur. On note quelle donnée on a sous les yeux : le rendu n'est peut-être pas l'écran vide.
 2. **7 min — passe 1, sans capteur.** À l'œil, au clavier, et avec les quatre états autant que possible. Vous produisez une liste numérotée de défauts. Il est interdit de lancer l'audit pendant cette passe : c'est elle qui sert de référence.
 3. **7 min — passe 2, avec capteur.** Même écran, audit lancé. Vous ajoutez ce que la machine signale et vous **barrez** ce que vous aviez écrit et qu'elle ne confirme pas. Vous entourez ce que vous avez trouvé et qu'elle ne dit pas.
 4. **6 min — la relance.** Vous rédigez la liste à rendre à la machine : un item par violation, la valeur mesurée, le critère, la correction attendue, et la phrase de périmètre figé. Vous la donnez à l'outil qui a produit l'écran, ou à celui que le formateur indique. **Personne ne corrige le code à la main** : si vous corrigez vous-même, vous ne mesurez plus l'effet de la relance.
 5. **3 min — re-mesure.** Nouvel audit sur la nouvelle sortie, même écran, même état. Vous reportez les trois colonnes du tableau de la section V.D.
-6. **8 min — débrief**, les deux binômes ensemble : qui a trouvé quoi sans le capteur, combien de violations restaient, et quelle formulation de relance a le mieux marché.
+6. **8 min — débrief**, les deux voisins ensemble : qui a trouvé quoi sans le capteur, combien de violations restaient, et quelle formulation de relance a le mieux marché.
 
 **Livrables, rendus en fin d'atelier :** la liste de la passe 1, celle de la passe 2 (avec ce qui a été barré et entouré), la relance **telle qu'elle a été écrite**, et le tableau à trois colonnes rempli.
 

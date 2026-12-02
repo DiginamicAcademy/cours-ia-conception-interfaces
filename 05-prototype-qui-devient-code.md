@@ -159,17 +159,17 @@ Ces trois questions sont l'atelier, et c'est aussi la checklist que vous emporte
 | aucun état de chargement, aucun traitement d'erreur | l'écran n'existe que dans le monde où tout marche | reporter ici les états du chapitre précédent |
 | `Component1`, `NewFile`, `test2` | les noms ne portent aucune information | renommer avec le mot du métier, dès maintenant |
 
-### EX-05 - Trois écrans, un dossier, une relecture (35 min, binôme, débrief au tableau)
+### EX-05 - Trois écrans, un dossier, une relecture (35 min, individuel, débrief au tableau)
 
-Vous reprenez les écrans de *Panier Local* produits aux chapitres précédents et vous les menez jusqu'au code, en binôme.
+Vous reprenez les écrans de *Panier Local* produits aux chapitres précédents et vous les menez jusqu'au code, individuellement.
 
 **Votre tâche :**
 
 1. **Reliez trois écrans** et faites le trajet dans les deux sens, une fois au clavier. Notez ce que la navigation a révélé (section II).
 2. **Téléchargez le dossier de code**, décompressez-le ailleurs que dans le dossier de téléchargement, et **ouvrez-le en local** : lisez le fichier de dépendances et de scripts, lancez ce qu'il déclare, ou le fichier d'entrée à défaut.
-3. **Commentez-le à deux, ligne à ligne, sur trois points seulement** : composants, données, états. Chaque ligne commentée reçoit un marqueur : à garder, à renommer, à retirer.
+3. **Commentez-le ligne à ligne, sur trois points seulement** : composants, données, états - puis fais-le relire par un voisin. Chaque ligne commentée reçoit un marqueur : à garder, à renommer, à retirer.
 
-**Livrable du binôme, déposé avant le débrief :** une copie de l'arborescence avec vos annotations en face de chaque fichier, et une ligne de conclusion par question : *quels composants*, *d'où viennent les données*, *où sont les états*.
+**Livrable de chacun, déposé avant le débrief :** une copie de l'arborescence avec vos annotations en face de chaque fichier, et une ligne de conclusion par question : *quels composants*, *d'où viennent les données*, *où sont les états*.
 
 <details>
 <summary>Voir la correction</summary>
@@ -225,7 +225,7 @@ Trois pratiques, et elles suffisent pour une journée :
 
 ## V. Ce qui survit, ce qui meurt
 
-Le passage de la maquette au code n'est ni une perte ni un gain : c'est un **tri**. Le tableau suivant est celui que l'on remplit en binôme à la fin de l'atelier, avant de passer au chapitre suivant.
+Le passage de la maquette au code n'est ni une perte ni un gain : c'est un **tri**. Le tableau suivant est celui que l'on remplit individuellement à la fin de l'atelier, avant de passer au chapitre suivant.
 
 | Objet | Survit si | Meurt si |
 | --- | --- | --- |

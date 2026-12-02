@@ -147,9 +147,9 @@ Le haut et le bas de cette liste se voient sans être designer. Le milieu se lit
 - Ces quatre familles **se montrent du doigt** : elles sont donc transmissibles à un collègue comme à une machine.
 - Tout ce qui se nomme se vérifie. C'est le mouvement de ces deux jours.
 
-### EX-01 - Quatre défauts, quatre familles (10 min, binôme, débrief en salle)
+### EX-01 - Quatre défauts, quatre familles (10 min, individuel, débrief en salle)
 
-**On vous donne un écran** : celui projeté à l'ouverture, remis dans un fichier distribué aux binômes. Un écran généré, fini, soigné.
+**On vous donne un écran** : celui projeté à l'ouverture, remis dans un fichier distribué à chacun. Un écran généré, fini, soigné.
 
 **Ce que vous rendez, en dix minutes** : **quatre défauts, un par famille**, sur quatre lignes au format
 
@@ -184,7 +184,7 @@ Sont aussi recevables : une image qui avale le nom du produit, un séparateur q
 
 - **Quatre défauts de la même famille**, presque toujours hiérarchie et groupement parce que c'est la plus visible. Le fait est révélateur : on ne voit que ce qu'on sait nommer.
 - **Rendre un goût à la place d'un défaut.** « Cette police ne convient pas » n'a ni endroit, ni effet, ni vérification possible : ce n'est pas encore une instruction.
-- **Chercher la faute technique.** Un binôme qui passe dix minutes à discuter de *comment* corriger a passé dix minutes sans regarder l'écran.
+- **Chercher la faute technique.** Un atelier qui passe dix minutes à discuter de *comment* corriger a passé dix minutes sans regarder l'écran.
 - **S'arrêter aux défauts qui sautent aux yeux.** Le contraste et le parcours se voient vite ; le groupement et le rythme demandent de faire le tour de la carte, doigt à l'écran.
 - **Accuser la machine.** « Elle a mal fait » ne se corrige pas : ce qui compte n'est pas qui a décidé, mais ce que l'écran empêche.
 
