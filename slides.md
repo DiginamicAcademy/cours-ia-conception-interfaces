@@ -75,7 +75,7 @@ Deux journées · deux outils · un écran vérifié
 - Chapitre 05 - le prototype qui devient du code
 - Chapitre 06 - tenez l'écran
 
-**QCM en fin de jour 2 : 15 items, une tentative, sans IA. C'est la seule note du cours. Les ateliers ne sont pas notés.**
+**QCM en fin de jour 2 : 15 items, une tentative, sans IA. C'est la seule note du cours. Les ateliers ne sont pas notés, et se font individuellement.**
 
 ---
 
@@ -258,9 +258,9 @@ Le chemin, dans ce cours, c'est le parcours de l'utilisateur : de son intention 
 
 <!-- _class: exercise -->
 
-## EX-01 - Quatre défauts, quatre familles (10 min, binôme)
+## EX-01 - Quatre défauts, quatre familles (10 min, individuel)
 
-- L'écran projeté à l'ouverture, remis dans un fichier distribué aux binômes.
+- L'écran projeté à l'ouverture, remis dans un fichier distribué à chacun.
 - Quatre défauts, un par famille, sur quatre lignes.
 - Les quatre familles — hiérarchie et groupement · couleur et contraste · rythme des espacements · parcours.
 
@@ -360,7 +360,7 @@ La fiche est fournie, on ne la refait pas — on l'ouvre quatre fois sur les deu
 - Un prototype cliquable et le dossier de code, ouvert en local.
 - Les traces : un commit pour la demande, un pour la sortie, les captures datées.
 
-Un travail de binôme, mené en salle — et rien de tout cela ne porte sur l'apparence.
+Un travail individuel, mené en salle — et rien de tout cela ne porte sur l'apparence.
 
 ---
 
@@ -605,7 +605,7 @@ git commit -m "gen: rendu brut recherche produits (sortie d'outil, non relu)"
 
 <!-- _class: exercise -->
 
-## EX-02 - La même demande, deux fois (25 min, binôme)
+## EX-02 - La même demande, deux fois (25 min, individuel)
 
 *Panier Local. L'écran : la recherche de produits et son panier.*
 
@@ -700,9 +700,9 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 
 ## B. Le repli n'est pas une consolation
 
-- Votre poste n'ouvre pas l'outil : vous travaillez **sur la sortie d'un autre binôme**.
+- Votre poste n'ouvre pas l'outil : vous travaillez **sur la sortie d'un voisin**.
 - Vous menez la relecture en quatre axes et remplissez la fiche de contrôle.
-- Vous écrivez les relances, le binôme qui a l'outil les joue.
+- Vous écrivez les relances, celui qui a l'outil les joue.
 - Vous gardez chacune d'elles dans votre dépôt.
 - L'avoir produite de ses propres clics ne garantit rien : vu au chapitre 01.
 
@@ -960,7 +960,7 @@ Capture 2026-11-23 114722.png                  décore
 
 <!-- _class: exercise -->
 
-## EX-03 - Générer, confronter, relancer trois fois (25 min, binôme, débrief 5 min)
+## EX-03 - Générer, confronter, relancer trois fois (25 min, individuel, débrief 5 min)
 
 Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout : jamais « refais-moi ça mieux ».
 
@@ -968,7 +968,7 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 - **4 min — la première sortie** : générez ; capture nommée et datée, « première sortie, écran plein ».
 - **6 min — la confrontation** : les huit contraintes une par une, un verdict ; deux premiers axes de la grille.
 - **7 min — les trois relances** : chacune **une seule chose**, et ce que vous regarderez après ; fiche remplie au fil de l'eau.
-- **5 min — débrief** avec le binôme d'à côté, puis la trace.
+- **5 min — débrief** avec le voisin d'à côté, puis la trace.
 
 ---
 
@@ -976,7 +976,7 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 
 ## EX-03 — Repli, rendu, dossier
 
-**Poste bloqué à l'étape 1 ?** Vous prenez la sortie du binôme d'à côté et vous faites tout le reste avec lui.
+**Poste bloqué à l'étape 1 ?** Vous prenez la sortie du voisin d'à côté et vous faites tout le reste avec lui.
 
 **Rendu en fin d'atelier :** la fiche et ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
 
@@ -1381,9 +1381,9 @@ Personne ne peut le préremplir à votre place, et c'est très exactement la le�
 
 <!-- _class: exercise -->
 
-# EX-04 — Auditer en deux passes (35 min, binômes croisés)
+# EX-04 — Auditer en deux passes (35 min, individuel, rendus croisés)
 
-Vous n'auditez pas votre écran : vous auditez **celui du binôme d'à côté**. On juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige.
+Vous n'auditez pas votre écran : vous auditez **celui du voisin d'à côté**. On juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige.
 
 1. **4 min — échange.** Chacun ouvre le rendu du voisin ; on note quelle donnée on a sous les yeux, le rendu n'est peut-être pas l'écran vide.
 2. **7 min — passe 1, sans capteur.** À l'œil, au clavier, avec les quatre états autant que possible : vous produisez une liste numérotée de défauts.
@@ -1450,8 +1450,8 @@ Même écran, même état — on compare des listes, pas des impressions.
 - Les maquettes sont rouvertes : la spec en trois blocs, l'écran généré, son budget de crédits.
 - Les quatre états reviennent à l'écran : vide, chargement, erreur, cas limites.
 - Les chiffres de l'audit sont rejoués : passe 1, passe 2, après la relance.
-- Chaque binôme relève son **quota AI Studio, mode Build**, et le date : le chapitre 05 se joue dessus.
-- Un compte bloque ? On travaille sur la sortie d'un autre binôme, pas sur un second compte.
+- Chacun relève son **quota AI Studio, mode Build**, et le date : le chapitre 05 se joue dessus.
+- Un compte bloque ? On travaille sur la sortie d'un voisin, pas sur un second compte.
 
 Aucune matière nouvelle n'est apportée : le jour 2 repart de ce qui tient déjà.
 
@@ -1624,7 +1624,7 @@ Elles se posent avec vos outils : recherche dans les fichiers, lecture, exécut
 | aucun état de chargement, aucun traitement d'erreur | l'écran n'existe que dans le monde où tout marche | reporter ici les états du chapitre 04 |
 | `Component1`, `NewFile`, `test2` | les noms ne portent aucune information | renommer avec le mot du métier, maintenant |
 
-**Vingt-cinq minutes : les huit signes sont cherchés un par un dans votre dossier, en binôme.**
+**Vingt-cinq minutes : les huit signes sont cherchés un par un dans votre dossier, chacun.**
 
 ---
 
@@ -1632,11 +1632,11 @@ Elles se posent avec vos outils : recherche dans les fichiers, lecture, exécut
 
 ## EX-05 - Trois écrans, un dossier, une relecture
 
-**35 min · binôme · débrief au tableau**
+**35 min · individuel · débrief au tableau**
 
 1. reliez trois écrans de *Panier Local* ; trajet dans les deux sens, une fois au clavier
 2. téléchargez le dossier, décompressez-le ailleurs, ouvrez-le en local
-3. commentez-le à deux, ligne à ligne : composants, données, états
+3. commentez-le ligne à ligne : composants, données, états
 
 Chaque ligne commentée reçoit un marqueur : **à garder**, **à renommer**, **à retirer**.
 Livrable déposé avant le débrief : l'arborescence annotée, et une ligne de conclusion par question.
@@ -1702,7 +1702,7 @@ Un outil qui sait pousser **et** tirer ne donne pas un gain de temps : il donne
 | les données | elles viennent d'un état ou d'un appel | elles étaient écrites dans la page, et y sont restées |
 | les liens entre écrans | ils sont devenus du code de navigation | ils vivaient dans la fonction lecture de l'outil |
 
-Le tableau se remplit en binôme, à la fin de l'atelier.
+Le tableau se remplit individuellement, à la fin de l'atelier.
 
 ---
 
@@ -1920,17 +1920,17 @@ cd rendus/02-recherche-produits && python -m http.server 8000
 ---
 
 <!-- _class: exercise -->
-<!-- Repère formateur : 06-tenez-ecran.md — EX-06, 20 min en binôme, avec débrief -->
+<!-- Repère formateur : 06-tenez-ecran.md — EX-06, 20 min en individuel, avec débrief -->
 
-# ✏️ EX-06 — Deux capteurs, une correction (20 min, binôme)
+# ✏️ EX-06 — Deux capteurs, une correction (20 min, individuel)
 
-1. Récupérez le rendu du binôme voisin — le dossier téléchargé, pas une capture
+1. Récupérez le rendu du voisin — le dossier téléchargé, pas une capture
 2. Servez-le en HTTP et lancez **Lighthouse**, catégorie Accessibilité
 3. Lancez **html-validate** sur les fichiers du dossier
 4. Rendez **une seule correction** : la plus grave, le fichier, la ligne, ce qui change
 5. Ajoutez une ligne sur ce qu'aucun capteur n'a trouvé et que vous avez vu, vous
 
-Vous connaissez ce rendu : vous l'avez vu naître. Le binôme d'à côté n'a pas écrit ce code : c'est la seule objectivité disponible en salle.
+Vous connaissez ce rendu : vous l'avez vu naître. Le voisin d'à côté n'a pas écrit ce code : c'est la seule objectivité disponible en salle.
 
 ---
 
