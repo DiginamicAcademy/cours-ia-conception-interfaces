@@ -45,5 +45,6 @@ capture : ses écrans changent plus vite que le cours. Il est **dessiné** en S
 | `dette-immediate.svg` | Dessiné pour ce cours, d'après les trois postes de dette du chapitre 06 ; les dix bleus sont schématiques, aucune valeur hex n'y est écrite. | Idem. | 24/11/2026 |
 | `ce-qui-survit-a-l-outil.svg` | Dessiné pour ce cours, d'après les sections IV et V du chapitre 06. | Idem. | 24/11/2026 |
 | `contenu-de-l-archive.svg` | Dessiné pour ce cours, d'après le chapitre 05 (§ III l. 92 et 100, § IV l. 220, § I B l. 57) et du relevé du chapitre 03 l. 312 pour l'horizon des six mois ; aucune capture d'outil, aucune donnée d'un service réel. | Idem. | 24/11/2026 |
+| `quatre-couches-et-la-synchro.svg` | Dessiné pour ce cours, jumeau de projection du Mermaid du chapitre 05 (§ IV), mêmes noms de couches et mêmes étiquettes, aucune donnée d'un service réel. | Idem. | 03/12/2026 |
 
 Aucune photo ni illustration provenant d'un site tiers à ce jour.
