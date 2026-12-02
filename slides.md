@@ -156,6 +156,8 @@ Deux journées · deux outils · un écran vérifié
 
 # II. Ce qu'un modèle remplit en silence
 
+Un modèle : un programme entraîné sur des exemples, pas écrit à la main. On lui donne un début, il produit la suite la plus probable. Le plus probable n'est pas le vrai : c'est ce qui reste quand personne n'a décidé.
+
 ---
 
 ## A. Entre ce que vous avez dit et l'écran affiché, un trou
