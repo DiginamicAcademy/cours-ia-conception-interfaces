@@ -53,6 +53,17 @@ Deux journées · deux outils · un écran vérifié
 
 ---
 
+> « Une maquette générée est plus dangereuse qu'un croquis. »
+
+- Un croquis ne persuade personne ; une maquette bien typographiée persuade son auteur.
+- Sa finition tient lieu de substance, et dispense de vérifier.
+- Ces deux journées ne vous apprennent pas un outil.
+- Elles vous apprennent à rendre l'écran vérifiable, en trois gestes.
+- Écrire ce qui doit être vrai. Le faire contrôler par la machine.
+- Itérer avec des preuves, puis transmettre en code.
+
+---
+
 ## Le programme des deux journées
 
 - **Jour 1 - de la spec à l'audit relancé**
@@ -65,30 +76,6 @@ Deux journées · deux outils · un écran vérifié
 - Chapitre 06 - tenez l'écran
 
 **QCM en fin de jour 2 : 15 items, une tentative, sans IA. C'est la seule note du cours. Les ateliers ne sont pas notés.**
-
----
-
-> « Une maquette générée est plus dangereuse qu'un croquis. »
-
-- Un croquis ne persuade personne ; une maquette bien typographiée persuade son auteur.
-- Sa finition tient lieu de substance, et dispense de vérifier.
-- Ces deux journées ne vous apprennent pas un outil.
-- Elles vous apprennent à rendre l'écran vérifiable, en trois gestes.
-- Écrire ce qui doit être vrai. Le faire contrôler par la machine.
-- Itérer avec des preuves, puis transmettre en code.
-
----
-
-## Ce que sont ces deux journées
-
-| | Ce qui se joue | Ce que vous rendez le soir |
-|---|---|---|
-| **Jour 1** | de la spec à l'audit relancé : écrire la spec, la donner à la machine, auditer ce qui sort | une spec en trois blocs, un écran et ses quatre états, l'audit **et sa relance mesurée** |
-| **Jour 2** | la transmission : le prototype qui devient du code, les capteurs, puis la synthèse en autonomie | trois écrans reliés, le dossier relu, une correction justifiée, la trace de l'atelier |
-
-- Le livrable : un écran de *Panier Local* tenu de bout en bout, en binôme.
-- La note : une seule, le QCM de fin de jour 2 — 15 items, une tentative, sans IA.
-- Les six ateliers ne sont pas notés : ils laissent des traces, pas des notes.
 
 ---
 
