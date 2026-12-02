@@ -254,7 +254,7 @@ Personne n'a écrit ces deux verbes.
 | Hiérarchie et groupement | ce qui est premier, ce qui va ensemble | le prix et le nom à la même taille |
 | Couleur et contraste | ce que l'œil lit vraiment | texte gris pâle sur fond blanc |
 | Rythme des espacements | la régularité qui fait groupement | 13 px là, 21 px plus bas, 27 px plus loin |
-| Parcours | le chemin de l'intention à l'action | le bouton visible ne mène nulle part |
+| Parcours | le *call to action* : l'élément où l'utilisateur s'engage, et ce qui le coupe | le bouton visible ne mène nulle part |
 
 **« C'est moche » ne se transmet pas : un défaut nommé devient une instruction, et une instruction ça se contrôle.**
 
