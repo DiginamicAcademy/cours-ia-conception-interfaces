@@ -99,27 +99,6 @@ Deux journées · deux outils · un écran vérifié
 
 ---
 
-# Livrable, ou pas livrable ?
-
-<div class="split">
-<div class="split-media"><img src="assets/ecran-panier-vote.svg" alt="Écran de panier de Panier Local : quatre lignes de produit avec photo, prix, badge « En stock », note en étoiles et producteur souligné comme un lien, un sélecteur de quantité, et à droite un récapitulatif avec un total en gris pâle et deux boutons côte à côte"></div>
-
-Levez la main.
-</div>
-
----
-
-# Livrable, ou pas livrable : correction
-
-- **La moitié de ce que vous lisez n'existe pas.** Le stock, la note, le nombre d'avis, la ville du producteur : personne ne les a écrits. Seuls les prix viennent du catalogue.
-- **Les deux boutons ne déclenchent rien.** La forme de l'action, pas l'action.
-- **L'écran n'existe qu'à une largeur.** La vôtre, peut-être. Pas celle de vos utilisateurs.
-- **Aucun état vide, ni erreur, ni chargement.** Un seul cas est dessiné, celui où tout va bien.
-
-**La seule chose sur laquelle la salle avait de l'assurance était la moins vérifiable de toutes.**
-
----
-
 <!-- _class: lead -->
 
 # 01 - Une maquette finie est un risque
@@ -153,10 +132,7 @@ Levez la main.
 <div class="split">
 <div class="split-media"><img src="assets/grille-revelation-ecran-panier.svg" alt="Le même écran de panier, avec quatre repères numérotés : 1 sur le badge « En stock » et les étoiles de la première ligne de produit, 2 sur les deux boutons du récapitulatif, 3 sur une bande hachurée collée au bord droit de la fenêtre, 4 sur trois cadres vides en pointillés sous la fenêtre"></div>
 
-1. **La moitié de ce que vous lisez n'existe pas.**
-2. **Les deux boutons ne déclenchent rien.**
-3. **Il n'existe qu'à une largeur.**
-4. **L'écran n'a pas d'état vide**, ni d'erreur, ni de chargement.
+[Écran testable en HTML : mêmes prix, mêmes boutons, à essayer](assets/ecran-panier.html)
 
 **Qui, dans cette salle, aurait pu dire à l'avance ce que cet écran affiche ?**
 </div>
