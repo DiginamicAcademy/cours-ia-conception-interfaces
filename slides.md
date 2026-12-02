@@ -184,8 +184,6 @@ Un modèle : un programme entraîné sur des exemples, pas écrit à la main. On
 Le catalogue ne contient **aucune quantité** : ce panier en a pourtant, donc un total.
 
 **Rien à l'écran ne distingue les nombres qui viennent de la base de ceux qui ont été ajoutés pour remplir le cadre.**
-
-**Le nombre qui n'est nulle part devient un engagement :** une quantité inventée se compte, se facture, et s'exécute au premier client qui la croit.
 </div>
 
 ---
@@ -205,7 +203,7 @@ Personne n'a écrit ces deux verbes.
 - **Un verbe, une action.** Deux boutons, deux verbes différents : le même verbe sur deux actions promet deux fois le même contrat, et l'un des deux sera cliqué par erreur.
 - **Le verbe d'abord, la valeur si elle engage.** « Payer 20,20 € » dit ce qui part et ce qui est débité ; « Valider » laisse le lecteur deviner.
 - **Pas de phrase dans un bouton.** Un libellé se lit d'un coup. Au-delà de l'action nommée il se survole : les explications vont autour du bouton, pas dedans.
-- **Un mot, une chose.** « Continuer » ici, « Poursuivre » là, « Reprendre » plus bas : trois libellés pour un seul chemin, et le lecteur croit en avoir trois.
+- **Un mot, une chose.** « Continuer » ici, « Poursuivre » là, « Reprendre » plus bas : trois libellés pour la même action, et le lecteur croit en avoir trois.
 - **Le libellé s'entend seul.** Un lecteur d'écran annonce le bouton sans la page autour : « Valider » entendu seul ne dit ni l'action ni ce qu'elle coûte.
 - **Voilà pourquoi ce cours en parle.** Ces mots engagent votre action et votre montant. La machine, elle, rend ceux que son corpus voit partout : un libellé se relit comme une facture.
 
@@ -255,6 +253,8 @@ Personne n'a écrit ces deux verbes.
 | Couleur et contraste | ce que l'œil lit vraiment | texte gris pâle sur fond blanc |
 | Rythme des espacements | la régularité qui fait groupement | 13 px là, 21 px plus bas, 27 px plus loin |
 | Parcours | le *call to action* : l'élément où l'utilisateur s'engage, et ce qui le coupe | le bouton visible ne mène nulle part |
+
+Le chemin, dans ce cours, c'est le parcours de l'utilisateur : de son intention à l'action achevée, et reconnue comme telle par celui qui l'a faite. Un écran n'est jamais seul, il est une étape de ce parcours.
 
 **« C'est moche » ne se transmet pas : un défaut nommé devient une instruction, et une instruction ça se contrôle.**
 
