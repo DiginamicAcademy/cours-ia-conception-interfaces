@@ -14,13 +14,15 @@ Atelier de lecture. 25 minutes, individuel. Aucun compte, aucun réseau, rien à
 
 1. **Quels composants se répètent** d'une page à l'autre, et lequel change d'apparence sans changer de nom ?
 2. **D'où viennent les données** affichées (articles, commandes, montants) : que dit la documentation, que fait réellement le code ?
-3. **Où sont les états** du parcours (panier vide, commande confirmée, erreur réseau), et lequel n'est atteignable depuis aucune page ?
+3. **Où sont les états** du parcours (panier vide, commande confirmée, erreur réseau). Deux choses distinctes, deux réponses :
+   - **3a.** le ou les états que le code ne peut pas amener à l'écran ;
+   - **3b.** la page du dossier qu'aucune autre page ne relie.
 
 ## Ce qu'on rend
 
-Trois réponses, une par question. Chacune porte : une phrase, une citation de ligne, ce que cette ligne prouve.
+Quatre réponses : une pour la question 1, une pour la 2, une pour 3a, une pour 3b. Chacune porte : une phrase, une citation de ligne, ce que cette ligne prouve.
 
-- Format de citation : `chemin/vers/fichier:numero`, par exemple `LECTURE.md:9` désigne la neuvième ligne de ce fichier.
+- Format de citation : `chemin/vers/fichier:numero`, par exemple `LECTURE.md:9` désigne la neuvième ligne de ce fichier. Si ton éditeur n'affiche pas les numéros de ligne, recopie le nom du fichier et le texte exact de la ligne : c'est la même preuve.
 - Une ligne par question sur ce que tu n'as pas pu établir, et pourquoi.
 - Une ligne finale : ce que `assets/README.txt` affirmait et que le code dément.
 

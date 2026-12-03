@@ -3,8 +3,8 @@
   Fichier : confirme.html
   Dossier : dossier-a-examiner - atelier "Lire une arborescence générée par un outil d'IA"
   Rôle    : page "Commande confirmée" : l'état succès du parcours.
-  Fait    : aucune autre page du dossier ne pointe vers ce fichier.
-            Il ne s'ouvre qu'en tapant son chemin ou en double-cliquant dessus.
+  Lecture : s'ouvre en file:// par double-clic, chemin relatif.
+  Dépendances : assets/style.css, aucune feuille pour cette page.
 -->
 <html lang="fr">
 <head>
@@ -15,7 +15,7 @@
 </head>
 <body>
 
-  <!-- COMPOSANT bandeau : même markup que les deux autres pages, sans lien actif (cette page n'est pas dans la nav) -->
+  <!-- Bandeau : logo et navigation principale -->
   <header class="bandeau">
     <p class="logo">Panier Local</p>
     <nav class="nav-principale">
@@ -27,7 +27,7 @@
   <main>
     <h1 class="titre-page">Commande confirmée</h1>
 
-    <!-- ETAT "succès" : seul endroit du dossier où ce texte existe -->
+    <!-- Carte de confirmation -->
     <section class="carte-produit succes">
       <h2 class="titre-carte">Merci !</h2>
       <p class="resume">Ta commande <strong>CMD-2026-1147</strong> est partie vers l'entrepôt.</p>
@@ -39,7 +39,7 @@
     </section>
   </main>
 
-  <!-- COMPOSANT pied de page : identique dans les trois pages -->
+  <!-- Pied de page -->
   <footer class="pied">
     <p>Panier Local - atelier de lecture de code</p>
   </footer>

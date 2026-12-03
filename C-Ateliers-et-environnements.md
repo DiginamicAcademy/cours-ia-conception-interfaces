@@ -87,23 +87,29 @@ un verdict : c'est vous qui décidez.** Elle revient à la fin du texte copiable
 dans votre propre relevé. Un voyant vert n'a jamais rendu un écran accessible, et un voyant rouge sur
 un composant désactivé n'a jamais rien eu à signaler.
 
+Le bouton « Copier le rapport » peut être refusé par le navigateur: ce n'est pas une panne de
+l'atelier. Le relevé reste affiché dans la page, donc sélectionnable à la souris; le recopier à la main
+prend dix secondes et rend exactement le même texte.
+
 ## IV. Le dossier à examiner
 
 `dossier-a-examiner/` est un petit site de trois pages qui fonctionne, et qui est mal fait
 volontairement. Son objet n'est pas de faire tourner un panier mais de vous faire lire une
 arborescence : où le code est-il, qu'est-ce qui se répète, d'où viennent les données.
 
-- Ouvrez `index.html`. Le panier calcule ses totaux, un bouton le vide, l'état "panier vide"
-  apparaît. Rien ne se charge depuis le réseau : tout est dans `assets/panier.js`.
-- `LECTURE.md` tient la consigne et les trois questions. Vingt-cinq minutes, individuel.
-- `CORRECTION.md` est le corrigé, posé à côté : il cite les lignes précises, et se lit après votre
+- Ouvrez `index.html` : le panier calcule ses totaux, un bouton le vide, et un message apparaît
+  quand il n'y a plus rien dedans. Les deux autres pages s'ouvrent de la même façon. Comme tout le
+  reste du pack, le dossier fonctionne sans réseau.
+- `LECTURE.md` tient la consigne et les questions. Vingt-cinq minutes, individuel.
+- `correction-dossier-a-examiner.md` est le corrigé. Il est posé à l'étage au-dessus du dossier, pas
+  dedans : le dossier s'ouvre dans un éditeur, fichier par fichier, et une réponse qu'on trouve en
+  listant les matières n'est plus une découverte. Il cite les lignes précises et se lit après votre
   relevé, pas avant.
 - `assets/README.txt` est un document de présentation. Il est **faux**, et c'est voulu : la première
   chose que l'on vous demande est de ne pas le croire sur parole.
 
-Un détail à repérer rien qu'en ouvrant les trois pages : les quatre composants visibles se répètent
-sans aucun mécanisme de partage, les montants viennent de tableaux écrits à la main dans le script,
-et sur les trois états écrits dans le code, un seul est atteignable à la souris.
+Ce que ce dossier doit vous apprendre n'est pas écrit ici. La consigne et les questions sont dans
+`LECTURE.md`, les réponses dans le corrigé, et l'ordre des deux n'est pas une formalité.
 
 ## Points clés
 

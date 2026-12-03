@@ -3,7 +3,7 @@
   Fichier : index.html
   Dossier : dossier-a-examiner - atelier "Lire une arborescence générée par un outil d'IA"
   Rôle    : page "Panier Local / Mon panier", état par défaut du parcours.
-  Lecture : s'ouvre en file:// par double-clic. Chemins relatifs, aucun réseau.
+  Lecture : s'ouvre en file:// par double-clic, chemin relatif.
 -->
 <html lang="fr">
 <head>
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- COMPOSANT bandeau : repris mot pour mot dans commandes.html et confirme.html -->
+  <!-- Bandeau : logo et navigation principale -->
   <header class="bandeau">
     <p class="logo">Panier Local</p>
     <nav class="nav-principale">
@@ -26,10 +26,10 @@
   <main>
     <h1 class="titre-page">Mon panier</h1>
 
-    <!-- ETAT "panier vide" : masqué par la class cache, affiché par le JS quand il ne reste plus d'article -->
+    <!-- Bandeau "panier vide" (masqué par la class cache) -->
     <p id="panier-vide" class="etat cache">Ton panier est vide : plus aucun montant n'est calculé.</p>
 
-    <!-- COMPOSANT carte : même class réutilisée dans les trois pages -->
+    <!-- Carte : bloc blanc à titre -->
     <section class="carte-produit">
       <h2 class="titre-carte">Articles</h2>
       <ul id="liste-articles" class="liste-articles"></ul>
@@ -55,7 +55,7 @@
     </section>
   </main>
 
-  <!-- COMPOSANT pied de page : identique dans les trois pages -->
+  <!-- Pied de page -->
   <footer class="pied">
     <p>Panier Local - atelier de lecture de code</p>
   </footer>

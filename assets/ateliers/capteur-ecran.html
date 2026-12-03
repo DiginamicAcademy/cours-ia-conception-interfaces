@@ -14,15 +14,17 @@
     - Il mesure un état rendu, pas une devinette sur la source : les blocs
       <style> du candidat sont injectés AVANT la mesure, et le contenu est
       injecté dans le document courant (div id="candidat"), jamais dans une
-      iframe srcdoc : en file:// les origines sont opaques, contentDocument
-      est inaccessible et toute mesure tombe. C'est le piège connu que ce
-      fichier évite.
+      iframe srcdoc : dans Chrome, en file://, les origines sont opaques,
+      contentDocument y est inaccessible et toute mesure tombe. Firefox sur une
+      arborescence commune est parfois plus permissif ; ce fichier ne table pas
+      dessus. C'est le piège que ce fichier évite, pour Chrome en tout cas.
     - Il rend 10 contrôles, chacun avec un localisateur, un extrait de 60
       caractères et la valeur mesurée quand il y en a une :
       1 html lang ; 2 title ; 3 alt des images ; 4 contraste mesuré
       (WCAG 2.2 - 1.4.3) ; 5 taille de cible mesurée (WCAG 2.2 - 2.5.8,
       exception Espacement appliquée) ; 6 étiquettes des contrôles de
-      formulaire ; 7 hiérarchie des titres ; 8 outline:none (heuristique
+      formulaire, des liens et des boutons ; 7 hiérarchie des titres
+      (repère de bonne structure, hors critère) ; 8 outline:none (heuristique
       déclarée comme telle) ; 9 curseur pointer sur élément non interactif ;
       10 ids dupliqués.
     - Il publie son propre relevé en texte brut (bouton "Copier le rapport"),
@@ -38,7 +40,8 @@
     - Il ne rend aucun verdict : le bloc final se termine par "Ce rapport est
       un relevé, pas un verdict : c'est vous qui décidez."
 
-  Comment le tester (Chrome et Firefox de poste, en file://)
+  Comment le tester (Chrome de poste, en file:// : c'est le navigateur de la
+  salle ; rien n'est promis ni mesuré sur Firefox)
     1. Double-cliquer ce fichier : la page s'ouvre ; le bloc "Ce que ce
        capteur ne juge pas" est déjà visible en bas.
     2. Glisser un fichier .html de test (ou coller du code), cliquer Analyser :
@@ -119,10 +122,7 @@
   <div id="zone-depot">... ou glisser-déposer le fichier ici</div>
   <p class="champ">
     <label for="zone-code">... ou coller le code HTML ici</label>
-    <textarea id="zone-code" rows="8" spellcheck="false">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-...
-</textarea>
+    <textarea id="zone-code" rows="8" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html lang=&quot;fr&quot;&gt;&#10;..."></textarea>
   </p>
   <button type="button" id="bouton-analyser" class="bouton">Analyser</button>
   <p id="etat" role="status" aria-live="polite">Prise en main : charger un candidat, puis cliquer sur Analyser.</p>
@@ -174,7 +174,6 @@ var SEUIL_RATIO_GROS_TEXTE = 3.0;      // WCAG 2.2 - 1.4.3, gros texte
 var TAILLE_GROS_TEXTE_PX = 24;         // >= 24 px = gros texte
 var TAILLE_GROS_TEXTE_GRAS_PX = 18.66; // >= 18,66 px et gras = gros texte
 var POIDS_GRAS = 700;
-var EPSILON_RATIO = 0.02;              // évite les faux paliers dus aux arrondis de canaux
 var SEUIL_OPACITE_MIN = 0.99;          // en dessous : contraste dit indéterminé, pas deviné
 var TAILLE_HERITEE_PX = 16;            // secours si la taille de police n'est pas résolue
 
@@ -208,6 +207,7 @@ var LIMITATIONS = [
   "le contenu réel de l'arbre d'accessibilité : le capteur lit le DOM, il ne voit pas ce que le navigateur en expose",
   "l'exception \"Inline\" du critère WCAG 2.2 2.5.8 (cible contrainte par le texte de la ligne) n'est pas modélisée : un lien au fil d'un paragraphe peut être signalé à tort",
   "les attributs en ligne (onclick, etc.) et les écouteurs JavaScript du candidat : présents sans s'exécuter, un comportement au clic peut exister que le CSS ne montre pas",
+  "les cibles mesurées en taille (contrôle 5) sont prises par les sélecteurs a, button, input, select, textarea et [role=\"button\"] : un div ou un span rendu cliquable par un écouteur JavaScript, sans role, n'est pas mesuré en taille",
   "les règles globales du candidat (body, html, *) s'appliquent aussi à la page du capteur pendant l'analyse",
   "le contrôle \"texte français sur page lang=en\" n'est pas implémenté : jugé trop fragile"
 ];
@@ -401,7 +401,7 @@ function lancerMesures(doc, metas, fichier, dateAnalyse){
   etat.texteRapport = construireTexteRapport(enTete, sections);
   $('bouton-copier').disabled = false;
   afficherEtat(enTete.controles + ' contrôles, ' + enTete.constats + ' constats, ' +
-               enTete.conformites + ' conformités. Relevé copiable ci-dessous.');
+               enTete.conformites + ' sections conformes. Relevé copiable ci-dessous.');
 }
 
 /* ============================================================================
@@ -608,6 +608,17 @@ function cercleRencontreRectangle(cx, cy, rayon, rect){
   return (dx * dx + dy * dy) < (rayon * rayon);
 }
 
+function cercleRencontreCercle(cx, cy, rayon, cx2, cy2, rayon2){
+  // Test cercle/cercle (exception Espacement, WCAG 2.2 - 2.5.8) : le critère
+  // veut que le cercle de 24 px centré sur une cible ne touche ni une autre
+  // cible, ni le cercle d'une autre cible. Deux cercles se rencontrent quand la
+  // distance de leurs centres est inférieure à la somme de leurs rayons.
+  var dx = cx - cx2;
+  var dy = cy - cy2;
+  var r = rayon + rayon2;
+  return (dx * dx + dy * dy) < (r * r);
+}
+
 /* ============================================================================
    Les 10 contrôles
    ============================================================================ */
@@ -680,12 +691,26 @@ function controlerImages(){
     note: "L'existence de l'alt est vérifiée ; sa pertinence ne l'est pas (voir bloc final)."};
 }
 
+function composantDesactive(el){
+  // SC 1.4.3 n'exige aucun contraste pour le texte d'un composant d'interface
+  // inactif. Trois façons de l'être à l'écran : l'attribut disabled (porté par
+  // la propriété des champs de formulaire), un fieldset[disabled] ancêtre, ou
+  // aria-disabled="true" porté par l'élément ou un ancêtre. Le capteur ne joue
+  // pas les scripts du candidat : un disabled posé par le script après geste
+  // ne lui sera jamais visible.
+  if(el.disabled === true){ return true; }
+  if(el.closest('fieldset[disabled]')){ return true; }
+  if(el.closest('[aria-disabled="true"]')){ return true; }
+  return false;
+}
+
 function controlerContraste(){
   var lignes = [];
   var mesures = 0;
   var sousSeuil = 0;
   var ecartesOpacite = 0;
   var indetermines = 0;
+  var desactivees = 0;
   var elements = Array.prototype.slice.call(candidat().querySelectorAll('*'));
   for(var i = 0; i < elements.length; i++){
     var el = elements[i];
@@ -694,6 +719,7 @@ function controlerContraste(){
     var cs = getComputedStyle(el);
     if(cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse'){ continue; }
     if(el.getClientRects().length === 0){ continue; } // rien de rendu, rien à mesurer
+    if(composantDesactive(el)){ desactivees++; continue; } // texte inactif : exempté, pas deviné
     mesures++;
     if(produitOpacites(el) < SEUIL_OPACITE_MIN){ ecartesOpacite++; continue; }
     var premierPlan = parseCouleur(cs.color);
@@ -706,7 +732,8 @@ function controlerContraste(){
     var taille = parseFloat(cs.fontSize) || TAILLE_HERITEE_PX;
     var poids = poidsPolice(cs);
     var seuil = estGrosTexte(taille, poids) ? SEUIL_RATIO_GROS_TEXTE : SEUIL_RATIO_TEXTE_COURANT;
-    if(ratio < (seuil - EPSILON_RATIO)){
+    // Le seuil est appliqué strictement, sans marge d'arrondi : 4,49:1 échoue à 4,5:1.
+    if(ratio < seuil){
       sousSeuil++;
       lignes.push(ligne('constat', locCandidat(el), extraitTexte(el),
         'ratio mesuré ' + ratio.toFixed(2) + ':1, seuil ' + seuil + ':1, ' +
@@ -717,7 +744,11 @@ function controlerContraste(){
     lignes.push(ligne('info', '(candidat)', '', 'aucun texte rendu mesurable'));
   } else if(sousSeuil === 0){
     lignes.push(ligne('conformite', '(candidat)', '',
-      mesures + ' portée(s) de texte mesurée(s), toutes au-dessus du seuil'));
+      mesures + ' portée(s) de texte mesurée(s), toutes au seuil ou au-dessus'));
+  }
+  if(desactivees > 0){
+    lignes.push(ligne('info', '(candidat)', '',
+      desactivees + ' portée(s) de texte écartée(s) : composant désactivé (disabled, fieldset[disabled] ou aria-disabled), SC 1.4.3 n\'exige rien pour un composant inactif'));
   }
   if(ecartesOpacite > 0){
     lignes.push(ligne('info', '(candidat)', '',
@@ -729,18 +760,35 @@ function controlerContraste(){
   }
   return {controle: '4. Contraste (mesuré)', reference: 'WCAG 2.2 - 1.4.3',
     lignes: lignes,
-    note: "Ratio calculé à la formule WCAG (luminance relative, seuil 0,04045), fonds composés le long de la chaîne des ancêtres. Les fonds d'images et les dégradés ne sont pas composés."};
+    note: "Ratio calculé à la formule WCAG (luminance relative, seuil 0,04045), fonds composés le long de la chaîne des ancêtres. Les fonds d'images et les dégradés ne sont pas composés. Le seuil est appliqué strictement, sans marge d'arrondi : au seuil on n'arrondit pas, 4,499:1 échoue (règle W3C)."};
 }
 
 function controlerCibles(){
   var lignes = [];
   var brutes = elementsCandidat(SELECTEURS_CIBLES);
   var cibles = [];
+  var nuls = 0;
   var i;
   for(i = 0; i < brutes.length; i++){
+    var csCible = getComputedStyle(brutes[i]);
+    if(csCible.display === 'none' || csCible.display === 'contents'){ continue; } // pas de boîte rendue
+    if(csCible.visibility === 'hidden' || csCible.visibility === 'collapse'){ continue; } // panneau fermé : hors écran
     var rect = brutes[i].getBoundingClientRect();
-    if(rect.width === 0 || rect.height === 0){ continue; } // non rendu, pas d'empreinte
-    cibles.push({el: brutes[i], rect: rect});
+    if(rect.width === 0 || rect.height === 0){
+      // Rendu mais d'empreinte nulle : un lien réduit à zéro est la pire des
+      // cibles. Il sort de la mesure géométrique (pas de centre exploitable
+      // pour l'exception) mais il ne sort pas du rapport.
+      nuls++;
+      lignes.push(ligne('constat', locCandidat(brutes[i]),
+        extraitTexte(brutes[i]) || (brutes[i].tagName.toLowerCase() + ' (sans texte)'),
+        'cible rendue de largeur ou hauteur nulle (mesuré ' + Math.floor(rect.width) +
+        ' x ' + Math.floor(rect.height) + ' px) : sous ' + TAILLE_CIBLE_MIN_PX + ' x ' +
+        TAILLE_CIBLE_MIN_PX + ' par définition, et hors de portée de l\'exception ' +
+        'Espacement qui suppose un cercle autour d\'une cible (WCAG 2.2 - 2.5.8)'));
+      continue;
+    }
+    cibles.push({el: brutes[i], rect: rect,
+                 cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2});
   }
   var petits = 0;
   var exceptions = 0;
@@ -748,14 +796,15 @@ function controlerCibles(){
     var c = cibles[i];
     if(c.rect.width >= TAILLE_CIBLE_MIN_PX && c.rect.height >= TAILLE_CIBLE_MIN_PX){ continue; }
     petits++;
-    // Exception Espacement (WCAG 2.2 - 2.5.8) : un cercle de 24 px de
-    // diamètre centré sur la cible ne doit toucher AUCUNE autre cible.
-    var cx = c.rect.left + c.rect.width / 2;
-    var cy = c.rect.top + c.rect.height / 2;
+    // Exception Espacement (WCAG 2.2 - 2.5.8) : le cercle de 24 px de diamètre
+    // centré sur la cible ne doit toucher NI une autre cible, NI le cercle
+    // d'une autre cible. Les deux tests sont faits, pas seulement le premier.
     var rencontres = 0;
     for(var b = 0; b < cibles.length; b++){
       if(cibles[b].el !== c.el &&
-         cercleRencontreRectangle(cx, cy, RAYON_CERCLE_ESPACEMENT_PX, cibles[b].rect)){
+         (cercleRencontreRectangle(c.cx, c.cy, RAYON_CERCLE_ESPACEMENT_PX, cibles[b].rect) ||
+          cercleRencontreCercle(c.cx, c.cy, RAYON_CERCLE_ESPACEMENT_PX,
+                                cibles[b].cx, cibles[b].cy, RAYON_CERCLE_ESPACEMENT_PX))){
         rencontres++;
       }
     }
@@ -764,27 +813,45 @@ function controlerCibles(){
     } else {
       var texteCible = extraitTexte(c.el) || (c.el.tagName.toLowerCase() + ' (sans texte)');
       lignes.push(ligne('constat', locCandidat(c.el), texteCible,
-        'mesuré ' + Math.round(c.rect.width) + ' x ' + Math.round(c.rect.height) +
+        'mesuré ' + Math.floor(c.rect.width) + ' x ' + Math.floor(c.rect.height) +
         ' px, sous ' + TAILLE_CIBLE_MIN_PX + ' x ' + TAILLE_CIBLE_MIN_PX +
         ' ; exception Espacement refusée : ' + rencontres +
-        ' autre(s) cible(s) touchent le cercle de ' + TAILLE_CIBLE_MIN_PX +
-        ' px (WCAG 2.2 - 2.5.8)'));
+        ' autre(s) cible(s) touchent son cercle de ' + TAILLE_CIBLE_MIN_PX +
+        ' px ou le cercle d\'une autre cible (WCAG 2.2 - 2.5.8)'));
     }
   }
-  if(cibles.length === 0){
+  // Le compte est rendu même quand d'autres constats de taille existent déjà :
+  // sans lui, l'apprenant voit les refus sans jamais voir les cibles exemptées.
+  // Une cible admise par une exception n'est pas une cible conforme : le libellé
+  // le dit, et la ligne est une information, pas une conformité.
+  var auDessus = cibles.length - petits;
+  var refusees = petits - exceptions;
+  var total = cibles.length + nuls;
+  if(total === 0){
     lignes.push(ligne('info', '(candidat)', '', 'aucune cible interactive rendue'));
-  } else if(lignes.length === 0){
-    var message = cibles.length + ' cible(s) interactive(s), aucune sous ' +
-      TAILLE_CIBLE_MIN_PX + ' px';
-    if(petits > 0){
-      message += " (" + petits + " petite(s), couvertes par l'exception Espacement)";
+  } else {
+    var message = total + ' cible(s) interactive(s), ' + exceptions +
+      ' sous ' + TAILLE_CIBLE_MIN_PX + ' px admise(s) par l\'exception Espacement' +
+      (exceptions > 0 ? ' (admise par l\'exception, pas conforme pour autant)' : '') +
+      ', ' + auDessus + ' au-dessus';
+    if(refusees > 0){
+      message += ', ' + refusees + ' refusée(s) par l\'exception';
     }
-    lignes.push(ligne('conformite', '(candidat)', '', message));
+    if(nuls > 0){
+      message += ', ' + nuls + ' de largeur ou hauteur nulle';
+    }
+    lignes.push(ligne((refusees === 0 && nuls === 0 && exceptions === 0) ? 'conformite' : 'info',
+      '(candidat)', '', message));
   }
   return {controle: '5. Taille des cibles (mesurée)', reference: 'WCAG 2.2 - 2.5.8',
     lignes: lignes,
-    note: 'getBoundingClientRect sur chaque cible rendue. Exception Espacement appliquée ; exception Inline non modélisée.'};
+    note: 'getBoundingClientRect sur chaque cible rendue ; les cibles masquées (display:none, visibility:hidden) sont hors champ. Exception Espacement appliquée : le cercle de 24 px est testé contre les autres cibles et contre leurs cercles ; exception Inline non modélisée. Mesure affichée arrondie à l\'entier inférieur, jamais au supérieur.'};
 }
+
+/* Nom muet ou vague : le nom existe, il ne dit ni où mène ni ce que fait la
+   cible. Appliqué aux liens comme aux boutons : un <button>×</button> n'est
+   pas mieux nommé qu'un <a>×</a>. */
+var NOM_VAGUE = /^(×|x|>|<|\+|-|→|ici|cliquer ici|en savoir plus|plus d infos|plus d'infos|lire la suite|voir plus)$/;
 
 function nomAccessible(el, doc){
   // Retourne {nom, faible} : le nom peut être suffisant, faible (title seul,
@@ -803,22 +870,33 @@ function nomAccessible(el, doc){
       if(labels[i].htmlFor === el.id && labels[i].textContent.trim()){ return {nom: true}; }
     }
   }
-  if(el.closest('label')){ return {nom: true}; }
+  var labelEnglobant = el.closest('label');
+  if(labelEnglobant && labelEnglobant.textContent.trim()){ return {nom: true}; }
   if((el.getAttribute('aria-label') || '').trim()){ return {nom: true}; }
   var ref = (el.getAttribute('aria-labelledby') || '').trim();
   if(ref){
     var ids = ref.split(/\s+/);
     for(var r = 0; r < ids.length; r++){
-      if(doc.getElementById(ids[r])){ return {nom: true}; }
+      // La cible de l'identifiant doit exister ET porter du texte : une
+      // reference vers un element vide ne nomme rien.
+      var refEl = doc.getElementById(ids[r]);
+      if(refEl && (refEl.textContent || '').trim()){ return {nom: true}; }
     }
   }
-  if(el.tagName === 'BUTTON' && el.textContent.trim()){ return {nom: true}; }
+  if(el.tagName === 'BUTTON' && el.textContent.trim()){
+    // Le contenu du bouton est son nom, comme pour un lien : il est donc
+    // soumis au meme controle de vacuite. Un <button>+</button> dit qu'on
+    // ajoute, mais quoi : le nom est a juger au contexte, comme pour les liens.
+    var libelleBouton = el.textContent.trim().toLowerCase();
+    if(NOM_VAGUE.test(libelleBouton)){ return {nom: false, nonDescriptif: true}; }
+    return {nom: true};
+  }
   // Le nom d'un lien vient de son contenu, comme celui d'un bouton : c'est le
   // calcul du nom accessible, pas une faveur faite au texte. Un <a> sans href
   // n'est pas atteignable au clavier, il n'a donc pas d'étiquette à vérifier.
   if(el.tagName === 'A' && el.hasAttribute('href')){
     var libelle = el.textContent.trim().toLowerCase();
-    if(libelle && /^(×|x|>|<|\+|-|→|ici|cliquer ici|en savoir plus|plus d infos|plus d'infos|lire la suite|voir plus)$/.test(libelle)){
+    if(libelle && NOM_VAGUE.test(libelle)){
       // Le nom existe, il ne dit rien : c'est 2.4.4, pas 3.3.2.
       return {nom: false, nonDescriptif: true};
     }
@@ -870,7 +948,7 @@ function controlerTitres(doc){
   if(t.length === 0){
     lignes.push(ligne('constat', '(candidat) > body', '',
       'aucun titre dans le document (donc pas de h1)'));
-    return {controle: '7. Hiérarchie des titres', reference: 'WCAG 2.2 - 1.3.1',
+    return {controle: '7. Hiérarchie des titres', reference: 'Bonne pratique (hors critère WCAG 2.2)',
       lignes: lignes, note: NOTE_TITRES};
   }
   var aH1 = false;
@@ -895,11 +973,11 @@ function controlerTitres(doc){
     lignes.push(ligne('conformite', '(candidat)', '',
       t.length + ' titres, h1 présent, aucun saut de niveau'));
   }
-  return {controle: '7. Hiérarchie des titres', reference: 'WCAG 2.2 - 1.3.1',
+  return {controle: '7. Hiérarchie des titres', reference: 'Bonne pratique (hors critère WCAG 2.2)',
     lignes: lignes, note: NOTE_TITRES};
 }
 
-var NOTE_TITRES = 'Mesuré sur le document parsé (document order réel). Une remontée directe (h4 puis h2) est admise : elle ne casse pas la lecture.';
+var NOTE_TITRES = 'Mesuré sur le document parsé (document order réel). Une remontée directe (h4 puis h2) est admise : elle ne casse pas la lecture. Un saut de niveau et l\'absence de h1 ne sont pas des échecs de critère WCAG 2.2 : ce sont des repères de bonne structure, signalés comme bonnes pratiques.';
 
 function controlerHeuristiqueOutline(doc){
   // Heuristique déclarée, pas une mesure : on cherche le TEXTE outline:none /
@@ -947,27 +1025,46 @@ function controlerCurseurPointeur(){
   var lignes = [];
   var elements = Array.prototype.slice.call(candidat().querySelectorAll('div, span'));
   var rendus = 0;
-  var sansRole = 0;
+  var injoignables = 0;
+  var tabindexSansRole = 0;
   for(var i = 0; i < elements.length; i++){
     var el = elements[i];
     if(el.getClientRects().length === 0){ continue; }
+    var cs = getComputedStyle(el);
+    // visibility:hidden laisse une empreinte non nulle : un panneau ferme ne
+    // doit etre ni compte ni signale, comme dans le controle 4 et le controle 5.
+    if(cs.visibility === 'hidden' || cs.visibility === 'collapse'){ continue; }
     rendus++;
-    if(getComputedStyle(el).cursor !== 'pointer'){ continue; }
-    if(el.hasAttribute('role') || el.hasAttribute('tabindex')){ continue; }
-    sansRole++;
-    lignes.push(ligne('constat', locCandidat(el),
-      extraitTexte(el) || (el.tagName.toLowerCase() + ' (sans texte)'),
-      'cursor:pointer sur ' + el.tagName.toLowerCase() + ' sans role ni tabindex : cliquable à la souris, injoignable au clavier'));
+    if(cs.cursor !== 'pointer'){ continue; }
+    // L'atteignabilite clavier d'un div ou d'un span se joue sur tabindex, pas
+    // sur role : un <div role="button"> sans tabindex est injoignable au clavier
+    // (et c'est l'erreur classique). role seul ne dispense donc plus du constat.
+    if(!el.hasAttribute('tabindex')){
+      injoignables++;
+      var rolePorte = el.getAttribute('role');
+      lignes.push(ligne('constat', locCandidat(el),
+        extraitTexte(el) || (el.tagName.toLowerCase() + ' (sans texte)'),
+        rolePorte
+          ? 'cursor:pointer sur ' + el.tagName.toLowerCase() + ' avec role="' + rolePorte +
+            '" mais sans tabindex : le role est annonce, mais la cible reste injoignable au clavier (WCAG 2.2 - 2.1.1 / 4.1.2)'
+          : 'cursor:pointer sur ' + el.tagName.toLowerCase() + ' sans role ni tabindex : cliquable à la souris, injoignable au clavier'));
+      continue;
+    }
+    if(!el.hasAttribute('role')){ tabindexSansRole++; }
   }
   if(elements.length === 0){
     lignes.push(ligne('info', '(candidat)', '', 'aucun div ni span'));
-  } else if(sansRole === 0){
+  } else if(injoignables === 0){
     lignes.push(ligne('conformite', '(candidat)', '',
-      rendus + ' div/span rendu(s) examiné(s), aucun pointer sans role ni tabindex'));
+      rendus + ' div/span rendu(s) examiné(s), aucun pointer injoignable au clavier'));
+  }
+  if(tabindexSansRole > 0){
+    lignes.push(ligne('info', '(candidat)', '',
+      tabindexSansRole + ' div/span porté(s) par tabindex sans role : atteignables au clavier, mais leur nom et leur role relèvent de 4.1.2, non jugés ici'));
   }
   return {controle: '9. Éléments cliquables non interactifs', reference: 'WCAG 2.2 - 2.1.1 (indicateur)',
     lignes: lignes,
-    note: "Un écouteur JavaScript peut rendre l'élément cliquable pour la souris sans laisser de trace mesurable ; le constat reste vrai pour le clavier."};
+    note: "Un écouteur JavaScript peut rendre l'élément cliquable pour la souris sans laisser de trace mesurable ; le constat reste vrai pour le clavier. Un role sans tabindex ne rend pas la cible atteignable : c'est tabindex qui l'est."};
 }
 
 function controlerIdsDupliques(doc){
@@ -1030,7 +1127,7 @@ function construireTexteRapport(enTete, sections){
   l.push('Date: ' + enTete.date);
   l.push('Fichier audité: ' + enTete.fichier);
   l.push('Constats: ' + enTete.constats);
-  l.push('Contrôles: ' + enTete.controles + ' - Conformités: ' + enTete.conformites);
+  l.push('Contrôles: ' + enTete.controles + ' - Sections conformes: ' + enTete.conformites);
   l.push('Méta relevées: ' + enTete.metas.join(' | '));
   l.push('');
   for(var i = 0; i < sections.length; i++){
@@ -1064,7 +1161,7 @@ function rendRapport(enTete, sections){
   var entete = document.createElement('p');
   entete.className = 'entete-rapport';
   entete.textContent = enTete.controles + ' contrôles, ' + enTete.constats +
-    ' constats, ' + enTete.conformites + ' conformités';
+    ' constats, ' + enTete.conformites + ' sections conformes';
   racine.appendChild(entete);
 
   var meta = document.createElement('p');
@@ -1125,8 +1222,12 @@ function rendListeLimitations(){
 
 function copieRapport(){
   if(!etat.texteRapport){ return; }
-  // execCommand('copy') fonctionne encore en file:// sur Chrome et Firefox de
-  // poste ; l'API presse-papiers n'est qu'un repli (elle peut être refusée).
+  // execCommand('copy') est tenté en premier, l'API presse-papiers en repli.
+  // Mesure du 03/12/2026, Chromium sans interface en file:// : execCommand a
+  // rendu false, et le message de repli s'est affiché. Sur le navigateur avec
+  // interface de la salle, ce n'est pas mesuré. Ce qui tient dans les deux cas :
+  // le relevé reste affiché dans la page, donc sélectionnable et recopiable à la
+  // main, quoi qu'il arrive.
   var zone = document.createElement('textarea');
   zone.value = etat.texteRapport;
   zone.setAttribute('aria-hidden', 'true');

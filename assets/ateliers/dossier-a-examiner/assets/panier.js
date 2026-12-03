@@ -2,33 +2,33 @@
    Fichier : assets/panier.js
    Dossier : dossier-a-examiner - atelier "Lire une arborescence générée par un outil d'IA"
    Rôle    : données + affichage des pages index.html et commandes.html.
-   À vérifier par soi-même : ce fichier ne fait AUCUN appel réseau. Tous les
-   montants affichés viennent des tableaux PRODUITS et COMMANDES, écrits en
-   dur ci-dessous. assets/README.txt dit le contraire : le code a raison.
+   Données : lignes du panier et de l'historique, montants recopiés ici, puis
+   recalculés à l'affichage et posés dans le HTML des pages.
+   Conventions : pas de dépendance, pas d'import, noms en français.
    ============================================================ */
 
 "use strict";
 
-/* assets/README.txt annonce cette adresse. Elle n'apparaît qu'ici, dans un
-   commentaire et une constante : ni fetch, ni XMLHttpRequest, ni <script>
-   externe dans le dossier. */
-const URL_API = "https://api.panier-local.fr/v1/produits";
+/* Endpoint produits émis par l'assistant d'interface d'après la maquette.
+   La sortie attendue a la forme d'un fetch classique : un tableau de
+   produits avec nom, prix et quantité. */
+const URL_API = "https://api.panier-local.test/v1/produits";
 
-/* L'outil connaît le nom de la page de confirmation. Ce nom n'est jamais
-   passé à location.href, et aucun href des trois pages ne pointe dessus. */
+/* Nom de la page de confirmation, posé par l'assistant à la
+   génération du dossier. */
 const PAGE_CONFIRMATION = "confirme.html";
 
-/* --- LES DONNÉES : tout est ici, en dur ------------------------------- */
+/* --- DONNÉES DU PANIER ET DE L'HISTORIQUE ------------------------------ */
 
-/* Une ligne du panier. La clé "reference" n'est lue nulle part dans le
-   dossier : elle ne sert pas à l'affichage. */
+/* Une ligne du panier : nom, reference, prix unitaire, quantité.
+   Le champ reference vient du catalogue fournisseur. */
 const PRODUITS = [
   { id: 1, nom: "Sac en toile", reference: "TOI-001", prix: 18.50, quantite: 2 },
   { id: 2, nom: "Gourde isotherme", reference: "GOU-014", prix: 12.90, quantite: 1 },
   { id: 3, nom: "Carnet A5 pointillé", reference: "CAR-220", prix: 4.40, quantite: 3 },
 ];
 
-/* Les commandes : d'autres données en dur, même logique, même absence de réseau. */
+/* Les commandes de l'historique : numéro, date, montant, statut. */
 const COMMANDES = [
   { numero: "CMD-2026-1147", date: "2026-11-12", montant: 68.00, statut: "livree" },
   { numero: "CMD-2026-1189", date: "2026-11-19", montant: 22.90, statut: "preparation" },
@@ -36,7 +36,7 @@ const COMMANDES = [
   { numero: "CMD-2026-1211", date: "2026-11-27", montant: 9.90, statut: "preparation" },
 ];
 
-/* Règles de calcul : seule source des montants à l'écran. */
+/* Règles de calcul de la livraison. */
 const SEUIL_LIVRAISON_OFFERTE = 80;
 const PRIX_LIVRAISON = 4.90;
 
@@ -114,7 +114,7 @@ function affichePanier() {
 
   afficheTotaux();
 
-  /* Seul état que le code affiche : il retire "cache" quand il ne reste rien. */
+  /* Bandeau "panier vide" : class cache retirée quand la liste est vide. */
   parId("panier-vide").classList.toggle("cache", articles.length > 0);
 }
 
@@ -125,7 +125,7 @@ function videPanier() {
   parId("message-bouton").textContent = "Panier vide.";
 }
 
-/** Bouton "Commander" : change l'état du bouton, ne navigue nulle part. */
+/** Bouton "Commander" : désactive le bouton et écrit le numéro de commande. */
 function envoieCommande() {
   const bouton = parId("bouton-commander");
   bouton.disabled = true;

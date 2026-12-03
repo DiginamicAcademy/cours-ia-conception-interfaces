@@ -15,15 +15,19 @@ web. Double-clic sous Windows, rien a installer, aucun reseau. Le corps de chaqu
 fichier tient sur un ecran projete (moins de 70 lignes).
 
 Quatrieme fichier du dossier, piece annexe du formateur (pas une piece de
-l'atelier) : `calcul-contrastes.py`. Il recalcule les 25 contrastes, les 10 cotes
-de cible et les montants des dix scenarios. `python3 calcul-contrastes.py` sort en
-code 1 des qu'une valeur du present registre derive.
+l'atelier) : `calcul-contrastes.py`. Elle recalcule les 25 contrastes, les 10 cotes
+de cible et les montants des dix scenarios a partir des valeurs recopiees dans le
+script : elle ne lit aucun fichier HTML. Seule la boucle des contrastes compare le
+calcul au registre : `python3 calcul-contrastes.py` sort en code 1 quand un contraste
+recopie derive. Les cotes et les montants sont imprimes sans comparaison ; si le CSS
+ou le JS d'un ecran bouge, c'est a la main qu'il faut recopier les valeurs dans le
+script.
 
 ## Comment les chiffres de ce registre ont ete produits
 
 - **Contrastes** : formule des luminances relatives WCAG 2.x recalculee
   (`L = 0,2126 R + 0,7152 G + 0,0722 B` ; canal lineaire `((c+0,055)/1,055)^2,4`
-  au-dela de 0,03928 ; rapport `(Lclair+0,05)/(Lsombre+0,05)`). Aucune valeur
+  au-dela de 0,04045 ; rapport `(Lclair+0,05)/(Lsombre+0,05)`). Aucune valeur
   estimee : chaque couple de couleurs est dans la calculette, qui le recalcule.
 - **Tailles de cible** : cotes ecrites dans le CSS. Les trois fichiers posent
   `*{box-sizing:border-box}` en premiere ligne de style, donc **la cote declaree
@@ -40,7 +44,7 @@ code 1 des qu'une valeur du present registre derive.
 Seuils appliques, verifies le 03/12/2026 sur les pages "Understanding" du W3C :
 
 - **SC 1.4.3 Contraste minimal (AA)** : 4,5:1 en texte normal, 3:1 en grand texte.
-  Grand = 18 pt (environ 24 px) ou 14 pt en gras (environ 18,5 px). Tous les textes
+  Grand = 18 pt (24 px) ou 14 pt en gras (18,66 px). Tous les textes
   mesures ici font 11 a 15 px : **le seuil qui s'applique est 4,5:1 partout**.
   Le W3C precise qu'au seuil on n'arrondit pas (4,499:1 echoue).
 - **SC 2.5.8 Taille minimale de cible (AA)** : 24 x 24 px CSS, avec une exception
@@ -76,10 +80,10 @@ defaut Firefox, dont le panneau Accessibilite mesure aussi le contraste.
 
 ---
 
-## panier-brut.html - 17 defauts, quatre familles
+## panier-brut.html - 17 defauts, cinq familles
 
 Familles : structure et etiquettes (7), contraste mesurable (4), taille de cible
-(2), etats absents (4).
+AA (1), visee et niveau AAA (1), etats absents (4).
 
 | n | defaut | ligne | valeur attendue | verifier |
 |---|---|---|---|---|
@@ -93,9 +97,9 @@ Familles : structure et etiquettes (7), contraste mesurable (4), taille de cible
 | B8 | prix unitaire trop clair | CSS 36 (lignes 57 a 59) | **3,19:1** (`#909090` sur `#ffffff`, 14 px) contre 4,5:1 | methode 1 |
 | B9 | mention des codes promo trop claire | CSS 41 (HTML 61) | **3,14:1** (`#8c8c8c` sur `#f7f7f7`, 13 px) | methode 1 |
 | B10 | lien "Continuer mes achats" trop clair | CSS 45 (HTML 66) | **3,32:1** (`#8d8d8d` sur `#ffffff`, 14 px) | methode 1 |
-| B11 | lien "x" de suppression trop clair | CSS 40 (lignes 57 a 59) | **3,45:1** (`#8a8a8a` sur `#ffffff`, 14 px) | methode 1 |
+| B11 | lien "x" de suppression trop clair | CSS 40 (lignes 57 a 59) | **3,45:1** (`#8a8a8a` sur `#ffffff`, 13 px) | methode 1 |
 | B12 | cibles "-" et "+" de 18 x 18 px, six cibles concernees | CSS 38 (lignes 57 a 59) | **18 x 18 px** contre 24 minimum (SC 2.5.8). L'exception Espacement ne sauve pas : le cercle de 24 px centre sur un bouton chevauche le champ quantite adjacent, qui est une cible | methode 2 |
-| B13 | cible "x" de 14 x 14 px, glyphe a 13 px | CSS 40 | **14 x 14 px** contre 24. Seule dans sa colonne, elle peut revendiquer l'exception Espacement de 2.5.8 ; elle echoue aux 44 x 44 de SC 2.5.5, et le glyphe reste difficile a viser | methode 2 |
+| B13 | cible "x" de 14 x 14 px, glyphe a 13 px | CSS 40 | **14 x 14 px** contre 24, mais l'exception Espacement de 2.5.8 s'applique : le cercle de 24 px centre sur elle ne touche aucune autre cible (les trois "x" sont espaces d'environ 38 px entre centroide, et le bouton le plus proche est de l'autre cote de la colonne Sous-total) ; ni ce capteur ni aucun verificateur automatique ne la signalera en taille AA. Ce qui reste : l'echec aux 44 x 44 de SC 2.5.5 (niveau AAA, non exige) et le glyphe de 13 px, difficile a viser : defaut de visee, arbitrage de forme, pas un echec de taille AA | methode 2 |
 | B14 | etat "panier vide" inexistant : apres retrait des trois lignes, il reste "Total : 0,00 €", le bouton actif, aucun message | HTML 64 ; JS `maj` 77, `retirer` 97 | 0 ligne, 0,00 €, bouton cliquable | geste : les trois "x", lire l'ecran |
 | B15 | etat "succes" inexistant : "Valider" n'ecrit que dans la console | JS 109 et 110 | rien ne change a l'ecran ; `commande transmise` dans la console | geste : Valider, puis F12, Console |
 | B16 | etat "erreur de saisie" inexistant : aucune garde sur la quantite | JS 82 et 95 (`parseInt`) | quantite `abc` => sous-total et total en **NaN €** | geste : remplacer 2 par abc, tabuler |
@@ -164,8 +168,11 @@ B16 neutralisee). Cible "x" portee a 24 x 24 (CSS 63). Champ quantite a 48 x 44
 (CSS 69) ; message rouge si le code est inconnu ou si une quantite est invalide ;
 message vert "Commande transmise aux producteurs" quand on valide.
 
-**Ce qui n'est pas traite, et pourquoi** (les neuf points sont aussi en tete du
-fichier, en commentaire HTML) : etat de chargement, parce qu'aucun appel reseau
+**Ce qui n'est pas traite, et pourquoi** (cette liste recoupe les neuf points du
+commentaire HTML en tete de fichier : le registre y ajoute "Appliquer" div, que le
+fichier ne consigne pas ; le fichier y ajoute "rien n'a ete instrumente", qui n'est
+pas ici ; le dernier point - etiquettes des champs quantite - ne figure encore
+nulle part) : etat de chargement, parce qu'aucun appel reseau
 n'est attendre et que le simuler avec un minuteur mentirait sur ce que l'on
 regarde ; erreur de transmission, parce qu'il n'y a pas de back-office dans un
 monofichier - le message de succes est une promesse que le code ne tient pas,
@@ -177,12 +184,31 @@ gestion appartient au commercial ; "Continuer mes achats" toujours `href="#"`
 (HTML 99) : le retour visuel n'est pas annonce a un lecteur d'ecran ; cible "x"
 a 24 x 24, pas aux 44 x 44 du niveau AAA - les tenir decomposerait la hauteur de
 ligne, c'est un arbitrage de forme, donc un arbitrage formateur ; montants sans
-separateur de milliers, au-dela de 1000 euros l'affichage devient `1234,56 €`.
+separateur de milliers, au-dela de 1000 euros l'affichage devient `1234,56 €` ;
+etiquettes des trois champs quantite toujours absentes (HTML 87 a 89) : le passage
+a `type="number"` a corrige la saisie, pas le nom du champ - ni `<label>` ni
+`aria-label` ne les nomme, et le capteur du pack les signale trois fois.
 
 **Point a signaler au correcteur** : le bouton "Valider" desactive (CSS 69) rend
-`#9aa39c` sur `#e8efe9`, soit **2,22:1**. Un verificateur automatique marquera ce
-rang en echec ; SC 1.4.3 n'exige rien pour un composant d'interface inactif. Ce
-n'est pas un defaut, mais il faut savoir pourquoi l'outil le signale.
+`#9aa39c` sur `#e8efe9`, soit **2,22:1**. Ce capteur ne le verra pas : il mesure
+l'etat affiche et ne joue pas les scripts. A l'ouverture, le bouton est actif -
+blanc sur `#1e7a3c`, 5,38:1 ; l'etat desactive n'apparait qu'apres avoir vide le
+panier, geste que le capteur ne fait pas. Et meme vu, ce ne serait pas un defaut :
+SC 1.4.3 n'exige rien pour un composant d'interface inactif, et le controle de
+contraste du capteur ecarte explicitement les portees `disabled`,
+`fieldset[disabled]` ou `aria-disabled`.
+
+**Ce que le capteur signale en plus, et ce qu'on en fait** : les six boutons de
+quantite ("-" et "+") de chaque ecran tombent en "etiquette non descriptive" - le
+nom existe, il ne dit pas ce que la cible fait hors contexte. Compte mesure le
+03/12/2026 sur les trois fichiers : neuf constats de ce type sur `brut` (six
+boutons et trois liens "x"), neuf sur `relance`, six sur `relique`, plus quatre
+"aucune etiquette accessible" sur `brut` (les trois champs quantite et le champ
+code promo) et trois sur `relance` comme sur `relique`. Le capteur a raison de le
+signaler et il aurait tort de le trancher : a l'oeil, le geste est evident, le
+champ est encadre par ses deux boutons ; au lecteur d'ecran, la cible s'annonce
+"moins" ou "plus" sans rien d'autre. La ligne de releve qui va bien dit les deux,
+et la correction tient en un `aria-label`.
 
 ## Verite terrain des montants et des etats
 
@@ -210,7 +236,7 @@ de 0,00 a 12,60 € ; ligne 3, de 0,00 a 28,50 €. Quantites 2, 0, 1 dans `brut
 **Deux scenarios se jouent de tres pres** : avec `VERGER5`, la valeur flottante
 vaut 19,474999999999998 (pour 19,475 exact) et 22,704999999999998 (pour 22,705).
 L'affichage descend d'un cheveu dans les trois fichiers, ce qui donne le bon
-resultat (remises de 1,03 € et 1,19 € en arrondi commercial), mais la marge est de
+resultat (remises de 1,03 € et 1,20 € en arrondi commercial), mais la marge est de
 l'ordre de 1e-13. Si le code des montants change, ces deux lignes sont
 à revérifier ; la calculette les signale.
 
@@ -256,8 +282,9 @@ Local*, fiche persona (Youssef, comptoir de retrait).
 
 Ouvrir les trois fichiers cote a cote. **Confrontation** d'EX-03 sur
 `panier-brut.html` : une ligne par chose, un verdict par ligne, mesures a l'appui
-(17 defauts plants, les 8 attends de la fiche suffisent a l'exercice). **Relance** :
+(17 defauts plants, dont la cible "x" en visee et niveau AAA, pas en taille AA ;
+les 8 attends de la fiche suffisent a l'exercice). **Relance** :
 comparer `brut` et `relance`, trouver R1, dire ce que la relance a casse et ce
 qu'elle n'a pas effleure. **Trace** : `panier-relique` montre qu'on clot sur une
 liste de ce qui reste, pas sur une impression de propre. La ligne "reste a
-redemander" de la fiche se remplit avec les neuf points de la derniere section.
+redemander" de la fiche se remplit avec les dix points de la derniere section.

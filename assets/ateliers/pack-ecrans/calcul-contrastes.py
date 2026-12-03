@@ -2,32 +2,38 @@
 # -*- coding: utf-8 -*-
 """calcul-contrastes.py - calculette d'audit du pack "Panier Local".
 
-Utilité du formateur (pièce annexe, pas une pièce de l'atelier) : elle recale à
-la demande, sans navigateur, tout ce que REGISTRE.md avance comme chiffre.
+Utilité du formateur (pièce annexe, pas une pièce de l'atelier) : elle recalcule,
+sans navigateur, les valeurs recopiées dans ce script depuis REGISTRE.md. Elle ne
+lit aucun fichier HTML : si le CSS ou le JS d'un écran bouge, c'est à la main qu'il
+faut recopier les valeurs ici. Seule la boucle des contrastes compare le calcul au
+registre et peut signaler une dérive ; les cotes, les montants et le data URI sont
+imprimés sans comparaison.
 
-  * les contrastes : formule WCAG 2.x (SC 1.4.3), recalculée ;
-  * les tailles de cible : les cotes réellement codées en CSS ;
+  * les contrastes : formule WCAG 2.x (SC 1.4.3), recalculée et comparée ;
+  * les tailles de cible : les cotes recopiées depuis le CSS des trois fichiers ;
   * les montants : émulation des DEUX écritures JavaScript du pack, scénario par
     scénario, arrondi de Math.round compris (Python arrondit au pair, JS arrondit
     à 0,5 supérieur - la différence est piège, elle est neutralisée ici) ;
-  * le data URI du logo, pour que les fichiers restent monofichiers.
+  * le data URI du logo, recalculé depuis le SVG recopié ci-dessous.
 
 Formule WCAG (SC 1.4.3) :
   luminance relative L = 0,2126*R + 0,7152*G + 0,0722*B
-  canal linéaire : c <= 0,03928 alors c/12,92
+  canal linéaire : c <= 0,04045 alors c/12,92
                    sinon ((c + 0,055) / 1,055) ** 2,4   (c = valeur/255)
   contraste = (L_clair + 0,05) / (L_sombre + 0,05)
 
 Seuils appliqués (vérifiés le 03/12/2026 sur les pages "Understanding" W3C) :
   texte normal   >= 4,5:1 (AA) ; texte grand >= 3,0:1 (AA)
-  "grand"      >= 18 pt (24 px), ou >= 14 pt en gras (~18,5 px)
+  "grand"      >= 18 pt (24 px), ou >= 14 pt en gras (18,66 px)
   cibles         >= 24x24 px CSS (SC 2.5.8, AA) ; >= 44x44 px (SC 2.5.5, AAA)
   exception 1.4.3 : texte d'un composant d'interface inactif ou purement
   décoratif = pas d'exigence ; au seuil, pas d'arrondi (4,499:1 échoue).
 
 Usage : python3 calcul-contrastes.py
 Sortie : contrastes, cotes de cible, montants par scénario, data URI du logo.
-Code de sortie 1 si une valeur du registre dérive par rapport au calcul.
+Code de sortie 1 si un contraste recopié dérive par rapport au calcul ; les cotes,
+les montants et le data URI sont imprimés sans comparaison (ils ne peuvent donc pas
+faire échouer le script).
 """
 
 import base64
@@ -42,7 +48,7 @@ Paires = [
     ("brut",    "prix unitaire .pu",           "#909090", "#ffffff", 14, False, "normal", 3.19),
     ("brut",    "mention promo .aide",         "#8c8c8c", "#f7f7f7", 13, False, "normal", 3.14),
     ("brut",    "lien continuer a.cont",       "#8d8d8d", "#ffffff", 14, False, "normal", 3.32),
-    ("brut",    "lien supprimer a.x",          "#8a8a8a", "#ffffff", 14, False, "normal", 3.45),
+    ("brut",    "lien supprimer a.x",          "#8a8a8a", "#ffffff", 13, False, "normal", 3.45),
     # panier-brut.html - les témoins sains, pour que le défaut soit isolé
     ("brut",    "corps de page body",          "#3a3a3a", "#ffffff", 15, False, "normal", 11.37),
     ("brut",    "en-tête de colonne th",       "#6f6f6f", "#ffffff", 13, True,  "normal", 5.02),
@@ -56,7 +62,7 @@ Paires = [
     ("relance", "prix unitaire .pu",           "#909090", "#ffffff", 14, False, "normal", 3.19),
     ("relance", "mention promo .aide",         "#8c8c8c", "#f7f7f7", 13, False, "normal", 3.14),
     ("relance", "lien continuer a.cont",       "#8d8d8d", "#ffffff", 14, False, "normal", 3.32),
-    ("relance", "lien supprimer a.x",          "#8a8a8a", "#ffffff", 14, False, "normal", 3.45),
+    ("relance", "lien supprimer a.x",          "#8a8a8a", "#ffffff", 13, False, "normal", 3.45),
     # panier-relique.html - ce qui a été redressé
     ("relique", "bouton valider",              "#ffffff", "#1e7a3c", 15, True,  "normal", 5.38),
     ("relique", "bouton désactivé (valider)",  "#9aa39c", "#e8efe9", 15, True,  "normal", 2.22),
@@ -95,7 +101,7 @@ LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
 def lineaire(c8):
     """Convertit un canal 8 bits en luminance linéaire (formule WCAG)."""
     c = c8 / 255.0
-    if c <= 0.03928:
+    if c <= 0.04045:
         return c / 12.92
     return ((c + 0.055) / 1.055) ** 2.4
 
@@ -256,5 +262,7 @@ if derives:
     for d in derives:
         print("  " + d)
     raise SystemExit(1)
-print("Aucune dérive : les %d contrastes et les %d cotes du registre sont conformes au calcul."
+print("Aucune dérive : les %d contrastes recalculés correspondent aux valeurs recopiées "
+      "du registre. Les %d cotes et les montants sont imprimés sans comparaison : "
+      "le script ne lit aucun fichier HTML."
       % (len(Paires), len(Cibles)))
