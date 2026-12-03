@@ -396,14 +396,14 @@ Compter les clics, seuls, ne dit rien d'utile : cela dépend de la tâche, tous 
 
 ## C. Les mots que vous rencontrerez
 
-| Mot | Ce qu'il mesure vraiment | Où ce cours le touche |
-|---|---|---|
-| Coût d'interaction | le temps et l'attention de chaque geste, pas les clics | le compte d'écrans depuis l'intention, ch. 05 |
-| Scent informationnel | ce que le nom d'un lien promet | les libellés, section II |
-| Repérage (*wayfinding*) | savoir où l'on est et ce qui reste | la famille Parcours, section IV |
-| Affinage progressif | le minimum d'abord, la suite sur demande | les quatre états, chapitre 04 |
-| Loi de Hick | le temps de décision croît avec le nombre de choix, mais logarithmiquement | « un mot, une chose », section II |
-| Loi de Fitts | le temps pour atteindre une cible selon taille et distance | la ligne « Taille de cible », ch. 04 |
+| Mot | Ce qu'il mesure vraiment, et ce que ça change sur un écran |
+|---|---|
+| Coût d'interaction | le temps et l'attention de chaque geste, pas les clics |
+| Scent informationnel | ce que le nom d'un lien promet de ce qu'il y a derrière |
+| Repérage (*wayfinding*) | savoir où l'on est et ce qui reste à faire |
+| Affinage progressif | le minimum d'abord, la suite sur demande |
+| Loi de Hick | le temps de décision croît avec le nombre de choix, mais logarithmiquement |
+| Loi de Fitts | le temps pour atteindre une cible selon taille et distance (24 × 24 px CSS à l'audit) |
 
 Les dix heuristiques de Nielsen sont des règles de jugement, pas des contrôles : elles jugent un écran à l'œil, nos huit signes jugent le fichier avec un verdict rejouable. La **loi de Jakob** rappelle que l'utilisateur arrive avec les habitudes des autres sites - et la machine, avec la fréquence des autres écrans.
 

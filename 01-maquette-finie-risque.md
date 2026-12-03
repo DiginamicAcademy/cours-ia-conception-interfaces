@@ -237,16 +237,16 @@ Ce qui tient à la place se vérifie, et ce cours l'entraîne déjà : le **scen
 
 Les mots que vous rencontrerez, ce qu'ils mesurent vraiment, et où ce cours les touche :
 
-| Mot | Ce qu'il mesure vraiment | Où ce cours le touche |
-| --- | --- | --- |
-| **Coût d'interaction** | le temps et l'attention ajoutés par chaque geste, pas le nombre de clics | le compte d'écrans depuis l'intention, chapitre 05, II.A |
-| **Scent informationnel** | ce que le nom d'un lien promet de ce qu'il y a derrière | les libellés de la section II ; côté code, la couche « noms de composants » du chapitre 05 |
-| **Repérage** (*wayfinding*, fil d'Ariane) | si l'utilisateur sait où il est et ce qui lui reste à faire | « rien après la validation », la famille Parcours de la section IV |
-| **Affinage progressif** (*progressive disclosure*) | montrer le minimum, donner la suite sur demande | les quatre états du chapitre 04 : l'état par défaut n'est pas l'écran entier |
-| **Loi de Hick** | le temps de décision croît avec le nombre de choix, logarithmiquement : passer de 4 à 8 coûte à peu près autant que de 8 à 16 | « un mot, une chose » en section II, les rubriques d'un menu |
-| **Loi de Fitts** | le temps pour atteindre une cible selon sa taille et la distance à parcourir | la ligne « Taille de cible » du tableau des six points, chapitre 04 (24 × 24 pixels CSS, WCAG 2.2, critère 2.5.8) |
-| **Heuristiques de Nielsen** | dix principes généraux d'utilisabilité : des règles de jugement, pas des contrôles | elles jugent un écran à l'œil ; les huit signes du chapitre 05 jugent le fichier, avec un verdict rejouable - c'est la différence, pas la ressemblance |
-| **Loi de Jakob** | l'utilisateur passe l'essentiel de son temps sur d'autres sites, et attend la même chose chez vous | la machine, elle, rend ce que son corpus voit partout |
+| Mot | Ce qu'il mesure vraiment, et ce que ça change sur un écran |
+| --- | --- |
+| **Coût d'interaction** | le temps et l'attention ajoutés par chaque geste, pas le nombre de clics |
+| **Scent informationnel** | ce que le nom d'un lien promet de ce qu'il y a derrière - c'est ce qui fait qu'un chemin long se parcourt sans frustration |
+| **Repérage** (*wayfinding*, fil d'Ariane) | si l'utilisateur sait où il est et ce qui lui reste à faire |
+| **Affinage progressif** (*progressive disclosure*) | montrer le minimum, donner la suite sur demande : l'état par défaut d'un écran n'est pas l'écran entier |
+| **Loi de Hick** | le temps de décision croît avec le nombre de choix, logarithmiquement : passer de 4 à 8 coûte à peu près autant que de 8 à 16 |
+| **Loi de Fitts** | le temps pour atteindre une cible selon sa taille et la distance à parcourir - d'où une taille minimale à l'audit : 24 × 24 pixels CSS, WCAG 2.2, critère 2.5.8 |
+| **Heuristiques de Nielsen** | dix principes généraux d'utilisabilité : des règles de jugement, pas des contrôles - elles jugent un écran à l'œil, là où une grille de signes sur un fichier donne un verdict rejouable |
+| **Loi de Jakob** | l'utilisateur passe l'essentiel de son temps sur d'autres sites et attend la même chose chez vous ; un modèle, lui, rend ce que son corpus voit partout |
 
 Sources de cette section : « The 3-Click Rule for Navigation Is False », Page Laubheimer, Nielsen Norman Group, 11 août 2019 : [nngroup.com/articles/3-click-rule](https://www.nngroup.com/articles/3-click-rule/) ; « Testing the Three-Click Rule », Joshua Porter, 16 avril 2003 : [articles.centercentre.com/three_click_rule](https://articles.centercentre.com/three_click_rule/), l'étude des 44 utilisateurs et des 620 tâches ; *Prioritizing Web Usability*, Jakob Nielsen et Hoa Loranger, New Riders, 2006. Sur ce dernier ouvrage, une précision qui fait partie du cours : le chiffre des 600 % n'a pas été lu dans le livre, il est cité par deux sources secondaires qui s'accordent sur sa formulation ([UX Myths](https://uxmyths.com/post/654026581/myth-all-pages-should-be-accessible-in-3-clicks) et [Fastspot](https://www.fastspot.com/blog/why-the-three-click-rule-wont-improve-your-website)). Une règle qu'on ne peut pas vérifier soi-même se cite avec sa chaîne, pas avec son autorité.
 
