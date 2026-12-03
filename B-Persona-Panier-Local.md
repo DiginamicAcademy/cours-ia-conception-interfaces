@@ -1,4 +1,4 @@
-[← Chapitre précédent](A-Vocabulaire-outils-et-ressources.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](A-Vocabulaire-outils-et-ressources.md) · [Sommaire](Readme.md) · [Chapitre suivant →](C-Ateliers-et-environnements.md)
 
 # B - Panier Local, le sujet d'étude
 
@@ -184,4 +184,4 @@ vous a empêché de voir, au chapitre 01, que rien n'était vérifié.
 
 ---
 
-[← Chapitre précédent](A-Vocabulaire-outils-et-ressources.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](A-Vocabulaire-outils-et-ressources.md) · [Sommaire](Readme.md) · [Chapitre suivant →](C-Ateliers-et-environnements.md)

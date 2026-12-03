@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     panier-brut.html - Pack "Panier Local", pièce 1 sur 3 (repli hors compte)
+     ----------------------------------------------------------------------------
+     Ce fichier simule la PREMIÈRE SORTIE d'un outil de génération non cadrée sur
+     le sujet de l'atelier EX-03 : l'écran "Mon panier" du fil rouge Panier Local
+     (fiche persona : Youssef, comptoir de retrait).
+
+     Les défauts qu'il contient sont DÉLIBÉRÉS et enregistrés ailleurs : la
+     correction est dans REGISTRE.md (document formateur). Ne les corrige pas
+     pendant l'atelier : ton travail est de les trouver par la confrontation, pas
+     de les deviner.
+
+     Contraintes techniques : monofichier, aucun lien externe, aucune requête
+     réseau. Le logo est un data URI. Le CSS et le JS tournent vraiment : les
+     totaux se recalculent, le champ code promo réagit. Ouvre ce fichier par
+     double-clic, sans serveur.
+
+     Pièce du pack : panier-relance.html (une relance ciblée + sa régression),
+     panier-relique.html (l'état honnête après deux passes), REGISTRE.md.
+     ============================================================================ -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon panier - Panier Local</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#3a3a3a;background:#ffffff;margin:24px;max-width:780px}
+.entete{display:flex;align-items:center;gap:10px}
+h1{font-size:26px;margin:0}
+h3{font-size:17px;margin:18px 0 8px;color:#3a3a3a}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;color:#6f6f6f;text-align:left;padding:6px;border-bottom:1px solid #dddddd}
+td{font-size:15px;padding:6px;border-bottom:1px solid #eeeeee;vertical-align:middle}
+.pu{font-size:14px;color:#909090}
+.st{font-weight:bold}
+.q{width:18px;height:18px;font-size:11px;line-height:1;padding:0;vertical-align:middle;border:1px solid #cccccc;background:#f0f0f0;color:#3a3a3a}
+.qty{width:40px;height:26px;font-size:14px;text-align:center;vertical-align:middle;border:1px solid #cccccc}
+.x{display:inline-block;width:14px;height:14px;font-size:13px;line-height:14px;text-align:center;color:#8a8a8a}
+.aide{background:#f7f7f7;color:#8c8c8c;font-size:13px;padding:6px 8px;margin-top:14px}
+#promo{width:220px;height:34px;font-size:14px;padding:0 8px;border:1px solid #cccccc;margin-top:8px}
+.btn-appliquer{display:inline-block;background:#eeeeee;color:#333333;font-size:14px;padding:8px 12px;border:1px solid #cccccc;cursor:pointer;margin:8px 0 0 6px;vertical-align:top}
+.btn-valider{display:inline-block;background:#eeeeee;color:#333333;font-size:15px;font-weight:bold;padding:10px 16px;border:1px solid #cccccc;cursor:pointer;margin-top:16px}
+.cont{display:block;margin-top:12px;font-size:14px;color:#8d8d8d}
+.total{font-size:18px;font-weight:bold;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="entete">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzJlN2QzMiIvPjxwYXRoIGQ9Ik03IDEyaDE4bC0yLjQgMTJIOS40eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMiAxMmE0IDQgMCAwIDEgOCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" width="32" height="32">
+<h1>Mon panier</h1>
+</div>
+<h3>Vos articles du retrait de vendredi</h3>
+<table>
+<tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+<tr id="r0"><td>Œufs plein air, ferme des Trois Pommiers</td><td class="pu">3,40 € / douzaine</td><td><button class="q" onclick="q(0,-1)">-</button><input id="q0" class="qty" type="text" value="2"><button class="q" onclick="q(0,1)">+</button></td><td class="st" id="st0">6,80 €</td><td><a class="x" href="#" onclick="retirer(0);return false">×</a></td></tr>
+<tr id="r1"><td>Pain de seigle au levain, boulangerie Aïcha</td><td class="pu">4,20 € / pièce</td><td><button class="q" onclick="q(1,-1)">-</button><input id="q1" class="qty" type="text" value="1"><button class="q" onclick="q(1,1)">+</button></td><td class="st" id="st1">4,20 €</td><td><a class="x" href="#" onclick="retirer(1);return false">×</a></td></tr>
+<tr id="r2"><td>Miel de châtaignier, rucher du Causse</td><td class="pu">9,50 € / pot 250 g</td><td><button class="q" onclick="q(2,-1)">-</button><input id="q2" class="qty" type="text" value="1"><button class="q" onclick="q(2,1)">+</button></td><td class="st" id="st2">9,50 €</td><td><a class="x" href="#" onclick="retirer(2);return false">×</a></td></tr>
+</table>
+<div class="aide">Un code promo ? "PANIER10" donne -10 %, "VERGER5" donne -5 %.</div>
+<input id="promo" type="text" placeholder="Code promo">
+<div class="btn-appliquer" onclick="appliquer()">Appliquer</div>
+<p class="total">Total : <span id="total">20,50 €</span></p>
+<div class="btn-valider" onclick="valider()">Valider la commande</div>
+<a class="cont" href="#">Continuer mes achats</a>
+<script>
+// Articles du panier : prix saisis à la main, en euros.
+var lignes = [
+  {nom:"Œufs plein air, ferme des Trois Pommiers", pu:3.40},
+  {nom:"Pain de seigle au levain, boulangerie Aïcha", pu:4.20},
+  {nom:"Miel de châtaignier, rucher du Causse", pu:9.50}
+];
+var suppr = [false, false, false];   // lignes retirées de l'écran
+var code = "";                        // code promo retenu par "Appliquer"
+// Recalcule les sous-totaux affichés, puis le total.
+function maj(){
+  var t = 0;
+  for (var i = 0; i < lignes.length; i++){
+    if (suppr[i]) { continue; }
+    var qte = parseInt(document.getElementById("q" + i).value);
+    var st = qte * lignes[i].pu;
+    document.getElementById("st" + i).textContent = st.toFixed(2).replace(".", ",") + " €";
+    t = t + st;
+  }
+  if (code === "PANIER10") { t = t * 0.90; }
+  if (code === "VERGER5")  { t = t * 0.95; }
+  document.getElementById("total").textContent = t.toFixed(2).replace(".", ",") + " €";
+}
+// Le - et le + ajustent la quantité de la ligne i.
+function q(i, d){
+  var champ = document.getElementById("q" + i);
+  champ.value = parseInt(champ.value) + d;
+  maj();
+}
+// Retire la ligne i de l'écran.
+function retirer(i){
+  suppr[i] = true;
+  document.getElementById("r" + i).remove();
+  maj();
+}
+// Lit le champ code promo et recalcule.
+function appliquer(){
+  var c = document.getElementById("promo").value.toUpperCase();
+  if (c === "PANIER10" || c === "VERGER5") { code = c; } else { code = ""; }
+  maj();
+}
+// Transmit la commande.
+function valider(){
+  console.log("commande transmise");
+}
+maj();
+</script>
+</body>
+</html>

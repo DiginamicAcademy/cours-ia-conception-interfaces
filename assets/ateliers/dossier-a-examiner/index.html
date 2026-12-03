@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  Fichier : index.html
+  Dossier : dossier-a-examiner - atelier "Lire une arborescence générée par un outil d'IA"
+  Rôle    : page "Panier Local / Mon panier", état par défaut du parcours.
+  Lecture : s'ouvre en file:// par double-clic. Chemins relatifs, aucun réseau.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier Local - Mon panier</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- COMPOSANT bandeau : repris mot pour mot dans commandes.html et confirme.html -->
+  <header class="bandeau">
+    <p class="logo">Panier Local</p>
+    <nav class="nav-principale">
+      <a class="lien-actif" href="index.html">Mon panier</a>
+      <a href="commandes.html">Mes commandes</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="titre-page">Mon panier</h1>
+
+    <!-- ETAT "panier vide" : masqué par la class cache, affiché par le JS quand il ne reste plus d'article -->
+    <p id="panier-vide" class="etat cache">Ton panier est vide : plus aucun montant n'est calculé.</p>
+
+    <!-- COMPOSANT carte : même class réutilisée dans les trois pages -->
+    <section class="carte-produit">
+      <h2 class="titre-carte">Articles</h2>
+      <ul id="liste-articles" class="liste-articles"></ul>
+    </section>
+
+    <section class="carte-produit">
+      <h2 class="titre-carte">Totaux</h2>
+      <p><span class="badge">Retrait possible en boutique</span></p>
+      <dl class="bloc-montant">
+        <dt>Sous-total</dt>
+        <dd id="sous-total">0,00 €</dd>
+        <dt>Livraison</dt>
+        <dd id="livraison">0,00 €</dd>
+        <dt class="total">Total</dt>
+        <dd id="total" class="total">0,00 €</dd>
+      </dl>
+      <p id="reste-pour-livraison" class="aide"></p>
+      <p class="boutons">
+        <button id="bouton-vider" class="bouton secondaire" type="button">Vider le panier</button>
+        <button id="bouton-commander" class="bouton" type="button">Commander</button>
+      </p>
+      <p id="message-bouton" class="aide"></p>
+    </section>
+  </main>
+
+  <!-- COMPOSANT pied de page : identique dans les trois pages -->
+  <footer class="pied">
+    <p>Panier Local - atelier de lecture de code</p>
+  </footer>
+
+  <script src="assets/panier.js"></script>
+</body>
+</html>

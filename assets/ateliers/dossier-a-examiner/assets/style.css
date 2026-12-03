@@ -1,0 +1,207 @@
+/* ============================================================
+   Fichier : assets/style.css
+   Dossier : dossier-a-examiner - atelier "Lire une arborescence générée par un outil d'IA"
+   Rôle    : feuille de style COMMUNE aux trois pages (index, commandes, confirme).
+   Règle   : aucune police web, aucune image, aucun réseau : du CSS de base seulement.
+   Pièce à lire : le bloc DUPLIQUÉ, tout en bas du fichier.
+   ============================================================ */
+
+:root {
+  --bleu: #4a90d9;
+  --vert: #67b26f;
+  --rouge: #c0504d;
+  --texte: #1f2933;
+  --fond: #f5f7fa;
+  --carte: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--fond);
+  color: var(--texte);
+  /* Polices déjà présentes sous Windows : rien n'est téléchargé. */
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* --- COMPOSANT bandeau : mêmes lignes dans les trois pages --- */
+
+.bandeau {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  border-bottom: 3px solid var(--bleu);
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.nav-principale a {
+  margin-right: 16px;
+  color: var(--bleu);
+  text-decoration: none;
+}
+
+.nav-principale .lien-actif {
+  color: var(--texte);
+  border-bottom: 2px solid var(--bleu);
+}
+
+.titre-page {
+  font-size: 1.6rem;
+  margin: 0 0 16px;
+}
+
+/* --- COMPOSANT carte-produit : réutilisé quatre fois sur les trois pages --- */
+/* Attention : la border-left est redéfinie localement dans commandes.html. */
+
+.carte-produit {
+  background: var(--carte);
+  border: 1px solid #d7dee8;
+  border-left: 4px solid var(--bleu);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.titre-carte {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+}
+
+.liste-articles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-articles li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e8edf3;
+  padding: 8px 0;
+}
+
+.montant {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- COMPOSANT bloc-montant : page panier seule --- */
+
+.bloc-montant {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+}
+
+.bloc-montant dt {
+  color: #5b6b7c;
+}
+
+.bloc-montant dd {
+  margin: 0;
+  text-align: right;
+}
+
+.bloc-montant .total {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* --- COMPOSANT badge : "Retrait" côté panier, statut côté commandes --- */
+
+.badge {
+  display: inline-block;
+  background: #e8f2ea;
+  color: #2f6b3a;
+  border-radius: 999px;
+  font-size: 0.80rem;
+  padding: 2px 10px;
+}
+
+/* --- ÉTATS : cachés par défaut. Le JS ne retire "cache" qu'à l'état panier vide. --- */
+
+.etat {
+  border-left: 4px solid var(--bleu);
+  background: #eef4fb;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+
+.etat-erreur {
+  border-left-color: var(--rouge);
+  background: #fbeeee;
+}
+
+.cache {
+  display: none;
+}
+
+/* --- BOUTONS : le style sert aussi aux liens-boutons de confirme.html --- */
+
+.boutons {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.bouton {
+  display: inline-block;
+  background: var(--bleu);
+  color: #ffffff;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:disabled {
+  background: #9fb0c0;
+  cursor: default;
+}
+
+.bouton.secondaire {
+  background: #e4e9ef;
+  color: var(--texte);
+}
+
+.aide {
+  color: #5b6b7c;
+  font-size: 0.9rem;
+}
+
+.succes {
+  border-left-color: var(--vert);
+}
+
+.pied {
+  color: #5b6b7c;
+  font-size: 0.85rem;
+  margin-top: 24px;
+}
+
+/* ============================================================
+   BLOC DUPLIQUÉ par l'outil générateur : la règle .badge est
+   redonnée ici avec une valeur différente. À spécificité égale,
+   en CSS, c'est la DERNIÈRE règle du fichier qui s'applique.
+   Le 0.80rem plus haut n'est donc jamais à l'écran.
+   ============================================================ */
+
+.badge {
+  display: inline-block;
+  background: #e8f2ea;
+  color: #2f6b3a;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  padding: 2px 10px;
+}

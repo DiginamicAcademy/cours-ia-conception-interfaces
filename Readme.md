@@ -42,6 +42,7 @@ On repart d'une fiche persona fournie — [Panier Local](B-Persona-Panier-Local.
 | EX-07 | Atelier de synthèse | 2 | 60 min | La boucle entière refaite en binôme sur un second écran, de bout en bout ; rendu comme trace, non noté |
 | A | Vocabulaire, outils et ressources | — | — | Tout le vocabulaire du cours, défini ici |
 | B | Panier Local, le sujet d'étude | — | — | La fiche sur laquelle on travaille de bout en bout |
+| C | Ateliers et environnements | — | — | Les fichiers des ateliers, le capteur d'écran, et ce qu'il ne juge pas |
 
 Les durées ci-dessus sont celles des documents : en salle, les ateliers se jouent et prennent plus de temps que leur énoncé. Les ateliers se font individuellement, chacun sur son poste ; EX-07 est le seul en binôme, et il le dit.
 

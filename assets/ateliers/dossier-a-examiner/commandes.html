@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  Fichier : commandes.html
+  Dossier : dossier-a-examiner - atelier "Lire une arborescence générée par un outil d'IA"
+  Rôle    : page "Mes commandes". Réutilise les composants de index.html.
+  Divergence : une propriété de la class carte-produit est redéfinie ici, voir le bloc style.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier Local - Mes commandes</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* Reprise locale : une seule propriété change par rapport à la feuille commune. */
+    .carte-produit {
+      border-left: 4px solid #67b26f;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COMPOSANT bandeau : même markup que index.html, seul le lien actif déplace la class -->
+  <header class="bandeau">
+    <p class="logo">Panier Local</p>
+    <nav class="nav-principale">
+      <a href="index.html">Mon panier</a>
+      <a class="lien-actif" href="commandes.html">Mes commandes</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="titre-page">Mes commandes</h1>
+
+    <!-- ETAT "erreur réseau" : jamais affiché par le code, même quand le filtre ne laisse rien passer -->
+    <p id="etat-erreur" class="etat etat-erreur cache">Le serveur n'a pas répondu. Réessaie dans un instant.</p>
+
+    <section class="carte-produit">
+      <h2 class="titre-carte">Historique</h2>
+      <ul id="liste-commandes" class="liste-articles"></ul>
+      <p class="boutons">
+        <button id="bouton-filtre" class="bouton secondaire" type="button">Voir seulement les livrées</button>
+      </p>
+      <p id="compteur-commandes" class="aide"></p>
+    </section>
+  </main>
+
+  <!-- COMPOSANT pied de page : identique dans les trois pages -->
+  <footer class="pied">
+    <p>Panier Local - atelier de lecture de code</p>
+  </footer>
+
+  <script src="assets/panier.js"></script>
+</body>
+</html>

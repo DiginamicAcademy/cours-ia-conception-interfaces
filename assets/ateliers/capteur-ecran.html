@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+  capteur-ecran.html - v0.1
+
+  Objet
+    Capteur d'accessibilité d'un seul fichier, pour la salle : on double-clique,
+    il s'ouvre, il marche. Aucune installation, aucun serveur, aucun réseau,
+    aucune dépendance : tout le CSS est dans cette feuille <style>, tout le JS
+    dans le <script> en bas de page.
+
+  Ce qu'il fait
+    - Il reçoit une page HTML candidate par trois voies : fichier choisi,
+      glisser-déposer, ou code collé dans la zone de texte.
+    - Il mesure un état rendu, pas une devinette sur la source : les blocs
+      <style> du candidat sont injectés AVANT la mesure, et le contenu est
+      injecté dans le document courant (div id="candidat"), jamais dans une
+      iframe srcdoc : en file:// les origines sont opaques, contentDocument
+      est inaccessible et toute mesure tombe. C'est le piège connu que ce
+      fichier évite.
+    - Il rend 10 contrôles, chacun avec un localisateur, un extrait de 60
+      caractères et la valeur mesurée quand il y en a une :
+      1 html lang ; 2 title ; 3 alt des images ; 4 contraste mesuré
+      (WCAG 2.2 - 1.4.3) ; 5 taille de cible mesurée (WCAG 2.2 - 2.5.8,
+      exception Espacement appliquée) ; 6 étiquettes des contrôles de
+      formulaire ; 7 hiérarchie des titres ; 8 outline:none (heuristique
+      déclarée comme telle) ; 9 curseur pointer sur élément non interactif ;
+      10 ids dupliqués.
+    - Il publie son propre relevé en texte brut (bouton "Copier le rapport"),
+      en tête duquel version, date, nom du fichier et nombre de constats,
+      pour versement dans le dossier audits/.
+
+  Ce qu'il ne fait pas
+    - Il ne juge pas ce qui n'est pas à l'écran : un capteur ne voit que
+      l'état affiché. Tout est listé dans le bloc "Ce que ce capteur ne juge
+      pas", qui est la partie pédagogique du fichier.
+    - Il ne charge aucune feuille de style externe ni police web (le candidat
+      est injecté sans liens externes et sans scripts).
+    - Il ne rend aucun verdict : le bloc final se termine par "Ce rapport est
+      un relevé, pas un verdict : c'est vous qui décidez."
+
+  Comment le tester (Chrome et Firefox de poste, en file://)
+    1. Double-cliquer ce fichier : la page s'ouvre ; le bloc "Ce que ce
+       capteur ne juge pas" est déjà visible en bas.
+    2. Glisser un fichier .html de test (ou coller du code), cliquer Analyser :
+       le rendu du candidat apparaît dans l'encadré pointillé, le rapport se
+       remplit sous les yeux.
+    3. Contre-exemple minimal attendu : page sans lang, sans title, un lien
+       avec image sans alt, deux petites cibles côte à côte, un input sans
+       étiquette, un h2 suivi d'un h4. Le relevé doit annoncer exactement ces
+       constats, et rien d'autre en constats.
+    4. Ouvrir la console (F12) pendant l'analyse : aucune erreur ne doit y
+       apparaître.
+
+  Note technique (pourquoi cette feuille de style vient après le <!DOCTYPE>)
+    Le <!DOCTYPE> doit rester la première ligne du fichier : tout texte ou
+    commentaire placé avant lui ferait basculer le navigateur en quirks mode,
+    et les mesures de taille et de contraste seraient fausses sans rien de
+    visible à l'œil.
+============================================================================ -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capteur écran - capteur-ecran v0.1</title>
+<style>
+  /* Le capteur ne définit aucune règle globale (ni *, ni balise nue hors
+     body) : les règles globales du candidat injecté s'appliqueraient aussi
+     à cette page, on limite donc la casse aux conteneurs du capteur. */
+  body{
+    margin:0;
+    padding:24px;
+    background:#fff;
+    color:#111;
+    font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    line-height:1.45;
+  }
+  #en-tete h1{margin:0 0 6px;font-size:22px}
+  .sous-titre{margin:0 0 18px;max-width:72ch}
+  .zone{border:1px solid #ccc;border-radius:6px;padding:14px;margin:0 0 16px}
+  .zone h2{margin:0 0 10px;font-size:17px}
+  .champ{margin:0 0 12px}
+  .champ label{display:block;font-weight:600;margin-bottom:4px}
+  #zone-code{width:100%;min-height:120px;box-sizing:border-box;font-family:Consolas,Menlo,monospace;font-size:13px}
+  #zone-depot{border:2px dashed #999;border-radius:6px;padding:12px;margin:0 0 12px;color:#444}
+  #zone-depot.depose{border-color:#0b6bcb;background:#eef6ff;color:#111}
+  .bouton{font:inherit;padding:8px 16px;border:1px solid #333;border-radius:6px;background:#f4f4f4;cursor:pointer}
+  .bouton:disabled{color:#888;border-color:#bbb}
+  #etat{margin:12px 0 0;padding:8px 10px;background:#f0f0f0;border-radius:4px;min-height:1.4em}
+  #candidat{border:1px dashed #b0b0b0;padding:8px;margin:0 0 20px}
+  #rapport section{border-left:3px solid #d0d0d0;padding-left:12px;margin:0 0 16px}
+  #rapport h3{margin:0 0 2px;font-size:16px}
+  #rapport .note-controle{margin:0 0 6px;color:#555;font-size:14px}
+  #rapport .entete-rapport{font-size:17px;font-weight:700;margin:0 0 2px}
+  #rapport .meta-rapport{color:#555;margin:0 0 14px}
+  #rapport ul{list-style:none;margin:0;padding:0}
+  #rapport li{margin:0 0 4px;padding:3px 6px;font-size:14px}
+  #rapport li.constat{background:#fdeaea}
+  #rapport li.conformite{background:#eaf6ee}
+  #rapport li.info{background:#f2f2f2;color:#444}
+  #hors-champ h2{font-size:17px}
+  #hors-champ li{margin:0 0 6px;max-width:90ch}
+  .pied{color:#555;max-width:90ch}
+</style>
+</head>
+<body>
+
+<header id="en-tete">
+  <h1>Capteur écran</h1>
+  <p class="sous-titre">Relevé d'accessibilité hors ligne, dans cette page, sans
+  installation ni réseau. Le candidat est injecté puis mesuré : rien ne quitte ce poste.</p>
+</header>
+
+<section class="zone" aria-labelledby="titre-chargement">
+  <h2 id="titre-chargement">1. Charger une page à auditer</h2>
+  <p class="champ">
+    <label for="entree-fichier">Fichier HTML du candidat (.html, .htm)</label>
+    <input type="file" id="entree-fichier" accept=".html,.htm">
+  </p>
+  <div id="zone-depot">... ou glisser-déposer le fichier ici</div>
+  <p class="champ">
+    <label for="zone-code">... ou coller le code HTML ici</label>
+    <textarea id="zone-code" rows="8" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+...
+</textarea>
+  </p>
+  <button type="button" id="bouton-analyser" class="bouton">Analyser</button>
+  <p id="etat" role="status" aria-live="polite">Prise en main : charger un candidat, puis cliquer sur Analyser.</p>
+</section>
+
+<section aria-labelledby="titre-rendu">
+  <h2 id="titre-rendu">2. Rendu du candidat (tel qu'il sera mesuré)</h2>
+  <div id="candidat"></div>
+</section>
+
+<div id="styles-candidat" aria-hidden="true"></div>
+
+<main aria-labelledby="titre-rapport">
+  <h2 id="titre-rapport">3. Rapport</h2>
+  <p><button type="button" id="bouton-copier" class="bouton" disabled>Copier le rapport</button></p>
+  <div id="rapport"></div>
+</main>
+
+<section id="hors-champ" aria-labelledby="titre-hors-champ">
+  <h2 id="titre-hors-champ">Ce que ce capteur ne juge pas</h2>
+  <ul id="liste-limitations"></ul>
+  <p class="pied"><strong>Ce rapport est un relevé, pas un verdict : c'est vous qui décidez.</strong></p>
+  <p class="pied">Le capteur fonctionne hors ligne : il ne charge rien, n'appelle
+  personne, ne remonte aucune mesure au-delà de cette page.</p>
+</section>
+
+<script>
+"use strict";
+
+/* ============================================================================
+   capteur-ecran v0.1 - logique de mesure
+   Chaque contrôle est une fonction courte qui retourne un objet
+   {controle, reference, lignes, note}. Une ligne = {type, loc, extrait,
+   valeur} avec type 'constat' | 'conformite' | 'info'. Tout ce qui est
+   affiché passe par textContent : le texte du candidat ne peut donc pas
+   injecter de HTML dans le rapport.
+   ============================================================================ */
+
+/* --- Constantes nommées (aucune valeur magique dans les fonctions) --- */
+
+var VERSION_CAPTEUR = 'capteur-ecran v0.1';
+
+var EXTRAIT_MAX_CARACTERES = 60;   // taille du relevé de texte qui accompagne une ligne
+var LONGUEUR_LOC_MAX = 6;          // segments maximum d'un localisateur
+var MAX_LIGNES_AFFICHEES = 40;     // au-delà, l'excédent est soldé par une ligne 'info' (les compteurs restent justes)
+
+var SEUIL_RATIO_TEXTE_COURANT = 4.5;   // WCAG 2.2 - 1.4.3, texte courant
+var SEUIL_RATIO_GROS_TEXTE = 3.0;      // WCAG 2.2 - 1.4.3, gros texte
+var TAILLE_GROS_TEXTE_PX = 24;         // >= 24 px = gros texte
+var TAILLE_GROS_TEXTE_GRAS_PX = 18.66; // >= 18,66 px et gras = gros texte
+var POIDS_GRAS = 700;
+var EPSILON_RATIO = 0.02;              // évite les faux paliers dus aux arrondis de canaux
+var SEUIL_OPACITE_MIN = 0.99;          // en dessous : contraste dit indéterminé, pas deviné
+var TAILLE_HERITEE_PX = 16;            // secours si la taille de police n'est pas résolue
+
+var TAILLE_CIBLE_MIN_PX = 24;          // WCAG 2.2 - 2.5.8 : cible minimale 24 x 24 px
+var RAYON_CERCLE_ESPACEMENT_PX = 12;   // 12 px : rayon du cercle de 24 px de diamètre de l'exception Espacement
+
+var SELECTEURS_CIBLES = 'a, button, input, select, textarea, [role="button"]';
+
+var ID_CANDIDAT = 'candidat';
+
+/* Balises dont le texte n'est pas un texte projet mesurable :
+   rendu (SCRIPT, STYLE, TITLE, META, LINK, NOSCRIPT, TEMPLATE), liste
+   déroulante (SELECT, OPTION, OPTGROUP : couleurs dessinées par le système),
+   ou contenu saisissable dont on audite l'étiquette (contrôle 6) et non
+   le contenu par défaut (TEXTAREA). */
+var TAGS_HORS_CONTRASTE = new Set([
+  'SCRIPT','STYLE','TITLE','META','LINK','NOSCRIPT','TEMPLATE',
+  'SELECT','OPTION','OPTGROUP','TEXTAREA'
+]);
+
+/* Le bloc pédagogique, rédigé une seule fois : affiché sous le rapport,
+   recopié tel quel dans le texte brut. C'est la matière du cours, pas un
+   avertissement juridique. */
+var LIMITATIONS = [
+  "l'ordre réel de tabulation : il faudrait tabuler dans l'écran, pas le calculer",
+  "ce que dit un lecteur d'écran : il faudrait NVDA, VoiceOver ou Narrateur ici",
+  "les états qui ne sont pas à l'écran au moment de l'analyse : menus dépliés, modales, messages d'erreur, survol, focus, champs invalides. Un capteur ne voit que l'état affiché",
+  'les feuilles de style externes et les polices web : elles ne sont pas chargées ici, donc les contrastes mesurés portent sur le style embarqué seulement',
+  "l'information portée par la couleur seule (un statut en couleur sans texte ni icône)",
+  "la pertinence des alt : le capteur vérifie qu'un alt existe, pas ce qu'il dit",
+  "le contenu réel de l'arbre d'accessibilité : le capteur lit le DOM, il ne voit pas ce que le navigateur en expose",
+  "l'exception \"Inline\" du critère WCAG 2.2 2.5.8 (cible contrainte par le texte de la ligne) n'est pas modélisée : un lien au fil d'un paragraphe peut être signalé à tort",
+  "les attributs en ligne (onclick, etc.) et les écouteurs JavaScript du candidat : présents sans s'exécuter, un comportement au clic peut exister que le CSS ne montre pas",
+  "les règles globales du candidat (body, html, *) s'appliquent aussi à la page du capteur pendant l'analyse",
+  "le contrôle \"texte français sur page lang=en\" n'est pas implémenté : jugé trop fragile"
+];
+var PHRASE_CLATURE = "Ce rapport est un relevé, pas un verdict : c'est vous qui décidez.";
+
+/* --- Etat de la session --- */
+
+var etat = {
+  nomFichier: '',
+  texteRapport: '',
+  session: 0   // jeton de session : voir analyser(), mesures différées
+};
+
+/* --- Raccourcis d'accès au DOM (les id référencés existent tous dans le
+     body de ce fichier, vérifié à l'écriture) --- */
+
+function $(id){ return document.getElementById(id); }
+function candidat(){ return $(ID_CANDIDAT); }
+function conteneurStyles(){ return $('styles-candidat'); }
+function zoneCode(){ return $('zone-code'); }
+function afficherEtat(message){ $('etat').textContent = message; }
+
+/* ============================================================================
+   Chargement du candidat : fichier, glisser-déposer, collage
+   ============================================================================ */
+
+function lireFichier(fichier){
+  // FileReader lit le fichier en UTF-8 et livre le texte ; une seule écriture
+  // d'erreur, partagée par les voies fichier et glisser-déposer.
+  var lecteur = new FileReader();
+  lecteur.addEventListener('load', function(){
+    zoneCode().value = String(lecteur.result || '');
+    etat.nomFichier = fichier.name;
+    afficherEtat('Fichier chargé : ' + fichier.name + '. Cliquer sur Analyser.');
+  });
+  lecteur.addEventListener('error', function(){
+    afficherEtat('Lecture impossible : ' + fichier.name);
+  });
+  lecteur.readAsText(fichier, 'utf-8');
+}
+
+function surDepot(evenement){
+  evenement.preventDefault();
+  $('zone-depot').classList.remove('depose');
+  var transfert = evenement.dataTransfer;
+  var fichier = transfert && transfert.files && transfert.files[0];
+  if(fichier){ lireFichier(fichier); }
+}
+
+/* ============================================================================
+   Analyse : parsing, injection, puis mesures après application des styles
+   ============================================================================ */
+
+function lireMetas(doc){
+  // Les informations "hors corps" (lang, title, charset) se lisent sur le
+  // document parsé, pas sur l'injection : le head du candidat n'est pas
+  // injecté dans la page du capteur.
+  var metas = [];
+  var lang = doc.documentElement.getAttribute('lang');
+  metas.push('lang=' + (lang === null ? '(absent)' : '"' + lang + '"'));
+  var titreEl = doc.querySelector('title');
+  var titre = titreEl ? titreEl.textContent.trim() : '';
+  metas.push('title=' + (titre ? '"' + titre.slice(0, EXTRAIT_MAX_CARACTERES) + '"' : '(absent)'));
+  var metaCharset = doc.querySelector('meta[charset]');
+  if(metaCharset && metaCharset.getAttribute('charset')){
+    metas.push('charset=' + metaCharset.getAttribute('charset'));
+  } else {
+    metas.push('charset=(non déclaré)');
+  }
+  return metas;
+}
+
+function reinitialiser(){
+  // Deux analyses d'affilée doivent partir de zéro : contenu, styles injectés,
+  // rapport et rapport copiable.
+  candidat().textContent = '';
+  candidat().removeAttribute('style');
+  candidat().removeAttribute('bgcolor');
+  conteneurStyles().textContent = '';
+  $('rapport').textContent = '';
+  $('bouton-copier').disabled = true;
+  etat.texteRapport = '';
+}
+
+function analyser(){
+  var texte = zoneCode().value;
+  if(!texte.trim()){
+    afficherEtat('Rien à analyser : charger un fichier ou coller du code.');
+    return;
+  }
+  reinitialiser();
+  etat.session += 1;
+  var sessionCourante = etat.session;
+  var dateAnalyse = new Date().toISOString();
+  var fichier = etat.nomFichier || '(code collé)';
+
+  // DOMParser ne charge pas les images, ne lance pas les scripts : c'est
+  // notre parseur "hors corps", et la source des mesures de metas.
+  var doc = new DOMParser().parseFromString(texte, 'text/html');
+  var metas = lireMetas(doc);
+
+  // 1. Les styles du candidat AVANT son contenu : sans eux rien n'est rendu
+  //    et toutes les mesures (contrastes, tailles de cible) seraient fausses.
+  //    On les prend sur le document parsé, car ils sont souvent dans le head,
+  //    qui n'est pas injecté.
+  var styles = doc.querySelectorAll('style');
+  for(var i = 0; i < styles.length; i++){
+    conteneurStyles().appendChild(document.importNode(styles[i], true));
+  }
+
+  // 2. Le contenu : clone du body parsé. Scripts, écouteurs noscript et liens
+  //    de style sont retirés sur le CLONE, avant toute insertion dans le
+  //    document vivant : un script importé puis inséré S'EXECUTE à l'insertion,
+  //    or le JS du candidat ne doit jamais tourner ici. Le lien externe
+  //    pourrait en plus tenter une lecture disque ou réseau.
+  var clone = document.importNode(doc.body, true);
+  var aRetirer = clone.querySelectorAll('script, noscript, link[rel="stylesheet"], style');
+  for(var j = aRetirer.length - 1; j >= 0; j--){
+    aRetirer[j].parentNode.removeChild(aRetirer[j]);
+  }
+
+  // Le body lui-même meurt à l'injection (on ne déplace que ses enfants) :
+  // son style en dur et son bgcolor, souvent le fond réel de la page, sont
+  // reportés sur #candidat, sinon les contrastes seraient calculés sur le
+  // blanc de la page du capteur.
+  var styleBody = doc.body.getAttribute('style');
+  if(styleBody){ candidat().setAttribute('style', styleBody); }
+  var bgcolor = doc.body.getAttribute('bgcolor');
+  if(bgcolor){ candidat().setAttribute('bgcolor', bgcolor); }
+
+  var enfants = Array.prototype.slice.call(clone.childNodes);
+  for(var k = 0; k < enfants.length; k++){
+    candidat().appendChild(enfants[k]);
+  }
+
+  afficherEtat('Analyse en cours (' + fichier + ')...');
+
+  // 3. Mesurer APRÈS application des styles : deux images (frames) laissent
+  //    le navigateur recalculer styles et mise en page avant getComputedStyle.
+  //    Le test de session empêche une analyse relancée pendant cette attente
+  //    d'écrire un rapport basé sur du contenu déjà remplacé.
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      if(sessionCourante !== etat.session){ return; }
+      try{
+        lancerMesures(doc, metas, fichier, dateAnalyse);
+      } catch(erreur){
+        afficherEtat('Erreur pendant la mesure : ' + erreur.message);
+      }
+    });
+  });
+}
+
+function lancerMesures(doc, metas, fichier, dateAnalyse){
+  var sections = [
+    controlerLangue(doc),
+    controlerTitre(doc),
+    controlerImages(),
+    controlerContraste(),
+    controlerCibles(),
+    controlerEtiquettes(doc),
+    controlerTitres(doc),
+    controlerHeuristiqueOutline(doc),
+    controlerCurseurPointeur(),
+    controlerIdsDupliques(doc)
+  ];
+
+  var constats = 0;
+  var conformites = 0;
+  for(var i = 0; i < sections.length; i++){
+    var n = 0;
+    var conforme = false;
+    for(var j = 0; j < sections[i].lignes.length; j++){
+      if(sections[i].lignes[j].type === 'constat'){ n++; }
+      if(sections[i].lignes[j].type === 'conformite'){ conforme = true; }
+    }
+    constats += n;
+    if(conforme){ conformites += 1; }
+  }
+
+  var enTete = {
+    controles: sections.length,
+    constats: constats,
+    conformites: conformites,
+    fichier: fichier,
+    date: dateAnalyse,
+    metas: metas
+  };
+
+  rendRapport(enTete, sections);
+  etat.texteRapport = construireTexteRapport(enTete, sections);
+  $('bouton-copier').disabled = false;
+  afficherEtat(enTete.controles + ' contrôles, ' + enTete.constats + ' constats, ' +
+               enTete.conformites + ' conformités. Relevé copiable ci-dessous.');
+}
+
+/* ============================================================================
+   Aides de mesure et de localisation
+   ============================================================================ */
+
+function ligne(type, loc, extrait, valeur){
+  return {type: type, loc: loc, extrait: extrait || '', valeur: valeur || ''};
+}
+
+function extraitTexte(el){
+  var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+  return t.length > EXTRAIT_MAX_CARACTERES
+    ? t.slice(0, EXTRAIT_MAX_CARACTERES) + '...'
+    : t;
+}
+
+function localisateur(el, racine){
+  // Chemin CSS court depuis une racine : balise + :nth-of-type quand il y a
+  // des frères de même balise. On s'arrête au premier ancêtre porteur d'un id
+  // (il localise déjà seul). Longueur bornée pour rester lisible.
+  var morceaux = [];
+  var n = el;
+  while(n && n !== racine && morceaux.length < LONGUEUR_LOC_MAX){
+    if(n.id){ morceaux.unshift('#' + n.id); break; }
+    var segment = n.tagName.toLowerCase();
+    var parent = n.parentElement;
+    if(parent){
+      var rang = 0;
+      var total = 0;
+      for(var c = 0; c < parent.children.length; c++){
+        var enfant = parent.children[c];
+        if(enfant.tagName === n.tagName){
+          total++;
+          if(enfant === n){ rang = total; }
+        }
+      }
+      if(total > 1){ segment += ':nth-of-type(' + rang + ')'; }
+    }
+    morceaux.unshift(segment);
+    n = parent;
+  }
+  return morceaux.join(' > ');
+}
+
+function locCandidat(el){
+  return '#' + ID_CANDIDAT + ' > ' + localisateur(el, candidat());
+}
+
+function locDocument(el){
+  // Localisateur dans le document PARsé (head, titres) : même construction,
+  // racine = élément racine du candidat parsé.
+  return '(candidat) > ' + localisateur(el, el.ownerDocument.documentElement);
+}
+
+function elementsCandidat(selecteurs){
+  // Les sélecteurs du capteur ne s'appliquent qu'à l'intérieur de #candidat :
+  // le capteur n'audite jamais ses propres contrôles.
+  var prefixes = selecteurs.split(',').map(function(s){
+    return '#' + ID_CANDIDAT + ' ' + s.trim();
+  });
+  return Array.prototype.slice.call(document.querySelectorAll(prefixes.join(', ')));
+}
+
+function aTexteDirecte(el){
+  // Vrai si l'élément porte lui-même du texte non vide (et non seulement
+  // celui de ses enfants, qui seront mesurés pour leur propre compte).
+  for(var i = 0; i < el.childNodes.length; i++){
+    var n = el.childNodes[i];
+    if(n.nodeType === 3 && n.nodeValue.trim() !== ''){ return true; }
+  }
+  return false;
+}
+
+/* --- Couleur : lecture, composition, luminance (formules WCAG 2.2) --- */
+
+function parseCouleur(chaine){
+  // getComputedStyle rend les couleurs classiques en rgb() / rgba(). Les
+  // notations modernes (oklch, color()) ne sont pas interprétées : l'appelant
+  // compte alors la mesure en "indéterminée", jamais en conformité devinée.
+  if(!chaine){ return null; }
+  var s = chaine.trim().toLowerCase();
+  if(s === 'transparent'){ return {r: 0, g: 0, b: 0, a: 0}; }
+  if(s.indexOf('rgb') !== 0){ return null; }
+  var ouvert = s.indexOf('(');
+  var ferme = s.lastIndexOf(')');
+  if(ouvert === -1 || ferme === -1){ return null; }
+  var morceaux = s.slice(ouvert + 1, ferme).trim().split(/[\s,\/]+/).filter(function(t){
+    return t !== '';
+  });
+  if(morceaux.length < 3){ return null; }
+  function nombre(texte, pourCanal){
+    if(texte.indexOf('%') !== -1){
+      var p = parseFloat(texte);
+      return isNaN(p) ? null : (pourCanal ? p * 255 / 100 : p / 100);
+    }
+    var v = parseFloat(texte);
+    return isNaN(v) ? null : v;
+  }
+  var r = nombre(morceaux[0], true);
+  var g = nombre(morceaux[1], true);
+  var b = nombre(morceaux[2], true);
+  if(r === null || g === null || b === null){ return null; }
+  var a = 1;
+  if(morceaux.length >= 4){
+    a = nombre(morceaux[3], false);
+    if(a === null){ a = 1; }
+  }
+  a = Math.max(0, Math.min(1, a));
+  return {r: r, g: g, b: b, a: a};
+}
+
+function lineariser(canal){
+  // Canal 0-255 -> valeur linéaire. Définition WCAG 2.2 : seuil 0,04045.
+  var s = canal / 255;
+  return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+}
+
+function luminanceRelative(couleur){
+  // L = 0,2126 R + 0,7152 G + 0,0722 B (canaux linéarisés) - WCAG 2.2, annexe A.
+  return 0.2126 * lineariser(couleur.r) +
+         0.7152 * lineariser(couleur.g) +
+         0.0722 * lineariser(couleur.b);
+}
+
+function ratioContraste(c1, c2){
+  // (L1 + 0,05) / (L2 + 0,05) avec L1 la plus claire. 1:1 pour deux couleurs
+  // identiques, 21:1 pour blanc sur noir.
+  var l1 = luminanceRelative(c1);
+  var l2 = luminanceRelative(c2);
+  var haute = Math.max(l1, l2);
+  var basse = Math.min(l1, l2);
+  return (haute + 0.05) / (basse + 0.05);
+}
+
+function composite(parDessus, parDessous){
+  // Loi du "sur" en sRGB : couleur visible = a*couleur + (1-a)*dessous, canal
+  // par canal. C'est ainsi qu'un fond semi-transparent se comporte à l'écran.
+  var a = parDessus.a;
+  return {
+    r: a * parDessus.r + (1 - a) * parDessous.r,
+    g: a * parDessus.g + (1 - a) * parDessous.g,
+    b: a * parDessus.b + (1 - a) * parDessous.b,
+    a: 1
+  };
+}
+
+function fondEffectif(el){
+  // La couleur de fond effective d'un texte n'est presque jamais déclarée sur
+  // son propre élément : on remonte la chaîne des ancêtres et on compose les
+  // semi-transparences, jusqu'à une couche opaque ou jusqu'au fond de la page
+  // du capteur (blanc, comme le navigateur par défaut).
+  // Approximation assumée, redite dans le bloc final : un fond d'image ou un
+  // dégradé derrière le texte n'entre pas dans le calcul.
+  var couches = [];
+  var n = el;
+  while(n){
+    var cs = getComputedStyle(n);
+    var fond = parseCouleur(cs.backgroundColor);
+    if(fond && fond.a > 0){ couches.push(fond); }
+    if(fond && fond.a >= 1){ break; }
+    n = n.parentElement;
+  }
+  var resultat = {r: 255, g: 255, b: 255, a: 1}; // fond du capteur
+  for(var i = couches.length - 1; i >= 0; i--){
+    resultat = composite(couches[i], resultat);
+  }
+  return resultat;
+}
+
+function produitOpacites(el){
+  // Produit des opacités de l'élément à la racine. Plutôt que d'estimer
+  // l'effet d'une opacité < 1 sur le contraste perçu, on déclare la mesure
+  // indéterminée (voir controlerContraste) : un capteur ne devine pas.
+  var p = 1;
+  var n = el;
+  while(n){
+    var o = parseFloat(getComputedStyle(n).opacity);
+    p *= isNaN(o) ? 1 : o;
+    n = n.parentElement;
+  }
+  return p;
+}
+
+function poidsPolice(cs){
+  var p = parseFloat(cs.fontWeight);
+  if(!isNaN(p)){ return p; }
+  return cs.fontWeight === 'bold' ? 700 : 400;
+}
+
+function estGrosTexte(taillePx, poids){
+  // Définition WCAG 2.2 - 1.4.3 : >= 24 px, ou >= 18,66 px avec poids >= 700.
+  return taillePx >= TAILLE_GROS_TEXTE_PX ||
+         (taillePx >= TAILLE_GROS_TEXTE_GRAS_PX && poids >= POIDS_GRAS);
+}
+
+function cercleRencontreRectangle(cx, cy, rayon, rect){
+  // Test cercle/rectangle (exception Espacement, WCAG 2.2 - 2.5.8) : distance
+  // du centre du cercle au point du rectangle le plus proche, comparée au rayon.
+  var px = Math.max(rect.left, Math.min(cx, rect.right));
+  var py = Math.max(rect.top, Math.min(cy, rect.bottom));
+  var dx = cx - px;
+  var dy = cy - py;
+  return (dx * dx + dy * dy) < (rayon * rayon);
+}
+
+/* ============================================================================
+   Les 10 contrôles
+   ============================================================================ */
+
+function controlerLangue(doc){
+  var lignes = [];
+  var lang = doc.documentElement.getAttribute('lang');
+  if(lang === null){
+    lignes.push(ligne('constat', '(candidat) > html', '',
+      'attribut lang absent sur la balise html'));
+  } else if(lang.trim() === ''){
+    lignes.push(ligne('constat', '(candidat) > html', '',
+      'attribut lang présent mais vide'));
+  } else {
+    lignes.push(ligne('conformite', '(candidat) > html', '',
+      'lang mesuré : "' + lang + '"'));
+  }
+  return {controle: '1. Langue du document', reference: 'WCAG 2.2 - 3.1.1',
+    lignes: lignes,
+    note: "La cohérence entre la langue déclarée et le contenu n'est pas évaluée (jugée trop fragile)."};
+}
+
+function controlerTitre(doc){
+  var lignes = [];
+  var titreEl = doc.querySelector('title');
+  var titre = titreEl ? titreEl.textContent.trim() : '';
+  if(titre === ''){
+    lignes.push(ligne('constat', '(candidat) > head', '',
+      titreEl ? '<title> présent mais vide' : '<title> absent du document'));
+  } else {
+    lignes.push(ligne('conformite', '(candidat) > head', titre,
+      'titre présent et non vide'));
+  }
+  return {controle: '2. Titre du document', reference: 'WCAG 2.2 - 2.4.2',
+    lignes: lignes, note: ''};
+}
+
+function controlerImages(){
+  var lignes = [];
+  var imgs = Array.prototype.slice.call(candidat().querySelectorAll('img'));
+  var decoratives = 0;
+  var aConstat = false;
+  for(var i = 0; i < imgs.length; i++){
+    var img = imgs[i];
+    var alt = img.getAttribute('alt');
+    if(alt === null){
+      // alt MANQUANT : faute. alt VIDE : image déclarée décorative, distincte.
+      aConstat = true;
+      var src = img.getAttribute('src') || '(sans src)';
+      lignes.push(ligne('constat', locCandidat(img), src.slice(0, EXTRAIT_MAX_CARACTERES),
+        'attribut alt absent'));
+    } else if(alt.trim() === ''){
+      decoratives++;
+    }
+  }
+  if(imgs.length === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucune image'));
+  } else {
+    if(decoratives > 0){
+      lignes.push(ligne('info', '(candidat)', '',
+        decoratives + ' image(s) avec alt="" (déclarées décoratives)'));
+    }
+    if(!aConstat){
+      lignes.push(ligne('conformite', '(candidat)', '',
+        imgs.length + ' image(s), toutes avec un attribut alt'));
+    }
+  }
+  return {controle: '3. Images et alt', reference: 'WCAG 2.2 - 1.1.1',
+    lignes: lignes,
+    note: "L'existence de l'alt est vérifiée ; sa pertinence ne l'est pas (voir bloc final)."};
+}
+
+function controlerContraste(){
+  var lignes = [];
+  var mesures = 0;
+  var sousSeuil = 0;
+  var ecartesOpacite = 0;
+  var indetermines = 0;
+  var elements = Array.prototype.slice.call(candidat().querySelectorAll('*'));
+  for(var i = 0; i < elements.length; i++){
+    var el = elements[i];
+    if(TAGS_HORS_CONTRASTE.has(el.tagName)){ continue; }
+    if(!aTexteDirecte(el)){ continue; }
+    var cs = getComputedStyle(el);
+    if(cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse'){ continue; }
+    if(el.getClientRects().length === 0){ continue; } // rien de rendu, rien à mesurer
+    mesures++;
+    if(produitOpacites(el) < SEUIL_OPACITE_MIN){ ecartesOpacite++; continue; }
+    var premierPlan = parseCouleur(cs.color);
+    if(!premierPlan){ indetermines++; continue; }
+    var fond = fondEffectif(el);
+    if(!fond){ indetermines++; continue; }
+    // Un texte semi-transparent se compose SUR son fond avant de se mesurer.
+    var texteReel = premierPlan.a < 1 ? composite(premierPlan, fond) : premierPlan;
+    var ratio = ratioContraste(texteReel, fond);
+    var taille = parseFloat(cs.fontSize) || TAILLE_HERITEE_PX;
+    var poids = poidsPolice(cs);
+    var seuil = estGrosTexte(taille, poids) ? SEUIL_RATIO_GROS_TEXTE : SEUIL_RATIO_TEXTE_COURANT;
+    if(ratio < (seuil - EPSILON_RATIO)){
+      sousSeuil++;
+      lignes.push(ligne('constat', locCandidat(el), extraitTexte(el),
+        'ratio mesuré ' + ratio.toFixed(2) + ':1, seuil ' + seuil + ':1, ' +
+        taille + ' px, poids ' + poids + ' (WCAG 2.2 - 1.4.3)'));
+    }
+  }
+  if(mesures === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucun texte rendu mesurable'));
+  } else if(sousSeuil === 0){
+    lignes.push(ligne('conformite', '(candidat)', '',
+      mesures + ' portée(s) de texte mesurée(s), toutes au-dessus du seuil'));
+  }
+  if(ecartesOpacite > 0){
+    lignes.push(ligne('info', '(candidat)', '',
+      ecartesOpacite + ' portée(s) écartée(s) : opacité < 1 dans la chaîne des ancêtres, contraste indéterminé'));
+  }
+  if(indetermines > 0){
+    lignes.push(ligne('info', '(candidat)', '',
+      indetermines + ' portée(s) non mesurée(s) : notation de couleur non interprétée (oklch, color()...)'));
+  }
+  return {controle: '4. Contraste (mesuré)', reference: 'WCAG 2.2 - 1.4.3',
+    lignes: lignes,
+    note: "Ratio calculé à la formule WCAG (luminance relative, seuil 0,04045), fonds composés le long de la chaîne des ancêtres. Les fonds d'images et les dégradés ne sont pas composés."};
+}
+
+function controlerCibles(){
+  var lignes = [];
+  var brutes = elementsCandidat(SELECTEURS_CIBLES);
+  var cibles = [];
+  var i;
+  for(i = 0; i < brutes.length; i++){
+    var rect = brutes[i].getBoundingClientRect();
+    if(rect.width === 0 || rect.height === 0){ continue; } // non rendu, pas d'empreinte
+    cibles.push({el: brutes[i], rect: rect});
+  }
+  var petits = 0;
+  var exceptions = 0;
+  for(i = 0; i < cibles.length; i++){
+    var c = cibles[i];
+    if(c.rect.width >= TAILLE_CIBLE_MIN_PX && c.rect.height >= TAILLE_CIBLE_MIN_PX){ continue; }
+    petits++;
+    // Exception Espacement (WCAG 2.2 - 2.5.8) : un cercle de 24 px de
+    // diamètre centré sur la cible ne doit toucher AUCUNE autre cible.
+    var cx = c.rect.left + c.rect.width / 2;
+    var cy = c.rect.top + c.rect.height / 2;
+    var rencontres = 0;
+    for(var b = 0; b < cibles.length; b++){
+      if(cibles[b].el !== c.el &&
+         cercleRencontreRectangle(cx, cy, RAYON_CERCLE_ESPACEMENT_PX, cibles[b].rect)){
+        rencontres++;
+      }
+    }
+    if(rencontres === 0){
+      exceptions++;
+    } else {
+      var texteCible = extraitTexte(c.el) || (c.el.tagName.toLowerCase() + ' (sans texte)');
+      lignes.push(ligne('constat', locCandidat(c.el), texteCible,
+        'mesuré ' + Math.round(c.rect.width) + ' x ' + Math.round(c.rect.height) +
+        ' px, sous ' + TAILLE_CIBLE_MIN_PX + ' x ' + TAILLE_CIBLE_MIN_PX +
+        ' ; exception Espacement refusée : ' + rencontres +
+        ' autre(s) cible(s) touchent le cercle de ' + TAILLE_CIBLE_MIN_PX +
+        ' px (WCAG 2.2 - 2.5.8)'));
+    }
+  }
+  if(cibles.length === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucune cible interactive rendue'));
+  } else if(lignes.length === 0){
+    var message = cibles.length + ' cible(s) interactive(s), aucune sous ' +
+      TAILLE_CIBLE_MIN_PX + ' px';
+    if(petits > 0){
+      message += " (" + petits + " petite(s), couvertes par l'exception Espacement)";
+    }
+    lignes.push(ligne('conformite', '(candidat)', '', message));
+  }
+  return {controle: '5. Taille des cibles (mesurée)', reference: 'WCAG 2.2 - 2.5.8',
+    lignes: lignes,
+    note: 'getBoundingClientRect sur chaque cible rendue. Exception Espacement appliquée ; exception Inline non modélisée.'};
+}
+
+function nomAccessible(el, doc){
+  // Retourne {nom, faible} : le nom peut être suffisant, faible (title seul,
+  // jamais compté comme suffisant : les lecteurs d'écran ne le lisent pas de
+  // façon fiable) ou absent.
+  if(el.tagName === 'INPUT'){
+    var t = (el.getAttribute('type') || 'text').toLowerCase();
+    if(t === 'image' && (el.getAttribute('alt') || '').trim()){ return {nom: true}; }
+    if((t === 'submit' || t === 'reset' || t === 'button') && (el.value || '').trim()){ return {nom: true}; }
+  }
+  if(el.id){
+    // On parcourt les labels (propriété htmlFor) plutôt que de construire un
+    // sélecteur : les ids peuvent contenir des caractères piège pour CSS.
+    var labels = doc.querySelectorAll('label[for]');
+    for(var i = 0; i < labels.length; i++){
+      if(labels[i].htmlFor === el.id && labels[i].textContent.trim()){ return {nom: true}; }
+    }
+  }
+  if(el.closest('label')){ return {nom: true}; }
+  if((el.getAttribute('aria-label') || '').trim()){ return {nom: true}; }
+  var ref = (el.getAttribute('aria-labelledby') || '').trim();
+  if(ref){
+    var ids = ref.split(/\s+/);
+    for(var r = 0; r < ids.length; r++){
+      if(doc.getElementById(ids[r])){ return {nom: true}; }
+    }
+  }
+  if(el.tagName === 'BUTTON' && el.textContent.trim()){ return {nom: true}; }
+  // Le nom d'un lien vient de son contenu, comme celui d'un bouton : c'est le
+  // calcul du nom accessible, pas une faveur faite au texte. Un <a> sans href
+  // n'est pas atteignable au clavier, il n'a donc pas d'étiquette à vérifier.
+  if(el.tagName === 'A' && el.hasAttribute('href')){
+    var libelle = el.textContent.trim().toLowerCase();
+    if(libelle && /^(×|x|>|<|\+|-|→|ici|cliquer ici|en savoir plus|plus d infos|plus d'infos|lire la suite|voir plus)$/.test(libelle)){
+      // Le nom existe, il ne dit rien : c'est 2.4.4, pas 3.3.2.
+      return {nom: false, nonDescriptif: true};
+    }
+    if(libelle){ return {nom: true}; }
+  }
+  if((el.getAttribute('title') || '').trim()){ return {nom: false, faible: true}; }
+  return {nom: false};
+}
+
+function controlerEtiquettes(doc){
+  var lignes = [];
+  var controles = elementsCandidat(SELECTEURS_CIBLES);
+  var evalues = 0;
+  var faibles = 0;
+  for(var i = 0; i < controles.length; i++){
+    var el = controles[i];
+    if(el.tagName === 'INPUT' && (el.getAttribute('type') || '').toLowerCase() === 'hidden'){ continue; }
+    evalues++;
+    var r = nomAccessible(el, doc);
+    if(r.nom){ continue; }
+    var texte = extraitTexte(el) || (el.tagName.toLowerCase() + ' (sans texte)');
+    if(r.faible){
+      faibles++;
+      lignes.push(ligne('constat', locCandidat(el), texte,
+        'nom accessible par title uniquement : signalé comme faible, jamais comme suffisant'));
+    } else if(r.nonDescriptif){
+      faibles++;
+      lignes.push(ligne('constat', locCandidat(el), texte,
+        'étiquette non descriptive : le nom existe, il ne dit pas où mène la cible (WCAG 2.2 - 2.4.4)'));
+    } else {
+      lignes.push(ligne('constat', locCandidat(el), texte,
+        'aucune étiquette accessible (label for/id, label englobant, aria-label, aria-labelledby, texte)'));
+    }
+  }
+  if(evalues === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucun contrôle de formulaire rendu'));
+  } else if(lignes.length === 0){
+    lignes.push(ligne('conformite', '(candidat)', '',
+      evalues + ' contrôle(s) de formulaire, tous avec un nom accessible'));
+  }
+  return {controle: '6. Étiquettes des contrôles', reference: 'WCAG 2.2 - 3.3.2 / 4.1.2',
+    lignes: lignes,
+    note: faibles > 0 ? 'Signalements faibles : les items "title uniquement" sont à confirmer à la main ; les étiquettes non descriptives se jugent au contexte ("×" dans une ligne de panier peut être clair, "ici" ne l\'est jamais).' : ''};
+}
+
+function controlerTitres(doc){
+  var lignes = [];
+  var t = Array.prototype.slice.call(doc.querySelectorAll('h1,h2,h3,h4,h5,h6'));
+  if(t.length === 0){
+    lignes.push(ligne('constat', '(candidat) > body', '',
+      'aucun titre dans le document (donc pas de h1)'));
+    return {controle: '7. Hiérarchie des titres', reference: 'WCAG 2.2 - 1.3.1',
+      lignes: lignes, note: NOTE_TITRES};
+  }
+  var aH1 = false;
+  var i;
+  for(i = 0; i < t.length; i++){
+    if(t[i].tagName === 'H1'){ aH1 = true; }
+  }
+  if(!aH1){
+    lignes.push(ligne('constat', '(candidat) > body', extraitTexte(t[0]),
+      'pas de h1 (' + t.length + ' titre(s) relevé(s))'));
+  }
+  var precedent = 0;
+  for(i = 0; i < t.length; i++){
+    var niveau = parseInt(t[i].tagName.charAt(1), 10);
+    if(precedent > 0 && niveau > precedent + 1){
+      lignes.push(ligne('constat', locDocument(t[i]), extraitTexte(t[i]),
+        'saut de niveau : h' + precedent + ' suivi de h' + niveau));
+    }
+    precedent = niveau;
+  }
+  if(lignes.length === 0){
+    lignes.push(ligne('conformite', '(candidat)', '',
+      t.length + ' titres, h1 présent, aucun saut de niveau'));
+  }
+  return {controle: '7. Hiérarchie des titres', reference: 'WCAG 2.2 - 1.3.1',
+    lignes: lignes, note: NOTE_TITRES};
+}
+
+var NOTE_TITRES = 'Mesuré sur le document parsé (document order réel). Une remontée directe (h4 puis h2) est admise : elle ne casse pas la lecture.';
+
+function controlerHeuristiqueOutline(doc){
+  // Heuristique déclarée, pas une mesure : on cherche le TEXTE outline:none /
+  // outline:0 dans les styles embarqués. On ne peut pas savoir si un indicateur
+  // de remplacement existe ailleurs ; c'est à l'humain de trancher.
+  var lignes = [];
+  var blocs = doc.querySelectorAll('style');
+  if(blocs.length === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucun bloc <style> embarqué : rien à balayer'));
+    return {controle: '8. Retrait du contour (heuristique)', reference: 'WCAG 2.2 - 2.4.7',
+      lignes: lignes, note: NOTE_OUTLINE};
+  }
+  var trouvailles = 0;
+  for(var i = 0; i < blocs.length; i++){
+    var texteBrut = blocs[i].textContent || '';
+    var miniature = texteBrut.toLowerCase();
+    var pos = 0;
+    while(true){
+      pos = miniature.indexOf('outline', pos);
+      if(pos === -1){ break; }
+      var fenetre = texteBrut.slice(pos, pos + 40);
+      // outline-offset doit être exclu par le (?![\w-]) ; outline:0.5px par le (?![\d.]).
+      var m = /^outline(?![\w-])\s*:\s*(none|0(?![\d.]))/i.exec(fenetre);
+      if(m){
+        trouvailles++;
+        lignes.push(ligne('constat', 'bloc <style> ' + (i + 1), fenetre.slice(0, EXTRAIT_MAX_CARACTERES),
+          'heuristique : "outline: ' + m[1] + '" trouvé. Un focus retiré sans indicateur de remplacement ne sera pas visible'));
+        pos += m[0].length;
+      } else {
+        pos += 'outline'.length;
+      }
+    }
+  }
+  if(trouvailles === 0){
+    lignes.push(ligne('conformite', '(candidat)', '',
+      'heuristique : aucun "outline: none/0" dans le(s) ' + blocs.length + ' bloc(s) de style embarqué(s)'));
+  }
+  return {controle: '8. Retrait du contour (heuristique)', reference: 'WCAG 2.2 - 2.4.7',
+    lignes: lignes, note: NOTE_OUTLINE};
+}
+
+var NOTE_OUTLINE = 'Heuristique sur le texte des styles embarqués : recherche dans les blocs <style> du candidat uniquement (les styles externes ne sont pas chargés). Pas une mesure des états de focus.';
+
+function controlerCurseurPointeur(){
+  var lignes = [];
+  var elements = Array.prototype.slice.call(candidat().querySelectorAll('div, span'));
+  var rendus = 0;
+  var sansRole = 0;
+  for(var i = 0; i < elements.length; i++){
+    var el = elements[i];
+    if(el.getClientRects().length === 0){ continue; }
+    rendus++;
+    if(getComputedStyle(el).cursor !== 'pointer'){ continue; }
+    if(el.hasAttribute('role') || el.hasAttribute('tabindex')){ continue; }
+    sansRole++;
+    lignes.push(ligne('constat', locCandidat(el),
+      extraitTexte(el) || (el.tagName.toLowerCase() + ' (sans texte)'),
+      'cursor:pointer sur ' + el.tagName.toLowerCase() + ' sans role ni tabindex : cliquable à la souris, injoignable au clavier'));
+  }
+  if(elements.length === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucun div ni span'));
+  } else if(sansRole === 0){
+    lignes.push(ligne('conformite', '(candidat)', '',
+      rendus + ' div/span rendu(s) examiné(s), aucun pointer sans role ni tabindex'));
+  }
+  return {controle: '9. Éléments cliquables non interactifs', reference: 'WCAG 2.2 - 2.1.1 (indicateur)',
+    lignes: lignes,
+    note: "Un écouteur JavaScript peut rendre l'élément cliquable pour la souris sans laisser de trace mesurable ; le constat reste vrai pour le clavier."};
+}
+
+function controlerIdsDupliques(doc){
+  var lignes = [];
+  var vus = new Map();
+  var avecId = doc.querySelectorAll('[id]');
+  var i;
+  for(i = 0; i < avecId.length; i++){
+    var id = avecId[i].id;
+    var entree = vus.get(id);
+    if(entree){ entree.n = entree.n + 1; }
+    else { vus.set(id, {n: 1, premier: avecId[i]}); }
+  }
+  var dupliques = 0;
+  vus.forEach(function(v, id){
+    if(v.n > 1){
+      dupliques++;
+      lignes.push(ligne('constat', locDocument(v.premier), '',
+        'id "' + id + '" utilisé ' + v.n + ' fois (le premier exemplaire est localisé ici)'));
+    }
+  });
+  if(vus.size === 0){
+    lignes.push(ligne('info', '(candidat)', '', 'aucun id dans le document'));
+  } else if(dupliques === 0){
+    lignes.push(ligne('conformite', '(candidat)', '',
+      vus.size + ' id distincts, aucun dupliqué'));
+  }
+  return {controle: '10. Identifiants dupliqués', reference: 'WCAG 2.2 - 4.1.1',
+    lignes: lignes,
+    note: "Un id dupliqué casse les étiquettes (label for, aria-labelledby) et les ancres : c'est pour cela que le critère le nomme."};
+}
+
+/* ============================================================================
+   Rapport : compte, lignes groupées, texte brut copiable
+   ============================================================================ */
+
+function capSurligne(lignes){
+  // L'affichage est borné pour rester lisible ; les compteurs du bandeau,
+  // eux, sont calculés avant cap sur la totalité des lignes : rien n'est
+  // perdu dans les totaux, seul le détail est soldé.
+  if(lignes.length <= MAX_LIGNES_AFFICHEES){
+    return {lignes: lignes, coupe: 0};
+  }
+  return {lignes: lignes.slice(0, MAX_LIGNES_AFFICHEES),
+    coupe: lignes.length - MAX_LIGNES_AFFICHEES};
+}
+
+function ligneVersTexte(lg){
+  var morceaux = ['[' + lg.type + '] ' + lg.loc];
+  if(lg.extrait){ morceaux.push('"' + lg.extrait + '"'); }
+  if(lg.valeur){ morceaux.push(lg.valeur); }
+  return '   - ' + morceaux.join(' | ');
+}
+
+function construireTexteRapport(enTete, sections){
+  // Le texte brut est la trace qui part dans audits/ : la consigne du cours
+  // veut la version, la date, le fichier et le nombre de constats en tête.
+  var l = [];
+  l.push(VERSION_CAPTEUR);
+  l.push('Date: ' + enTete.date);
+  l.push('Fichier audité: ' + enTete.fichier);
+  l.push('Constats: ' + enTete.constats);
+  l.push('Contrôles: ' + enTete.controles + ' - Conformités: ' + enTete.conformites);
+  l.push('Méta relevées: ' + enTete.metas.join(' | '));
+  l.push('');
+  for(var i = 0; i < sections.length; i++){
+    var s = sections[i];
+    l.push('== ' + s.controle + (s.reference ? ' [' + s.reference + ']' : '') + ' ==');
+    if(s.note){ l.push('   Note: ' + s.note); }
+    var bor = capSurligne(s.lignes);
+    for(var j = 0; j < bor.lignes.length; j++){
+      l.push(ligneVersTexte(bor.lignes[j]));
+    }
+    if(bor.coupe > 0){
+      l.push('   - (+ ' + bor.coupe + ' lignes similaires non détaillées ici, comptées dans les constats)');
+    }
+    l.push('');
+  }
+  l.push('== Ce que ce capteur ne juge pas ==');
+  for(var k = 0; k < LIMITATIONS.length; k++){
+    l.push('- ' + LIMITATIONS[k]);
+  }
+  l.push(PHRASE_CLATURE);
+  return l.join('\n');
+}
+
+function rendRapport(enTete, sections){
+  // Tout est construit par createElement + textContent : le texte du
+  // candidat (attributs, titres, extraits) ne peut jamais devenir du HTML
+  // exécuté dans le rapport.
+  var racine = $('rapport');
+  racine.textContent = '';
+
+  var entete = document.createElement('p');
+  entete.className = 'entete-rapport';
+  entete.textContent = enTete.controles + ' contrôles, ' + enTete.constats +
+    ' constats, ' + enTete.conformites + ' conformités';
+  racine.appendChild(entete);
+
+  var meta = document.createElement('p');
+  meta.className = 'meta-rapport';
+  meta.textContent = enTete.fichier + ' - ' + enTete.date + ' - ' + enTete.metas.join(' | ');
+  racine.appendChild(meta);
+
+  for(var i = 0; i < sections.length; i++){
+    var s = sections[i];
+    var sec = document.createElement('section');
+
+    var h = document.createElement('h3');
+    h.textContent = s.controle + (s.reference ? ' [' + s.reference + ']' : '');
+    sec.appendChild(h);
+
+    if(s.note){
+      var np = document.createElement('p');
+      np.className = 'note-controle';
+      np.textContent = s.note;
+      sec.appendChild(np);
+    }
+
+    var bor = capSurligne(s.lignes);
+    var ul = document.createElement('ul');
+    for(var j = 0; j < bor.lignes.length; j++){
+      var lg = bor.lignes[j];
+      var li = document.createElement('li');
+      li.className = (lg.type === 'constat' || lg.type === 'conformite') ? lg.type : 'info';
+      var morceaux = ['[' + lg.type + '] ' + lg.loc];
+      if(lg.extrait){ morceaux.push('"' + lg.extrait + '"'); }
+      if(lg.valeur){ morceaux.push(lg.valeur); }
+      li.textContent = morceaux.join(' | ');
+      ul.appendChild(li);
+    }
+    if(bor.coupe > 0){
+      var liCoupe = document.createElement('li');
+      liCoupe.className = 'info';
+      liCoupe.textContent = '(+ ' + bor.coupe + ' lignes similaires non détaillées ici, comptées dans les constats)';
+      ul.appendChild(liCoupe);
+    }
+    sec.appendChild(ul);
+    racine.appendChild(sec);
+  }
+}
+
+function rendListeLimitations(){
+  var ul = $('liste-limitations');
+  for(var i = 0; i < LIMITATIONS.length; i++){
+    var li = document.createElement('li');
+    li.textContent = LIMITATIONS[i];
+    ul.appendChild(li);
+  }
+}
+
+/* ============================================================================
+   Copie du relevé (sans réseau, avec repli manuel)
+   ============================================================================ */
+
+function copieRapport(){
+  if(!etat.texteRapport){ return; }
+  // execCommand('copy') fonctionne encore en file:// sur Chrome et Firefox de
+  // poste ; l'API presse-papiers n'est qu'un repli (elle peut être refusée).
+  var zone = document.createElement('textarea');
+  zone.value = etat.texteRapport;
+  zone.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(zone);
+  zone.select();
+  var reussi = false;
+  try{ reussi = document.execCommand('copy'); } catch(e){ reussi = false; }
+  document.body.removeChild(zone);
+  if(reussi){
+    afficherEtat('Relevé copié dans le presse-papiers (version, date, fichier en tête de texte).');
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(etat.texteRapport).then(
+      function(){ afficherEtat('Relevé copié dans le presse-papiers.'); },
+      function(){ afficherEtat('Copie automatique refusée par le navigateur : relancer, ou recopier le rapport à la main.'); }
+    );
+  } else {
+    afficherEtat('Copie automatique indisponible dans ce navigateur : recopier le rapport à la main.');
+  }
+}
+
+/* ============================================================================
+   Câblage
+   ============================================================================ */
+
+function init(){
+  $('bouton-analyser').addEventListener('click', analyser);
+  $('bouton-copier').addEventListener('click', copieRapport);
+
+  $('entree-fichier').addEventListener('change', function(e){
+    var fichier = e.target.files && e.target.files[0];
+    if(fichier){ lireFichier(fichier); }
+  });
+
+  var zoneDepot = $('zone-depot');
+  zoneDepot.addEventListener('dragover', function(e){
+    e.preventDefault();
+    zoneDepot.classList.add('depose');
+  });
+  zoneDepot.addEventListener('dragleave', function(){
+    zoneDepot.classList.remove('depose');
+  });
+  zoneDepot.addEventListener('drop', surDepot);
+
+  // Un dépôt largué ailleurs sur la page est aussi accepté : sans
+  // preventDefault le navigateur ouvrirait le fichier déposé et perdrait
+  // le capteur.
+  document.addEventListener('dragover', function(e){ e.preventDefault(); });
+  document.addEventListener('drop', function(e){
+    if(e.defaultPrevented){ return; } // déjà traité par la zone
+    e.preventDefault();
+    var fichier = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(fichier){ lireFichier(fichier); }
+  });
+
+  rendListeLimitations();
+}
+
+init();
+</script>
+</body>
+</html>
