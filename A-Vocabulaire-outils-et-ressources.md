@@ -101,15 +101,15 @@ pour briller dans un compte rendu.
 - **Artefact** — un objet concret donné à la machine à la place d'un adjectif : un croquis, une capture datée, l'écran qui existe déjà.
 - **Dater, épingler, garder les sorties** — ce qui survit à l'outil. Une maquette qui n'existe que chez l'éditeur n'est pas à vous, elle est empruntée.
 
-- **Coût d'interaction** - le temps et l'attention que chaque geste ajoute. Ce n'est pas un nombre de clics : deux clics qui obligent à relire une page coûtent plus cher que dix qui coulent.
+- **Coût d'interaction** - le temps et l'attention que chaque geste ajoute. Ce n'est pas un nombre de clics : deux clics qui obligent à relire une page coûtent plus cher que dix qui coulent. À ne pas confondre avec le « coût d'abandon » du chapitre 01, qui est ce que l'on perd en repartant d'une maquette trop finie pour être discutée.
 - **Scent informationnel** - ce que le nom d'un lien ou d'un bouton promet de ce qu'il y a derrière. C'est ce qui fait qu'un chemin long se parcourt sans frustration. Le terme vient de la recherche d'information (Pirolli et Card) ; en salle, il se dit aussi : le libellé annonce-t-il la couleur ?
 - **Repérage** - savoir où l'on est et ce qui reste à faire : fil d'Ariane, titre de page, étape courante. Rien de tout cela n'apparaît dans une maquette statique, comme l'état vide.
 - **Affinage progressif** - montrer le minimum pour agir, donner la suite sur demande. Le contre-pied du menu qui affiche tout : l'état par défaut d'un écran n'est pas l'écran entier.
-- **Loi de Hick** - le temps de décision croît avec le nombre de choix proposés. Elle ne fixe pas de maximale de rubriques, elle explique pourquoi une liste de vingt options se lit lentement.
-- **Loi de Fitts** - le temps qu'il faut pour atteindre une cible dépend de sa taille et de la distance à parcourir. C'est le motif pour lequel une cible tactile a une taille minimale, et un point d'audit.
-- **Heuristiques de Nielsen** - dix contrôles d'utilisabilité énoncés par Jakob Nielsen, la liste la plus répandue du métier. Elles jugent un écran ; les huit signes du chapitre 05 jugent du code.
+- **Loi de Hick** - le temps de décision croît avec le nombre de choix proposés, mais logarithmiquement : doubler les choix ajoute à peu près le même coût, de 4 à 8 comme de 8 à 16. Elle ne fixe pas de maximale de rubriques, elle explique pourquoi une liste de vingt options se lit lentement.
+- **Loi de Fitts** - le temps qu'il faut pour atteindre une cible dépend de sa taille et de la distance à parcourir. C'est l'un des motifs d'une taille minimale de cible ; le critère WCAG 2.5.8, lui, vise tout pointeur et non le seul tactile, et admet une exception d'espacement : des cibles plus petites passent si elles sont assez espacées.
+- **Heuristiques de Nielsen** - dix principes généraux d'utilisabilité énoncés par Jakob Nielsen : des règles de jugement, pas des contrôles, et donc pas une checklist. Elles jugent un écran à l'œil ; les huit signes du chapitre 05 jugent un fichier, avec un verdict rejouable.
 - **Loi de Jakob** - l'utilisateur passe l'essentiel de son temps sur d'autres sites et arrive chez vous avec ces habitudes. C'est exactement ce que reproduit un modèle entraîné sur le web : la fréquence commune, pas votre produit.
-- **Règle des trois clics** - « aucune information à plus de trois clics ». Énoncée sans aucune donnée depuis Zeldman en 2001, jamais confirmée depuis : le nombre de clics ne prédit ni l'abandon ni la satisfaction. Ce qui prédit, c'est le scent informationnel et le repérage.
+- **Règle des trois clics** - « aucune information à plus de trois clics ». Énoncée sans aucune donnée depuis Zeldman en 2001, jamais étayée depuis : le nombre de clics ne prédit ni l'abandon ni la satisfaction (Porter, 2003 ; Nielsen Norman Group, 2019 - sources au chapitre 01). Ce qui prédit, c'est le scent informationnel et le repérage.
 
 ### C. Les mots de l'accessibilité
 
