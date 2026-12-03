@@ -157,7 +157,7 @@ Deux journées · deux outils · un écran vérifié
 
 # II. Ce qu'un modèle remplit en silence
 
-Un modèle : un programme entraîné sur des exemples, pas écrit à la main. On lui donne un début, il produit la suite la plus probable. Le plus probable n'est pas le vrai : c'est ce qui reste quand personne n'a décidé.
+Un modèle est entraîné sur des exemples : il produit ce qui est fréquent. Le fréquent n'est pas le vrai : c'est ce qui reste quand personne n'a décidé.
 
 ---
 
@@ -1023,7 +1023,7 @@ Laquelle des trois n'a pas pris ? Une relance qui porte trois choses ne se reli
 <div class="split">
 <div class="split-media"><img src="assets/corrige-contre-prix-affiche.svg" alt="À gauche, une bulle sans cadre d'outil ni marque portant « C'est corrigé ! », qu'une croix rouge empêche de descendre vers la cellule Obtenu ; à droite, le rendu après la relance : la ligne de catalogue « Noix fraîches décortiquées » suivie d'un montant cerclé de rouge pointillé ; une flèche pleine part du rendu et entre dans la cellule Obtenu, qui porte « prix toujours présent »."></div>
 
-Rien ne se relit de ce que la machine écrit à propos de ce qu'elle a fait : ce qui décide, c'est ce que l'écran affiche après (chapitre 04, V.E). La colonne *Obtenu* ne se remplit pas avec la réponse.
+Ce qui décide n'est pas ce que la machine écrit sur ce qu'elle a fait, c'est l'écran après la relance (chapitre 04, V.E). La colonne *Obtenu* ne se remplit pas avec la réponse.
 </div>
 
 ---
@@ -1477,7 +1477,7 @@ Six items, six verdicts. Après la sortie, vous ne demandez pas « as-tu tout c
 
 Personne ne peut le préremplir à votre place, et c'est très exactement la leçon.
 
-**Ce que la relance ne garantit pas :** une sortie valide n'est pas un écran accessible, et la machine peut annoncer une correction qu'elle n'a pas faite. On ne vérifie pas la réponse, on vérifie le rendu : second audit, même écran, même état.
+**Ce que la relance ne garantit pas :** une sortie valide n'est pas un écran accessible. Second audit, même écran, même état.
 
 ---
 
@@ -2055,8 +2055,7 @@ cd rendus/02-recherche-produits && python -m http.server 8000
 
 ## H. Un rapport vert n'est pas un écran accessible
 
-- Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité
-- Donnée du Government Digital Service, reprise par le README de `jest-axe`
+- Les outils automatiques laissent passer environ 30 % des barrières (vue au chapitre des états, avec sa source)
 - Un capteur qui ne trouve rien a épuisé ce qu'il sait voir
 - Un audit ne juge que l'état affiché — votre écran a quatre états
 - À chercher à la main : tabulation, lecteur d'écran, information portée par la couleur seule
