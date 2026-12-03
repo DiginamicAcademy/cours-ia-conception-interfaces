@@ -543,6 +543,8 @@ Mesure publiée par **Vercel en décembre 2025**, sur ses propres outils : mesu
 | niveau attendu : RGAA 4.1.2 (référentiel d'accessibilité) | laisser le modèle à la moyenne de soin de son corpus |
 | la liste est vide : voilà l'écran | inventer un état vide, ou n'en montrer aucun |
 
+**Breakpoints** les plus répandus, par appareil : téléphone jusqu'à 575 px de large, tablette de 576 à 991, ordinateur à partir de 992 - les découpes de Bootstrap 5 (576, 768, 992, 1200, 1400), reprises par la plupart des bibliothèques.
+
 La dernière ligne n'interdit pas : elle **prescrit** ce qui, sans elle, n'aurait jamais existé.
 
 ---

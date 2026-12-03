@@ -124,6 +124,8 @@ Quelques exemples de contraintes qui travaillent, c'est-à-dire qui suppriment u
 | « niveau attendu : RGAA 4.1.2 », adossé aux WCAG (Web Content Accessibility Guidelines) | laisser le modèle au niveau de soin moyen de son corpus |
 | « la liste est vide : voilà l'écran » | inventer un état vide, ou n'en montrer aucun |
 
+**Les points de rupture (breakpoints) les plus répandus** se lisent par appareil : téléphone jusqu'à 575 px de large, tablette de 576 à 991, ordinateur à partir de 992. Ce sont les découpes de Bootstrap 5 (576, 768, 992, 1200, 1400 px), reprises par la plupart des bibliothèques ; Tailwind découpe à 640, 768, 1024, 1280 et 1536 px (rem de 16). Nommer ces largeurs interdit à la machine d'en inventer d'autres, et vous oblige à dire, pour chacune, ce qui se déplace sur l'écran.
+
 La dernière ligne mérite un arrêt : c'est la seule du tableau qui ne limite pas la machine, elle **l'oblige à produire quelque chose qu'elle n'aurait pas produit**. Une contrainte peut interdire ; elle peut aussi prescrire ce qui, sans elle, n'existerait jamais.
 
 ## III. Un artefact vaut mieux qu'un adjectif
