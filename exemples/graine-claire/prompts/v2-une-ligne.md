@@ -25,4 +25,4 @@ Pas avant d'avoir vu un écart, jamais après sans l'écrire. Ce dossier n'a rel
 | Une chose est là sans être demandée | invention | un interdit de plus dans la charte, et on la retire du rendu |
 | Une chose franchit un seuil (contraste, taille de cible) | mesure hors seuil | le rendu, tout de suite, avec la valeur relevée |
 
-Écrire « c'est moche » ne se corrige pas. Écrire « 2,02:1 sur le bouton, seuil 4,5:1 » se corrige.
+Écrire « c'est moche » ne se corrige pas. Écrire « 2,02:1 sur le bouton, seuil 4,5:1 » se corrige. La valeur citée ici vient de l'écran de l'exercice 1, pas de celui de cet exemple : une ligne de relance cite la mesure qu'elle a sous les yeux, jamais une mesure d'emprunt.
