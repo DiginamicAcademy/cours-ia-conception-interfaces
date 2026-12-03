@@ -1240,8 +1240,32 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 - **3 min — ce qu'on donne** : spec collée, `DESIGN.md` **entier** (les cinq listes), contraintes § V ; état du compte noté.
 - **4 min — la première sortie** : générez ; capture nommée et datée, « première sortie, écran plein ».
 - **6 min — la confrontation** : les huit contraintes une par une, un verdict ; deux premiers axes de la grille.
-- **7 min — les trois relances** : chacune **une seule chose**, et ce que vous regarderez après ; fiche remplie au fil de l'eau.
+- **7 min — les trois relances, mot pour mot** : quatre morceaux chacune - verbe, objet nommé, périmètre figé, observable ; fiche remplie au fil de l'eau.
 - **5 min — débrief** avec le voisin d'à côté, puis la trace.
+
+---
+
+<!-- _class: exercise -->
+
+## EX-03 - Une demande exécutable, en quatre morceaux
+
+- **Le verbe** : retire, remplace, affiche, ajoute. Un seul, à l'impératif.
+- **L'objet nommé** : « la carte produit », pas « le bloc du haut ». Ce qui n'a pas de nom ne se corrige pas.
+- **Le périmètre figé** : « ne change rien d'autre : ni la mise en page, ni les couleurs, ni l'ordre des blocs ».
+- **L'observable** : « ensuite je vérifie que... », et une chose qu'on regarde sans interpréter.
+- **Aucun adjectif** : plus aéré, plus moderne, plus propre, plus épuré. Un adjectif est un souhait, pas une consigne.
+- **Une seule chose par relance** : trois demandes dans une phrase, et vous ne saurez jamais laquelle a marché.
+
+---
+
+<!-- _class: exercise -->
+
+## EX-03 - Les trois relances, mot pour mot
+
+- **1. Retirer** : « Retire les étoiles de note des cartes produit ; la fiche de contraintes l'interdit. Ne change rien d'autre. Ensuite je vérifie que la grille n'a pas bougé. »
+- **2. Un état** : « Quand le champ de recherche est vide, affiche `Aucun produit ne correspond` à la place de la liste. Ne change rien d'autre. Ensuite je vérifie que la liste a disparu. »
+- **3. Les données** : « Remplace les données de la carte produit par celles de la fiche. Garde la mise en page. Ensuite je vérifie que chaque ligne affiche la bonne valeur. »
+- **Variante, largeur étroite** : « À 375 px de large, les trois cartes passent l'une sous l'autre. Ne touche à rien d'autre. »
 
 ---
 
