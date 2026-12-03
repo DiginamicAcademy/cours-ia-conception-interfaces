@@ -898,6 +898,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 - **Quel fond, quelle surface dessus ?** La même teinte à deux valeurs : page légèrement grise et cartes blanches, ou l'inverse.
 - **Quelle couleur de texte, et ses niveaux ?** Principal, secondaire, tertiaire. Bootstrap 5.3 : les deux derniers sont le premier à 75 % et 50 % d'opacité.
 - **Quel accent, et à quoi sert-il ?** L'action principale, rien d'autre. Une alerte a sa propre couleur et ne sert qu'à alerter.
+- **Ni noir pur ni blanc pur** : Bootstrap écrit son texte en `#212529`, pas en `#000` ; un fond sombre se pose en `#121114`. On descend d'un cran des deux côtés.
 - La charte donne les **codes** (hexadécimal, CMJN) et les **couples fond et texte autorisés**.
 - Et elle interdit à la couleur de porter seule une information : un rouge sans mot ni icône disparaît pour qui ne distingue pas le rouge.
 

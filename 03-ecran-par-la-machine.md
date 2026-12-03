@@ -121,6 +121,8 @@ La règle de travail de ce cours tient en une ligne : **une couleur d'accent, de
 
 **Le blanc et le noir ne sont pas des couleurs** : ce sont deux neutres, les deux extrémités d'une même échelle de clarté, et personne ne les choisit « en plus » dans une palette. Les neutres ne se comptent pas dans les deux ou trois : le fond, la surface d'une carte, le texte et ses deux niveaux sont des variations d'une même teinte, pas des couleurs. Ce qui compte est le nombre de couleurs qui **veulent dire quelque chose**.
 
+**Le blanc pur et le noir pur ne servent pas non plus.** Le couple donne le contraste maximal : il reste conforme aux seuils d'accessibilité, mais il fatigue l'oeil sur un écran qu'on regarde longtemps. La convention de métier descend d'un cran des deux côtés : Bootstrap écrit son texte en `#212529` et non en `#000`, et ce deck pose son fond en `#121114` avec un texte `#ccc`. Un texte en noir pur sur un fond blanc pur ne s'emploie pas.
+
 Trois questions suffisent à fixer une palette.
 
 - **Quel fond, et quelle surface dessus ?** Souvent la même teinte à deux valeurs de clarté : une page légèrement grise et des cartes blanches, ou l'inverse.
