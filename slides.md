@@ -808,15 +808,16 @@ est sorti.
 
 ---
 
-## A. Avant de toucher à l'outil
+## A. Le compte est le vôtre, et on le teste la veille
 
-- Le compte est le vôtre : le chapitre se joue dessus, ou chez le voisin.
-- Le service est chez quelqu'un d'autre : il change sans prévenir, sans version épinglable.
-- On vérifie qu'un écran se **génère**, pas que la page d'accueil s'affiche.
-- Ce qu'un compte autorise aujourd'hui ne se récite pas : **ça se relève**.
-- L'état de votre compte se note à l'entrée de l'atelier, avec sa date.
-- La politique de données se lit soi-même, avant d'avoir écrit, et se date.
-- **Rien de réel, rien de nominatif** dans un générateur : ni client réel, ni participants, ni clé API.
+Le centre ne fournit pas de compte : le chapitre se joue sur le vôtre, et un compte qui refuse l'outil coûte le quart d'heure le plus cher de la séance.
+
+- **La veille**, ouvrez l'outil avec le compte exact que vous aurez en séance, pas celui qui est déjà ouvert sur le poste.
+- Vérifiez qu'un écran se **génère** : une page d'accueil qui s'affiche ne prouve rien.
+- Une adresse hors `gmail.com`, ou un compte rattaché à l'espace d'une entreprise, peut être **refusée** sans le dire clairement.
+- À l'entrée de l'atelier, chacun **relève** ce que son compte autorise ce jour-là, et le note avec sa date.
+- La politique de données se lit **soi-même**, avant d'avoir écrit, et se date dans le dépôt.
+- **Rien de réel, rien de nominatif** dans un générateur : ni client, ni participant, ni clé API.
 
 ---
 
