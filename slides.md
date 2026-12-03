@@ -75,7 +75,7 @@ Deux journées · deux outils · un écran vérifié
 - Chapitre 05 - le prototype qui devient du code
 - Chapitre 06 - tenez l'écran
 
-**QCM en fin de jour 2 : 15 items, une tentative, sans IA. C'est la seule note du cours. Les ateliers ne sont pas notés, et se font individuellement.**
+**QCM en fin de jour 2 : 15 items, une tentative, sans IA. C'est la seule note du cours. Les ateliers ne sont pas notés, et se font individuellement - sauf l'atelier de synthèse, à deux sur le même poste.**
 
 ---
 
