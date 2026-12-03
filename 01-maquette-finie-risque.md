@@ -191,8 +191,6 @@ famille — ce que je vois (à quel endroit) — ce que ça empêche
 
 Trois contraintes : une famille par ligne, quatre lignes, quatre familles différentes ; ce qui ne se montre pas du doigt n'est pas recevable — « c'est froid », « je n'aime pas ce bleu » ne passent pas, il faut un endroit de l'écran et un effet ; et **il n'y a rien à corriger, rien à retoucher, rien à régénérer** — cet atelier n'est pas une performance technique, il s'agit de **voir**.
 
-**Avant d'ouvrir la correction**, vérifiez que :
-
 - [ ] mes quatre lignes citent les **quatre familles différentes**, et pas quatre fois la même ;
 - [ ] chaque défaut désigne un **endroit** de l'écran, que l'on peut montrer ;
 - [ ] chaque ligne dit **ce que ça empêche**, pas seulement ce qui dérange ;
