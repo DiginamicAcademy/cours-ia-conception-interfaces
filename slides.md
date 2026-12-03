@@ -257,6 +257,17 @@ Le chemin, dans ce cours, c'est le parcours de l'utilisateur : de son intention 
 
 ---
 
+## B. Comment se fabrique une hiérarchie
+
+- Cinq leviers, pas davantage : la taille, la graisse, le contraste de couleur, l'espace, la position.
+- **On en choisit deux, et ils disent la même chose.** Un prix plus grand et plus pâle, ce sont deux ordres contraires.
+- L'**espace** est le plus discret et le plus efficace : c'est lui qui dit « ceci va avec cela ».
+- **Test du plissement** : plissez les yeux jusqu'à ne plus lire ; ce qui reste est ce que l'écran met en premier.
+- Sans rang écrit, la machine applique la moyenne de ce qu'elle a vu : la moyenne ne hiérarchise rien.
+- Le rang est **une ligne de spec**, pas un adjectif.
+
+---
+
 <!-- _class: exercise -->
 
 ## EX-01 - Quatre défauts, quatre familles (10 min, individuel)
@@ -663,14 +674,15 @@ git commit -m "gen: rendu brut recherche produits (sortie d'outil, non relu)"
 
 <!-- _class: exercise -->
 
-## EX-02 - La même demande, deux fois (25 min, individuel)
+## EX-02 - La même demande, deux fois (30 min, individuel)
 
 *Panier Local. L'écran : la recherche de produits et son panier.*
 
 - **Étape 1 (5 min)** — la demande la plus naturelle du monde, sur une ligne. Vous ne la corrigez pas.
-- **Étape 2 (10 min)** — la **même** demande, en trois blocs. Un croquis ASCII compte pour une ligne.
-- **Étape 3 (5 min)** — les deux générations sont lancées au projecteur. Vous ne pilotez rien, vous notez.
-- **Étape 4 (5 min)** — la grille, pour les deux rendus.
+- **Étape 2 (10 min)** — la **même** demande, en trois blocs. Un croquis ASCII compte pour une ligne ; **deux** croquis valent mieux qu'un : deux hiérarchies, celle que vous retenez et celle que vous écartez.
+- **Étape 3 (5 min)** — la spec part **au dépôt, seule**, avant toute génération : `git add specs/` puis `git commit`.
+- **Étape 4 (5 min)** — les deux générations sont lancées au projecteur. Vous ne pilotez rien, vous notez.
+- **Étape 5 (5 min)** — la grille, pour les deux rendus.
 
 Vos deux demandes portent sur le **même** écran, au mot près. N'empruntez pas l'exemple du chapitre : c'est votre écran.
 
@@ -684,6 +696,7 @@ Vos deux demandes portent sur le **même** écran, au mot près. N'empruntez pas
 | --- | --- | --- |
 | Données affichées (lesquelles, d'où) | | |
 | Actions possibles (et ce qui se passe après) | | |
+| Hiérarchie (ce qui est vu en premier, et par quel levier) | | |
 | Responsive (quelles largeurs, ce qui se déplace) | | |
 | États (vide, chargement, erreur, cas limites) | | |
 | Ce qui a été inventé (décisions non demandées) | | |
@@ -840,15 +853,27 @@ On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, de
 
 ---
 
+## E. Choisir ces valeurs, et non les recopier
+
+- **Couleurs, par rôle** : fond, surface, texte, texte secondaire, action, alerte. Un seul accent, le reste est la même couleur à plusieurs niveaux.
+- **Espacement, par pas** : une suite finie, 0 / 4 / 8 / 16 / 24 / 48 px chez Bootstrap 5.3.8, et rien hors échelle.
+- **Typographie, par rapport** : 1,125, 1,25 ou 1,333 ; trois tailles suffisent, interligne 1,5, longueur de ligne comptée en caractères.
+- **Grille de composition** : 12 colonnes, 8, 4. Convention de métier, pas un standard, et rien à voir avec la grille d'audit.
+
+---
+
 <!-- _class: exercise -->
 
-## Atelier court - la charte, en cinq lignes (10 min, individuel)
+## Atelier court - votre `DESIGN.md` (10 min, individuel)
+
+Vous écrivez ici le `DESIGN.md` de *Panier Local*, celui que le chapitre 06 réutilisera.
 
 Ouvrez une page que vous connaissez par cœur : la vôtre, celle d'une boutique, celle du centre.
 
-- Relevez **trois valeurs** qu'elle utilise : deux couleurs et un espacement, ou une couleur et deux tailles.
+- **Relever, 5 min** - **trois valeurs** qu'elle utilise : deux couleurs et un espacement, ou une couleur et deux tailles.
 - Relevez **deux règles** qu'elle semble suivre, et **deux** qu'elle enfreint.
-- Écrivez le tout en **cinq lignes qu'une machine pourrait obéir**, sans un seul adjectif.
+- **Choisir, 5 min** - pour *Panier Local*, les **cinq listes** ci-dessus, en valeurs qu'une machine pourrait obéir, sans un seul adjectif.
+- La fiche § V donne une valeur ? Elle fait foi. Elle n'en donne pas ? **Vous tranchez.** Le fichier se range sous `specs/DESIGN.md`.
 
 ---
 
@@ -1107,7 +1132,7 @@ Capture 2026-11-23 114722.png                  décore
 
 Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout : jamais « refais-moi ça mieux ».
 
-- **3 min — ce qu'on donne** : spec collée, lignes de `DESIGN.md`, contraintes § V ; état du compte noté.
+- **3 min — ce qu'on donne** : spec collée, `DESIGN.md` **entier** (les cinq listes), contraintes § V ; état du compte noté.
 - **4 min — la première sortie** : générez ; capture nommée et datée, « première sortie, écran plein ».
 - **6 min — la confrontation** : les huit contraintes une par une, un verdict ; deux premiers axes de la grille.
 - **7 min — les trois relances** : chacune **une seule chose**, et ce que vous regarderez après ; fiche remplie au fil de l'eau.
@@ -1318,7 +1343,18 @@ Cette phrase se vérifie. C'est ce qui la distingue de « l'écran est beau »
 
 ---
 
-## I. Pourquoi la machine ne sert que l'état par défaut
+## I. Ce que la forme promet, ce que l'écran répond
+
+- **Affordance** (Norman, 1988) : ce que la forme promet comme geste, avant tout texte.
+- Le test : montrez l'écran sans mode d'emploi, regardez ce que la personne essaie de toucher.
+- Trois ruptures générées : le bloc qui a l'air d'un bouton sans en être un, l'élément inactif qui garde l'air actif, la phrase là où un verbe suffit.
+- **Feedback** : ce que l'écran dit après le geste - reçu, en cours, terminé ou échoué.
+- Ce n'est pas une animation, c'est une information : un bouton immobile fait cliquer deux fois.
+- L'affordance est une promesse, le feedback la tient.
+
+---
+
+## J. Pourquoi la machine ne sert que l'état par défaut
 
 - Entraînée sur des écrans publiés : accueils, démos, captures marketing, composants en vitrine
 - Sur ces écrans, **il y a toujours des données**
@@ -1330,7 +1366,7 @@ Et la finition rend le blanc invisible : on ne conteste pas volontiers ce qui e
 
 ---
 
-## J. Trois formulations, trois résultats
+## K. Trois formulations, trois résultats
 
 | Ce que vous demandez | Ce que vous obtenez | Ce qui manque |
 |---|---|---|
@@ -1544,13 +1580,16 @@ Personne ne peut le préremplir à votre place, et c'est très exactement la le�
 
 <!-- _class: exercise -->
 
-# EX-04 — Auditer en deux passes (35 min, individuel, rendus croisés)
+# EX-04 — Auditer en deux passes (45 min, individuel, rendus croisés)
+
+D'abord ce qui manquait à votre écran. L'audit, ensuite, porte sur celui du voisin.
 
 Vous n'auditez pas votre écran : vous auditez **celui du voisin d'à côté**. On juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige.
 
-1. **4 min — échange.** Chacun ouvre le rendu du voisin ; on note quelle donnée on a sous les yeux, le rendu n'est peut-être pas l'écran vide.
-2. **7 min — passe 1, sans capteur.** À l'œil, au clavier, avec les quatre états autant que possible : vous produisez une liste numérotée de défauts.
-3. **7 min — passe 2, avec capteur.** Même écran, audit lancé : vous ajoutez ce qu'elle signale, vous **barrez** ce que vous aviez écrit et qu'elle ne confirme pas, vous **entourez** ce qu'elle ne dit pas.
+1. **10 min — les quatre états, sur votre écran.** Une relance par état manquant (vide, chargement, erreur, cas limites), une chose à la fois, chaque sortie rangée et nommée par son état.
+2. **4 min — échange.** Chacun ouvre le rendu du voisin ; on note quelle donnée on a sous les yeux, le rendu n'est peut-être pas l'écran vide.
+3. **7 min — passe 1, sans capteur.** À l'œil, au clavier, avec les quatre états autant que possible : vous produisez une liste numérotée de défauts.
+4. **7 min — passe 2, avec capteur.** Même écran, audit lancé : vous ajoutez ce qu'elle signale, vous **barrez** ce que vous aviez écrit et qu'elle ne confirme pas, vous **entourez** ce qu'elle ne dit pas.
 ---
 
 <!-- _class: exercise -->
@@ -1559,9 +1598,9 @@ Vous n'auditez pas votre écran : vous auditez **celui du voisin d'à côté**.
 
 Même écran, même état — on compare des listes, pas des impressions.
 
-4. **6 min — la relance.** Un item par violation : valeur mesurée, critère, correction attendue, phrase de périmètre figé. Vous la donnez à l'outil qui a produit l'écran, ou à celui que le formateur indique.
-5. **3 min — re-mesure.** Nouvel audit sur la nouvelle sortie, même écran, même état ; vous reportez les trois colonnes.
-6. **8 min — débrief** commun : qui a trouvé quoi sans le capteur, combien de violations restaient, quelle formulation a le mieux marché.
+5. **6 min — la relance.** Un item par violation : valeur mesurée, critère, correction attendue, phrase de périmètre figé. Vous la donnez à l'outil qui a produit l'écran, ou à celui que le formateur indique.
+6. **3 min — re-mesure.** Nouvel audit sur la nouvelle sortie, même écran, même état ; vous reportez les trois colonnes.
+7. **8 min — débrief** commun : qui a trouvé quoi sans le capteur, combien de violations restaient, quelle formulation a le mieux marché.
 
 ---
 
@@ -1569,9 +1608,9 @@ Même écran, même état — on compare des listes, pas des impressions.
 
 # EX-04 — Minuteur, livrables, trois interdits
 
-**35 min dont 8 de débrief.** L'audit n'a pas le droit de tourner pendant la passe 1 : c'est elle qui sert de référence.
+**45 min dont 8 de débrief.** L'audit n'a pas le droit de tourner pendant la passe 1 : c'est elle qui sert de référence.
 
-**Rendu en fin d'atelier :** la liste de la passe 1 ; celle de la passe 2, avec ce qui a été barré et entouré ; la relance **telle qu'elle a été écrite** ; le tableau à trois colonnes.
+**Rendu en fin d'atelier :** les quatre sorties d'états (ou les trois lignes qui en tiennent lieu), la liste de la passe 1 ; celle de la passe 2, avec ce qui a été barré et entouré ; la relance **telle qu'elle a été écrite** ; le tableau à trois colonnes.
 
 - **Personne ne corrige le code à la main** : sinon on ne mesure plus la relance
 - On n'échange pas un écran déjà corrigé

@@ -118,9 +118,23 @@ On ne colle pas une charte dans un générateur : c'est un PDF avec un logo en c
 4. la liste des composants autorisés ;
 5. la liste des interdits, qui est la plus utile des cinq.
 
+### D. Choisir ces valeurs, et non les recopier
+
+Les cinq listes ci-dessus disent **quoi** transmettre. Reste à savoir d'où sortent les valeurs, parce que c'est là qu'un écran se décide. Quatre familles, quatre façons de choisir.
+
+**Les couleurs, par rôle.** On ne choisit pas une palette, on nomme des rôles : fond, surface (une carte posée sur le fond), texte, texte secondaire, action, alerte. Un seul accent. Le reste est une même couleur à plusieurs niveaux : Bootstrap 5.3 ne connaît que trois rôles de texte - principal, secondaire, tertiaire -, les deux derniers étant le premier à 75 % et à 50 % d'opacité. Un rôle se vérifie : chaque couleur de texte se mesure contre son fond, et le seuil est au chapitre 04.
+
+**L'espacement, par pas.** Une échelle est une suite **finie** de valeurs dont on ne sort pas. Celle de Bootstrap 5.3.8 : 0, 4, 8, 16, 24 et 48 px, tout le reste étant un multiple d'un pas de 4. Le pas n'a pas besoin d'être joli, il doit être **unique** : « 13 px ici, 21 plus bas » est exactement ce qu'une échelle interdit. Ce que cela achète est double : le rythme se reproduit d'un écran à l'autre, et une machine qui reçoit cinq valeurs n'en invente pas une sixième.
+
+**La typographie, par rapport.** Trois tailles suffisent sur un écran, parce qu'un écran se lit à une distance connue. On ne les prend pas au hasard : on choisit un **rapport** - 1,125, 1,25 et 1,333 sont les trois conventions les plus répandues - et on le suit. Bootstrap fait autrement, avec un multiple de rem par niveau de titre (2,5 / 2 / 1,75 / 1,5 / 1,25 / 1 rem) : ce qui compte n'est pas la suite retenue, c'est qu'il y en ait une. Deux réglages accompagnent toujours l'échelle : l'interligne du texte courant, 1,5 chez Bootstrap, et la longueur de ligne, qui se compte en caractères et non en pixels - passé une certaine mesure, l'oeil perd le début de la ligne suivante.
+
+**La grille, par colonnes.** Une grille de composition, c'est un nombre de colonnes, une gouttière et des marges : douze colonnes sur un écran large, huit sur une tablette, quatre sur un téléphone. C'est une convention de métier, pas un standard, et elle ne se voit pas sur le rendu : elle explique seulement pourquoi deux blocs s'alignent et pourquoi un troisième ne s'aligne pas. À ne pas confondre avec la grille d'audit du § IV, qui est une liste de contrôle à quatre axes et n'a rien de graphique : dans ce cours, « grille » seule désigne celle de l'audit.
+
+Quatre familles, donc quatre lignes dans votre `DESIGN.md` qui ne se recopient pas : elles se tranchent, se datent, et se relisent avant chaque demande.
+
 Ces cinq listes tiennent dans un fichier versionné à côté de la spec : c'est `DESIGN.md`, et c'est la section suivante.
 
-**Atelier court** (10 min, individuel). Ouvrez une page que vous connaissez par cœur : la vôtre, celle d'une boutique, celle du centre. Relevez trois valeurs qu'elle utilise - deux couleurs et un espacement, ou une couleur et deux tailles - puis deux règles qu'elle semble suivre et deux qu'elle enfreint. Écrivez le tout en cinq lignes qu'une machine pourrait obéir, sans un seul adjectif.
+**Atelier court** (10 min, individuel). Vous écrivez ici le `DESIGN.md` de *Panier Local*. Deux temps, dans cet ordre. **Relever, 5 min** : ouvrez une page que vous connaissez par cœur - la vôtre, celle d'une boutique, celle du centre - et relevez trois valeurs qu'elle utilise (deux couleurs et un espacement, par exemple), puis deux règles qu'elle semble suivre et deux qu'elle enfreint. C'est l'exercice du regard, et on le fait sur une page familière pour ne pas mélanger deux gestes. **Choisir, 5 min** : pour *Panier Local*, les cinq listes de la section C, en valeurs qu'une machine pourrait obéir, sans un seul adjectif. Quand la fiche *Panier Local*, § V, donne déjà une valeur, elle fait foi ; quand elle n'en donne pas, vous tranchez - une valeur choisie vaut mieux qu'une valeur juste que personne n'a posée. Le fichier se range sous `specs/DESIGN.md`. : la vôtre, celle d'une boutique, celle du centre. Relevez trois valeurs qu'elle utilise - deux couleurs et un espacement, ou une couleur et deux tailles - puis deux règles qu'elle semble suivre et deux qu'elle enfreint. Écrivez le tout en cinq lignes qu'une machine pourrait obéir, sans un seul adjectif.
 
 ## III. Ce qu'on lui donne
 
@@ -321,13 +335,13 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 
 **Déroulé (25 min).**
 
-1. **3 min — ce qu'on donne.** Collez la spec telle quelle, ajoutez les quelques lignes de votre `DESIGN.md` (interdits compris) et la liste des contraintes de la fiche, § V. Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous partez des trois écrans de `assets/ateliers/pack-ecrans/`, ou vous prenez la sortie du voisin d'à côté**, et vous faites tout le reste avec lui : relecture, fiche, relances — qu'il jouera sur son compte.
+1. **3 min — ce qu'on donne.** Collez la spec telle quelle, ajoutez votre `DESIGN.md` entier (les cinq listes, interdits compris) et la liste des contraintes de la fiche, § V. Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous partez des trois écrans de `assets/ateliers/pack-ecrans/`, ou vous prenez la sortie du voisin d'à côté**, et vous faites tout le reste avec lui : relecture, fiche, relances — qu'il jouera sur son compte.
 2. **4 min — la première sortie.** Générez. Ouvrez le rendu. Nommez et datez la capture : elle porte l'affirmation « première sortie, écran plein, largeur par défaut ».
 3. **6 min — la confrontation.** Les huit contraintes de la fiche, § V, une par une, avec un verdict à chaque ligne : présent, absent, ou absent de la spec. Vous complétez les deux premiers axes de la grille — composants et données. Les deux autres restent vides : c'est le chapitre suivant.
 4. **7 min — les trois relances, jouées dans l'ordre.** Chacune ne demande **qu'une chose** et dit ce que vous regarderez après. Vous remplissez la fiche de contrôle au fil de l'eau. Si le temps manque avant la troisième, vous la rendez **écrite**, avec ce que vous en attendiez et la mention « non jouée » : une relance écrite et non jouée est une trace, une relance jouée sans être consignée n'est rien.
 5. **5 min — débrief** avec le voisin d'à côté, puis la trace : fiche de contrôle remplie, les trois relances telles qu'écrites, la capture de la troisième sortie, et **une ligne sur ce qui reste à redemander**. Cette dernière ligne nourrit le chapitre 04 : ce n'est pas un aveu d'échec.
 
-**Livrables, rendus en fin d'atelier :** la fiche de contrôle avec ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
+**Livrables, rendus en fin d'atelier :** votre `DESIGN.md` avec ses cinq listes, la fiche de contrôle avec ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
 
 **Contraintes.** On ne régénère pas l'écran entier « pour voir ce que ça donne » : une régénération efface vos repères et vide le compte sans rien prouver. On ne corrige pas le HTML à la main — ce serait s'empêcher de mesurer l'effet de la relance. On ne met rien de réel dans l'outil.
 

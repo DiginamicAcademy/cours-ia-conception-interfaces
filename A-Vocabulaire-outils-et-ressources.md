@@ -97,6 +97,10 @@ pour briller dans un compte rendu.
 - **Jeton de style (design token)** — une valeur de couleur, d'espacement ou de typographie **nommée** et réutilisée. Écrite en dur, elle ne survivra pas au passage en code.
 - **Échelle d'espacement** — le rythme régulier des espaces, une valeur et non trois : c'est ce qui fait groupement.
 - **Hiérarchie visuelle** — l'ordre de lecture rendu visible : ce qui est premier, ce qui va ensemble, ce qui est secondaire.
+- **Affordance** - ce que la forme promet comme geste, avant tout texte (Norman, *The Design of Everyday Things*, 1988). Un bloc qui a l'air d'un bouton sans en être un est un défaut d'affordance, pas un détail graphique.
+- **Feedback (retour)** - ce que l'écran dit après le geste : reçu, en cours, terminé ou échoué. Ce n'est pas une animation, c'est une information.
+- **Échelle typographique** - la suite finie des tailles de texte, produite par un rapport (1,125 / 1,25 / 1,333) et non choisie taille par taille. Trois tailles suffisent sur un écran.
+- **Grille de composition** - colonnes, gouttière et marges : ce qui explique les alignements d'un écran sans se voir sur le rendu. À distinguer de la grille d'audit, qui est une liste de contrôle.
 - **Fonctionnalité fantaisie** — le bouton « Favoris » qui ne met rien en favori. HTML valide, CSS propre, deux capteurs muets : l'écran est muettement faux.
 - **Donnée de démonstration** — les produits que vous n'avez jamais listés. Sans relecture, elle voyage jusqu'en production.
 - **Artefact** — un objet concret donné à la machine à la place d'un adjectif : un croquis, une capture datée, l'écran qui existe déjà.

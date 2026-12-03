@@ -34,9 +34,9 @@ On repart d'une fiche persona fournie — [Panier Local](B-Persona-Panier-Local.
 | # | Chapitre | Jour | Repère | Ce qu'on y fait |
 |---|---|---|---|---|
 | 01 | Une maquette finie est un risque | 1 | 25 min | Juger un écran généré sans se laisser impressionner par sa finition |
-| 02 | Écrire une spec d'écran | 1 | 45 min | Formuler la même demande en vague et en trois blocs, et comparer |
+| 02 | Écrire une spec d'écran | 1 | 50 min | Formuler la même demande en vague et en trois blocs, et comparer |
 | 03 | L'écran par la machine | 1 | 45 min | Générer un écran en surveillant ce qu'on lui donne, ce qui en sort et ce qui ne vient pas |
-| 04 | Les états et l'accès | 1 | 60 min | Les quatre états oubliés ; l'audit d'accessibilité, puis la relance mesurée |
+| 04 | Les états et l'accès | 1 | 70 min | Les quatre états oubliés ; l'audit d'accessibilité, puis la relance mesurée |
 | 05 | Le prototype qui devient du code | 2 | 45 min | Relier les écrans, télécharger le dossier, relire le code généré |
 | 06 | Tenez l'écran | 2 | 40 min | Deux capteurs, la dette immédiate d'une interface générée, les traces |
 | EX-07 | Atelier de synthèse | 2 | 60 min | La boucle entière refaite en binôme sur un second écran, de bout en bout ; rendu comme trace, non noté |

@@ -161,6 +161,24 @@ Le haut et le bas de cette liste se voient sans être designer. Le milieu se lit
 - Ces quatre familles **se montrent du doigt** : elles sont donc transmissibles à un collègue comme à une machine.
 - Tout ce qui se nomme se vérifie. C'est le mouvement de ces deux jours.
 
+### A. Comment se fabrique une hiérarchie
+
+La hiérarchie est la première des quatre familles, et celle qu'on nomme le plus vite sans savoir la fabriquer. Un écran sans hiérarchie n'a pas de défaut visible : il a un coût de lecture, et ce coût se paie à chaque visite. Elle se fabrique avec cinq leviers, et pas davantage.
+
+| Levier | Ce qu'il fait | Ce qu'il coûte |
+| --- | --- | --- |
+| **La taille** | met en avant par la surface occupée | deux tailles suffisent ; la troisième ne hiérarchise plus, elle décore |
+| **La graisse** | sépare sans changer le volume | s'efface sur un texte déjà petit |
+| **Le contraste de couleur** | attire l'oeil sans rien déplacer | s'épuise vite : deux niveaux, trois au maximum |
+| **L'espace** | groupe et sépare sans rien ajouter | le plus discret et le plus efficace : c'est lui qui dit « ceci va avec cela » |
+| **La position** | l'oeil entre par le haut et par la gauche | dépend de la largeur ; sur un téléphone, l'ordre change |
+
+La règle tient en une phrase : **on en choisit deux, et ils doivent dire la même chose**. Un prix deux fois plus grand et deux fois plus pâle, ce sont deux leviers qui se contredisent : l'oeil reçoit deux ordres et n'en suit aucun.
+
+**Le test du plissement.** Plissez les yeux jusqu'à ne plus pouvoir lire. Ce qui reste visible est ce que l'écran met en premier. Si ce n'est pas ce que vous vouliez, la hiérarchie est fausse, et aucune finition ne la corrigera. Ce test se fait sur le rendu, pas sur la spec, et il ne demande aucun outil.
+
+**Ce que la machine en fait.** Une machine sans rang explicite traite tous les éléments à la même force : elle applique la moyenne de ce qu'elle a vu, et la moyenne ne hiérarchise rien. Le rang ne se demande donc pas par un adjectif - « mets le prix en avant » -, il s'écrit : ce qui est premier, ce qui est secondaire, ce qui va ensemble. C'est une ligne de la spec, au chapitre suivant, et elle se vérifie ensuite sur le rendu.
+
 ### EX-01 - Quatre défauts, quatre familles (10 min, individuel, débrief en salle)
 
 **On vous donne un écran** : `ecran-ex01.html`, remis dans un fichier distribué à chacun, à ouvrir par double-clic. Ce n'est pas celui qui vient d'être projeté : autre page, autres informations, autres défauts. Un écran généré, fini, soigné.

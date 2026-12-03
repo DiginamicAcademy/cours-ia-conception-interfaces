@@ -193,22 +193,25 @@ grep -o 'alt='  rendus/02-recherche-produits/index.html | wc -l   # nombre d'alt
 
 C'est du bricolage, et c'est exactement l'intérêt : une définition de fini n'a pas besoin d'être élégante, elle a besoin de **ne pas être une opinion**. Ce que la commande ne peut pas atteindre reste à votre main — aucun texte qui chevauche son voisin à la largeur étroite, aucun bouton dont la cible est minuscule — et s'écrit comme tel, en ligne qu'un humain coche. Ce qui serait grave, c'est de ne rien écrire du tout et de s'en remettre à l'impression générale. Or l'impression générale, sur un écran fini, c'est précisément ce qui vous a menti au chapitre 01.
 
-### EX-02 - La même demande, deux fois (25 min, individuel, débrief collectif)
+### EX-02 - La même demande, deux fois (30 min, individuel, débrief collectif)
 
 **Contexte.** Nous travaillons sur *Panier Local*, une plateforme de commande auprès de producteurs locaux. L'écran de ces deux jours est celui par lequel tout passe : **la recherche de produits et son panier** — un champ de recherche, une liste de produits, des filtres, un panier accessible depuis l'en-tête.
 
 **Étape 1 — la demande vague (5 min).** Écrivez, sur une ligne ou deux, sans relire le chapitre, la demande la plus naturelle du monde pour cet écran : le type de phrase que l'on envoie vraiment, avec « moderne » et « épuré » dedans. Vous ne la corrigez pas, vous la gardez telle quelle.
 
-**Étape 2 — la même demande, en trois blocs (10 min).** Reprenez cette phrase et écrivez-la en trois blocs : surface produit, contexte d'usage, contraintes et goût. Un croquis en ASCII dans le fichier compte pour une ligne de spec. N'empruntez pas celui du chapitre : c'est votre écran. Vos deux demandes doivent porter sur le **même** écran, au mot près.
+**Étape 2 — la même demande, en trois blocs (10 min).** Reprenez cette phrase et écrivez-la en trois blocs : surface produit, contexte d'usage, contraintes et goût. Un croquis en ASCII dans le fichier compte pour une ligne de spec. **Faites-en deux** : deux hiérarchies possibles du même écran, celle que vous retenez et celle que vous écartez, avec la raison en une ligne. Une hiérarchie se fabrique avec deux leviers qui disent la même chose (chapitre 01, § IV.A), et un croquis qui ne montre pas l'ordre de lecture n'a rien décidé. N'empruntez pas celui du chapitre : c'est votre écran. Vos deux demandes doivent porter sur le **même** écran, au mot près.
 
-**Étape 3 — les deux rendus (5 min).** Le formateur lance les deux générations au projecteur, dans l'ordre : la demande vague d'abord, la demande en trois blocs ensuite. À cette étape vous ne pilotez rien : vous **regardez**, et vous notez ce que vous voyez.
+**Étape 3 - la spec part au dépôt (5 min).** Votre spec ne reste pas dans un brouillon : elle entre dans le dépôt, seule, avant toute génération. Rangez le fichier sous `specs/02-recherche-produits.md`, puis deux commandes : `git add specs/` et `git commit -m "spec: recherche produits, les trois blocs"`. Créez le dépôt avec `git init` une fois pour toutes si vous n'en avez pas encore. Rien d'autre ne part dans ce commit : ni capture, ni brouillon, ni le futur rendu. La section V dit ce que ce commit achète ; à cette étape, vous en avez besoin pour une seule raison - l'étape suivante génère, et ce qui sortira de la machine ne doit plus pouvoir se confondre avec ce que vous avez écrit.
 
-**Étape 4 — la grille (5 min).** Remplissez le tableau ci-dessous pour les deux rendus. Une case « inventé » se remplit même si le résultat vous plaît : la question n'est pas de savoir si c'est joli, mais **qui a décidé**.
+**Étape 4 - les deux rendus (5 min).** Le formateur lance les deux générations au projecteur, dans l'ordre : la demande vague d'abord, la demande en trois blocs ensuite. À cette étape vous ne pilotez rien : vous **regardez**, et vous notez ce que vous voyez.
+
+**Étape 5 - la grille (5 min).** Remplissez le tableau ci-dessous pour les deux rendus. Une case « inventé » se remplit même si le résultat vous plaît : la question n'est pas de savoir si c'est joli, mais **qui a décidé**.
 
 | Point comparé | Rendu de la demande vague | Rendu de la demande en trois blocs |
 | --- | --- | --- |
 | Données affichées (lesquelles, d'où) | | |
 | Actions possibles (et ce qui se passe après) | | |
+| Hiérarchie (ce qui est vu en premier, et par quel levier) | | |
 | Responsive (quelles largeurs, ce qui se déplace) | | |
 | États (vide, chargement, erreur, cas limites) | | |
 | Ce qui a été inventé (décisions non demandées) | | |
@@ -218,6 +221,7 @@ C'est du bricolage, et c'est exactement l'intérêt : une définition de fini n
 - [ ] vos deux demandes portent bien sur le **même** écran : même nom, même champ, même panier ;
 - [ ] votre demande en trois blocs contient bien les **trois** blocs, plus un croquis ou une référence d'écran ;
 - [ ] chaque case de la grille dit ce que vous **voyez** à l'écran, pas ce que vous supposez y avoir demandé ;
+- [ ] votre spec est commitée **avant** toute génération, et ce commit ne contient qu'elle ;
 - [ ] la ligne « ce qui a été inventé » n'est pas vide dans la colonne de gauche ;
 - [ ] vous pouvez désigner, sur l'un des deux rendus, **une ligne de votre spec qui a empêché une invention**.
 
@@ -249,6 +253,8 @@ C'est du bricolage, et c'est exactement l'intérêt : une définition de fini n
 </details>
 
 ## V. La spec est un fichier versionné, pas un message
+
+Vous l'avez posé à l'étape 3 d'EX-02 sans attendre l'explication. Voilà ce que ce fichier change.
 
 Reste un choix qui n'en a pas l'air, et qui décide de tout le reste : **où vit votre spec**.
 

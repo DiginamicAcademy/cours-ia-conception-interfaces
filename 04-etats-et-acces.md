@@ -118,6 +118,22 @@ stateDiagram-v2
 
 Cette phrase se vérifie. C'est ce qui la distingue de « l'écran est beau ».
 
+### G. Ce que la forme promet, ce que l'écran répond
+
+Les quatre états décrivent ce que l'écran **dit**. Restent deux mots du métier qui décrivent ce qu'il **promet** et ce qu'il **répond**, et qui manquent à la plupart des rendus générés.
+
+**L'affordance.** Le terme vient de Donald Norman (*The Design of Everyday Things*, 1988) : c'est ce que la forme promet comme geste, avant tout texte. Un bouton se presse, un champ se remplit, un lien s'ouvre - la forme le dit sans qu'on l'écrive. Le test ne demande aucun outil : montrez l'écran sans mode d'emploi, et regardez ce que la personne essaie de toucher. Ce qu'elle touche sans qu'on le lui dise est affordant ; le reste est décoré.
+
+Trois ruptures reviennent dans les écrans générés, et aucune n'est une affaire de goût :
+
+- un bloc qui ressemble à un bouton sans en être un : il ne réagit pas au clavier, et rien ne le signale ;
+- un élément inactif qui garde l'apparence d'un élément actif : la personne clique, il ne se passe rien, elle reclique ;
+- une action annoncée par une phrase là où un verbe suffisait : « Cliquez ici pour ajouter » pour un bouton qui peut dire « Ajouter ».
+
+**Le feedback.** C'est ce que l'écran dit **après** le geste. Il tient en trois moments, et un écran généré en couvre souvent zéro : le geste est reçu (le bouton change d'aspect), le traitement avance (l'état de chargement, section C), le résultat est là ou il a échoué (l'état d'erreur, section D). Le feedback n'est pas une animation, c'est une information. Un bouton qui ne bouge pas après le clic fait cliquer deux fois, et c'est précisément ce que l'état de chargement doit empêcher.
+
+Les deux se tiennent : **l'affordance est une promesse, le feedback la tient**. Un écran sans états promet et ne tient jamais. C'est pour cela que ces deux mots arrivent ici et non dans un chapitre de décoration : ils sont le versant visible de ce que les quatre sections précédentes décrivent. Dans la passe 1 de l'atelier, deux lignes de votre liste peuvent leur être réservées.
+
 ## II. Pourquoi la machine ne génère que l'état par défaut
 
 ### A. Le cas favorable est le plus représenté
@@ -288,20 +304,21 @@ Trois lectures à en tirer : l'écart entre la colonne 1 et la colonne 2 dit ce
 
 ## VI. L'atelier — deux passes sur l'écran d'un autre
 
-### EX-04 - Auditer en deux passes (35 min, individuel, rendus croisés, débrief 8 min)
+### EX-04 - Auditer en deux passes (45 min, individuel, rendus croisés, débrief 8 min)
 
-**Contexte.** Chacun a récupéré au chapitre précédent le dossier d'export d'un écran de *Panier Local*, avec ses quatre états plus ou moins demandés. Vous n'allez pas auditer votre écran : vous auditez **celui du voisin d'à côté**. Ce n'est pas une consigne de confort — on juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige.
+**Contexte.** Chacun a récupéré au chapitre précédent le dossier d'export d'un écran de *Panier Local*, avec les quatre états que l'étape 1 vient de lui donner, ou avec ceux qui manquent encore. Vous n'allez pas auditer votre écran : vous auditez **celui du voisin d'à côté**. Ce n'est pas une consigne de confort — on juge plus froidement l'écran qu'on n'a pas fait soi-même, et c'est cette froideur que l'audit exige. L'étape 1, elle, porte sur votre écran : elle produit les quatre états qui lui manquaient.
 
-**Déroulé (35 min).**
+**Déroulé (45 min).**
 
-1. **4 min — échange.** Chacun ouvre le rendu du voisin dans le navigateur. On note quelle donnée on a sous les yeux : le rendu n'est peut-être pas l'écran vide.
-2. **7 min — passe 1, sans capteur.** À l'œil, au clavier, et avec les quatre états autant que possible. Vous produisez une liste numérotée de défauts. Il est interdit de lancer l'audit pendant cette passe : c'est elle qui sert de référence.
-3. **7 min — passe 2, avec capteur.** Même écran, audit lancé. Vous ajoutez ce que la machine signale et vous **barrez** ce que vous aviez écrit et qu'elle ne confirme pas. Vous entourez ce que vous avez trouvé et qu'elle ne dit pas.
-4. **6 min — la relance.** Vous rédigez la liste à rendre à la machine : un item par violation, la valeur mesurée, le critère, la correction attendue, et la phrase de périmètre figé. Vous la donnez à l'outil qui a produit l'écran, ou à celui que le formateur indique. **Personne ne corrige le code à la main** : si vous corrigez vous-même, vous ne mesurez plus l'effet de la relance.
-5. **3 min — re-mesure.** Nouvel audit sur la nouvelle sortie, même écran, même état. Vous reportez les trois colonnes du tableau de la section V.D.
-6. **8 min — débrief**, les deux voisins ensemble : qui a trouvé quoi sans le capteur, combien de violations restaient, et quelle formulation de relance a le mieux marché.
+1. **10 min - les quatre états, sur votre écran.** Le chapitre précédent s'est arrêté sur une ligne « reste à redemander ». C'est maintenant, et sur votre écran. Une relance par état manquant - vide, chargement, erreur, cas limites -, chacune ne demandant **qu'une chose** et disant ce que vous regardez après. Rangez les sorties dans le dossier de l'écran, une par état, nommées par l'état. Ce que vous ne pouvez pas produire faute de compte, vous le décrivez : trois lignes sur ce que cet état montrerait et sur ce que l'écran ferait à la place.
+2. **4 min - échange.** Chacun ouvre le rendu du voisin dans le navigateur. On note quelle donnée on a sous les yeux : le rendu n'est peut-être pas l'écran vide.
+3. **7 min - passe 1, sans capteur.** À l'œil, au clavier, et avec les quatre états autant que possible. Vous produisez une liste numérotée de défauts. Il est interdit de lancer l'audit pendant cette passe : c'est elle qui sert de référence.
+4. **7 min - passe 2, avec capteur.** Même écran, audit lancé. Vous ajoutez ce que la machine signale et vous **barrez** ce que vous aviez écrit et qu'elle ne confirme pas. Vous entourez ce que vous avez trouvé et qu'elle ne dit pas.
+5. **6 min - la relance.** Vous rédigez la liste à rendre à la machine : un item par violation, la valeur mesurée, le critère, la correction attendue, et la phrase de périmètre figé. Vous la donnez à l'outil qui a produit l'écran, ou à celui que le formateur indique. **Personne ne corrige le code à la main** : si vous corrigez vous-même, vous ne mesurez plus l'effet de la relance.
+6. **3 min - re-mesure.** Nouvel audit sur la nouvelle sortie, même écran, même état. Vous reportez les trois colonnes du tableau de la section V.D.
+7. **8 min - débrief**, les deux voisins ensemble : qui a trouvé quoi sans le capteur, combien de violations restaient, et quelle formulation de relance a le mieux marché.
 
-**Livrables, rendus en fin d'atelier :** la liste de la passe 1, celle de la passe 2 (avec ce qui a été barré et entouré), la relance **telle qu'elle a été écrite**, et le tableau à trois colonnes rempli.
+**Livrables, rendus en fin d'atelier :** les quatre sorties d'états (ou les trois lignes qui en tiennent lieu), la liste de la passe 1, celle de la passe 2 (avec ce qui a été barré et entouré), la relance **telle qu'elle a été écrite**, et le tableau à trois colonnes rempli.
 
 **Contraintes.** On n'échange pas un écran déjà corrigé. On n'audite pas l'état qu'on préfère : si l'écran n'a qu'un seul état, ce blanc est un défaut, et il se note comme tel. Si un item de la machine est incompréhensible, on le garde dans la liste et on le marque comme tel — c'est une information sur l'outil.
 
