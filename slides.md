@@ -438,20 +438,11 @@ choses qu'il reste à écrire.
 
 <h2>Sommaire</h2>
 
-- Avant d'écrire quoi que ce soit
 - I. Le triptyque : ce que votre demande doit couvrir
 - II. Ce qu'une contrainte interdit d'inventer
 - III. Un artefact vaut mieux qu'un adjectif
 - IV. Les critères d'acceptation d'un écran, et une définition de fini
 - V. La spec est un fichier versionné, pas un message
-
----
-
-## Avant d'écrire quoi que ce soit
-
-- Levez la main si un générateur vous a rendu un écran **qui avait l'air juste**, et ne l'était pas.
-- Gardez-la si vous avez ensuite passé plus de temps à **réparer** qu'à écrire la demande.
-- C'est ce couple de durées que ce chapitre mesure.
 
 ---
 
