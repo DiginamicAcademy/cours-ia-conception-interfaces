@@ -17,13 +17,15 @@
 - **Relire** une sortie en quatre axes — composants, données, états, accès — et nommer ce qui y manque au lieu de le trouver beau.
 - **Rédiger** des relances qui ne demandent chacune qu'une seule chose, et juger le résultat sur ce qui est vérifiable, pas sur ce qui est annoncé.
 - **Éprouver** un écran généré contre les contraintes de la fiche *Panier Local* et décider, ligne à ligne, ce qui reste à redemander.
+- **Relever** la charte d'une page existante - ce qu'elle fixe, ce qu'elle ne dit pas - et la réduire aux quelques valeurs qu'une machine peut recevoir.
 
 ## Sommaire
 
 - [I. Ce qu'on vérifie avant d'ouvrir l'outil](#i-ce-quon-vérifie-avant-douvrir-loutil)
-- [II. Ce qu'on lui donne](#ii-ce-quon-lui-donne)
-- [III. Ce qui en sort](#iii-ce-qui-en-sort)
-- [IV. Itérer avec des preuves](#iv-iterer-avec-des-preuves)
+- [II. La charte graphique](#ii-la-charte-graphique)
+- [III. Ce qu'on lui donne](#iii-ce-quon-lui-donne)
+- [IV. Ce qui en sort](#iv-ce-qui-en-sort)
+- [V. Itérer avec des preuves](#v-iterer-avec-des-preuves)
 
 ## I. Ce qu'on vérifie avant d'ouvrir l'outil
 
@@ -72,7 +74,55 @@ Ce support ne dit **rien** de ce que devient ce que vous écrivez dans un géné
 
 Vous savez sur quoi vous vous appuyez. Passons à la demande.
 
-## II. Ce qu'on lui donne
+## II. La charte graphique
+
+Vous allez demander un écran à une machine qui n'a jamais vu votre marque. Ce qu'elle ne sait pas, elle l'invente - sauf si vous le lui donnez par écrit. Encore faut-il savoir ce qu'on donne : une charte graphique n'est ni un logo posé sur une page de garde, ni un design system.
+
+### A. Ce qu'elle fixe
+
+Une charte graphique est un **document de référence** : il fixe l'identité visuelle d'une marque et les règles d'emploi de ses éléments. On y trouve, dans un ordre qui varie peu :
+
+| Ce que la charte fixe | Ce qu'on y lit concrètement |
+|---|---|
+| Le logo, ses versions, sa zone de protection | la version horizontale, la version seule, ce qu'on ne colle jamais dessus |
+| Les couleurs, leurs codes et leurs rôles | hexadécimal, RVB, CMJN, et laquelle porte une action |
+| Les typographies et la hiérarchie | une famille pour les titres, une pour le texte, les tailles relatives |
+| Les éléments graphiques | formes, icônes, illustrations, style de photo, ce qui est proscrit |
+| La grille et les espacements | marges, nombre de colonnes, pas d'espacement |
+| Le ton | ce qu'on écrit, et ce qu'on n'écrit pas |
+
+Trois objets voisins se confondent en entretien, et ne se remplacent pas :
+
+- l'**identité visuelle** est la matière : le logo, les couleurs, les typographies ;
+- la **charte graphique** est la règle qui encadre cette matière : où, comment, avec quoi, et ce qui est interdit ;
+- le **design system** est l'outillage d'un produit : des composants (bouton, champ, carte) et les valeurs qui les font tenir ensemble.
+
+### B. Ce qu'elle ne dit pas
+
+Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre choses qui décident pourtant de l'usage :
+
+- **les états** : ce qui s'affiche quand la liste est vide, quand ça charge, quand ça échoue ;
+- **l'accessibilité** : un contraste se mesure, une cible se mesure, et une charte contient très souvent des couples qui échouent ;
+- **les composants** de l'écran : un bouton n'y existe que comme couleur et typographie, jamais comme comportement ;
+- **les données** : ce que l'écran montre quand le prix manque, quand le stock est nul, quand le nom est trop long.
+
+C'est là que se sépare une page élégante d'une page utilisable, et c'est l'objet du reste de ce chapitre.
+
+### C. Ce que la machine peut en recevoir
+
+On ne colle pas une charte dans un générateur : c'est un PDF avec un logo en courbes, des références Pantone et des phrases comme « à utiliser avec sobriété ». Ce qui se transmet, ce sont des **valeurs** :
+
+1. les couleurs, en hexadécimal, chacune avec son rôle - texte, fond, action, alerte ;
+2. une échelle d'espacement unique, en pixels ;
+3. une échelle typographique : trois tailles suffisent pour un écran ;
+4. la liste des composants autorisés ;
+5. la liste des interdits, qui est la plus utile des cinq.
+
+Ces cinq listes tiennent dans un fichier versionné à côté de la spec : c'est `DESIGN.md`, et c'est la section suivante.
+
+**Atelier court** (10 min, individuel). Ouvrez une page que vous connaissez par cœur : la vôtre, celle d'une boutique, celle du centre. Relevez trois valeurs qu'elle utilise - deux couleurs et un espacement, ou une couleur et deux tailles - puis deux règles qu'elle semble suivre et deux qu'elle enfreint. Écrivez le tout en cinq lignes qu'une machine pourrait obéir, sans un seul adjectif.
+
+## III. Ce qu'on lui donne
 
 La différence entre « fais-moi une belle page » et une demande ne se mesure pas à la politesse : elle se mesure au **nombre de décisions que vous laissez ouvertes**. Chaque décision que vous n'avez pas prise est prise quand même — vous avez seulement perdu le droit de la discuter.
 
@@ -134,7 +184,7 @@ La troisième ligne n'est pas deux fois plus longue à écrire que la deuxième.
 - **le comportement.** Vous obtenez un écran, avec des liens qui fonctionnent **dans l'outil** ; le jour où ils doivent fonctionner dans du code, c'est le chapitre 05 ;
 - **la largeur réelle.** Le responsive d'une sortie est réglé à l'œil pour la largeur de la capture. On le vérifie à la largeur étroite que votre spec nomme, avec vos données — pas en regardant la capture.
 
-## III. Ce qui en sort
+## IV. Ce qui en sort
 
 Vous avez cliqué. Voici un écran, et une archive. Regardez-les dans cet ordre : la grille, ce qui manque, ce qui brille, ce que le dossier contient.
 
@@ -220,7 +270,7 @@ Deux choses en découlent, et c'est le vrai rendement de ce chapitre :
 - un écran généré n'est jamais « trop peu » : il est **trop** de ce que vous n'avez pas demandé, et **trop peu** de ce à quoi vous n'avez pas pensé ;
 - la liste de ce qu'il invente est une **liste de trous dans votre spec**. Vous l'écrivez maintenant, à chaud, tant que vous savez ce que vous aviez demandé — les deux chapitres qui suivent la consommeront.
 
-## IV. Itérer avec des preuves
+## V. Itérer avec des preuves
 
 Une relance n'est pas une seconde chance offerte à la machine : c'est un correctif que vous pilotez. La différence tient en une règle — **une relance, une chose à vérifier.**
 

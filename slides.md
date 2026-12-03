@@ -752,9 +752,10 @@ est sorti.
 <h2>Sommaire</h2>
 
 - I. Ce qu'on vérifie avant d'ouvrir l'outil
-- II. Ce qu'on lui donne
-- III. Ce qui en sort
-- IV. Itérer avec des preuves
+- II. La charte graphique
+- III. Ce qu'on lui donne
+- IV. Ce qui en sort
+- V. Itérer avec des preuves
 
 ---
 
@@ -787,10 +788,74 @@ est sorti.
 **Une barrière payante se remplace, elle ne se contourne pas** : ni achat, ni second compte.
 
 ---
+<!-- _class: section -->
+
+# II. La charte graphique
+
+---
+
+## A. Ce qu'elle fixe
+
+Un **document de référence** : l'identité visuelle d'une marque, et les règles d'emploi de ses éléments.
+
+| Ce qu'elle fixe | Ce qu'on y lit concrètement |
+|---|---|
+| Le logo, ses versions, sa zone de protection | la version horizontale, la version seule, ce qu'on ne colle jamais dessus |
+| Les couleurs, leurs codes et leurs rôles | hexadécimal, RVB, CMJN, et laquelle porte une action |
+| Les typographies et la hiérarchie | une famille pour les titres, une pour le texte, les tailles relatives |
+| Les éléments graphiques | formes, icônes, illustrations, style de photo, ce qui est proscrit |
+| La grille et les espacements | marges, nombre de colonnes, pas d'espacement |
+| Le ton | ce qu'on écrit, et ce qu'on n'écrit pas |
+
+---
+
+## B. Trois objets voisins, trois métiers différents
+
+- L'**identité visuelle** est la matière : le logo, les couleurs, les typographies.
+- La **charte graphique** est la règle qui encadre cette matière : où, comment, avec quoi, et ce qui est interdit.
+- Le **design system** est l'outillage d'un produit : des composants (bouton, champ, carte) et les valeurs qui les font tenir ensemble.
+
+---
+
+## C. Ce qu'elle ne dit pas
+
+Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre choses qui décident de l'usage :
+
+- **les états** : ce qui s'affiche quand la liste est vide, quand ça charge, quand ça échoue ;
+- **l'accessibilité** : un contraste se mesure, une cible se mesure, et une charte contient souvent des couples qui échouent ;
+- **les composants** : un bouton n'y existe que comme couleur et typographie, jamais comme comportement ;
+- **les données** : ce que l'écran montre quand le prix manque, quand le stock est nul, quand le nom est trop long.
+
+---
+
+## D. Ce que la machine peut en recevoir
+
+On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, des Pantone, des « à utiliser avec sobriété ». Ce qui se transmet, ce sont des **valeurs** :
+
+1. les couleurs, en hexadécimal, chacune avec son rôle : texte, fond, action, alerte ;
+2. une échelle d'espacement unique, en pixels ;
+3. une échelle typographique : trois tailles suffisent pour un écran ;
+4. la liste des composants autorisés ;
+5. la liste des interdits, la plus utile des cinq.
+
+---
+
+<!-- _class: exercise -->
+
+## Atelier court - la charte, en cinq lignes (10 min, individuel)
+
+Ouvrez une page que vous connaissez par cœur : la vôtre, celle d'une boutique, celle du centre.
+
+- Relevez **trois valeurs** qu'elle utilise : deux couleurs et un espacement, ou une couleur et deux tailles.
+- Relevez **deux règles** qu'elle semble suivre, et **deux** qu'elle enfreint.
+- Écrivez le tout en **cinq lignes qu'une machine pourrait obéir**, sans un seul adjectif.
+
+---
+
 
 <!-- _class: section -->
 
-# II. Ce qu'on lui donne
+# III. Ce qu'on lui donne
 
 ---
 
@@ -855,7 +920,7 @@ La troisième n'est pas plus longue à écrire : elle rend chaque élément **a
 
 <!-- _class: section -->
 
-# III. Ce qui en sort
+# IV. Ce qui en sort
 
 ---
 
@@ -957,7 +1022,7 @@ Chaque élément inventé désigne **un trou de votre spec** : pas une faute, u
 
 <!-- _class: section -->
 
-# IV. Itérer avec des preuves
+# V. Itérer avec des preuves
 
 ---
 

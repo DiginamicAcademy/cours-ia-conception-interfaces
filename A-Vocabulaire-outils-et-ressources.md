@@ -80,6 +80,7 @@ pour briller dans un compte rendu.
 - **Enchaînement** — le mot du référentiel pour relier les écrans. Ce n'est pas un réglage d'outil, c'est une décision, et elle engage l'accessibilité.
 - **Handoff** — la transmission à l'équipe de développement. Le mot dit « passer par-dessus » : c'est le contresens à éviter, on ne balance pas une archive.
 - **Synchro** — la pratique continue qui remplace l'envoi unique : un lien ouvert dans les deux sens, que l'on entretient.
+- **Charte graphique** - le document qui fixe l'identité visuelle d'une marque et les règles d'emploi de ses éléments : logo et ses versions, couleurs et leurs rôles, typographies, éléments graphiques, grille, ton. Ce n'est ni l'identité elle-même, qui est la matière, ni un design system, qui est l'outillage des composants : c'est la règle.
 - **Design system** — les règles de style du produit : valeurs, composants, interdits. Sans lui, la machine invente une charte par écran.
 - **`DESIGN.md`** — le design system réduit à un fichier de règles dures, relu avant chaque demande. La dette immédiate est l'écart entre ce qu'il dit et ce que le CSS contient.
 - **État (d'un écran)** — une façon dont l'écran se présente : vide, chargement, erreur, cas limites, plus le contenu normal. Une maquette n'en montre jamais qu'un.
