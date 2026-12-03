@@ -10,7 +10,7 @@
 | **Durée** | 2 jours, soit 14 heures |
 | **Modalité** | Présentiel, conduit par un formateur ; ateliers individuels, atelier de synthèse en binôme |
 | **Évaluation** | Un QCM de 15 items en fin de second jour — la seule note du cours |
-| **Version du cours décrite** | v1.19 |
+| **Version du cours décrite** | v1.20 |
 
 ## 2. Public visé
 
@@ -25,7 +25,7 @@ faire contrôler par la machine, itérer avec des preuves, transmettre en code.
 ## 3. Prérequis
 
 - **Un compte Google personnel**, ouvert et vérifié la veille. Le centre n'en fournit pas, et
-  l'outil de maquettage refuse les adresses qui ne sont pas sur `gmail.com` : un compte
+  l'outil de maquettage peut refuser les adresses qui ne sont pas sur `gmail.com` : un compte
   professionnel rattaché à l'espace d'une entreprise peut ne pas charger l'application.
 - **Un poste avec Chrome, à jour.** Rien à installer en salle : les ateliers s'ouvrent par un
   double-clic. Le kit de capteurs du chapitre 06 est distribué déjà installé ; sa voie en ligne de
@@ -232,7 +232,7 @@ conviennent avec l'organisme qui programme la session.
 
 ## 11. Mise à jour
 
-Ce syllabus décrit la **version v1.19** du cours *Concevoir des interfaces avec l'IA : du besoin au
+Ce syllabus décrit la **version v1.20** du cours *Concevoir des interfaces avec l'IA : du besoin au
 prototype*, et suit ses versions publiées : il est régénéré à chacune d'elles, à partir de la
 déclaration du cours (`config.yaml`), du contenu du dépôt public et des compétences retenues au
 référentiel RNCP37873.
