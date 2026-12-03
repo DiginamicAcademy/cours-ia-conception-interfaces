@@ -650,9 +650,28 @@ Le mot est le même ; trois personnes l'ont reçu, trois écrans sont sortis.
 
 Un rendu ne montre **qu'un seul état, en général**. Les quatre entrent ici, ou n'existeront jamais.
 
+**Les largeurs qu'on nomme** : téléphone 375 px, tablette 768 px, ordinateur 1280 px, grand écran 1920 px. Ce sont des largeurs de travail, pas des appareils : un écran étroit se comporte comme n'importe quel autre écran étroit.
+
 ---
 
-## C. Une définition de fini qui n'est pas une opinion
+## C. Le responsive, ce sont des colonnes qui changent de nombre
+
+| Format | Largeur | Ce qui tient sur une ligne |
+| --- | --- | --- |
+| **Téléphone** | jusqu'à 575 px | une carte |
+| **Tablette** | 576 à 991 px | deux cartes |
+| **Ordinateur** | 992 px et plus | trois cartes |
+
+```html
+<div class="col-12 col-md-6 col-lg-4">une carte</div>
+```
+
+- La grille de composition compte 4 colonnes sur téléphone, 8 sur tablette, 12 sur ordinateur ; celle de Bootstrap en garde **12 partout** : seul change le nombre qu'un bloc en occupe.
+- Un seul HTML, une seule feuille, aucune page dupliquée : c'est cela, le responsive.
+
+---
+
+## D. Une définition de fini qui n'est pas une opinion
 
 ```bash
 # le rendu passe le validateur HTML
