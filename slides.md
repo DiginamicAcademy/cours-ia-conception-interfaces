@@ -1209,12 +1209,12 @@ Un fichier, à côté de la spec — une ligne par chose que vous voulez voir ch
 
 ---
 
-## C. Trois règles d'écriture, trois relances
+## C. Trois règles d'écriture, une relance à la fois
 
 - **Une ligne, une chose** : deux choses, et un échec ne se lit plus.
 - **Ce que vous ne pouvez pas regarder n'est pas une ligne** : « plus clair » ne se remplit pas.
 - **On vérifie le rendu, pas la réponse** : la machine annonce ce qu'elle n'a pas fait.
-- **Trois, pas dix** : au-delà on explore, et une exploration sans fiche ne laisse rien.
+- **Une, et consignée** : l'atelier en joue une seule, celle qui vise la ligne la plus mal tenue. Au-delà de trois, on explore, et une exploration sans fiche ne laisse rien.
 
 ---
 
@@ -1240,12 +1240,12 @@ Ce qui décide n'est pas ce que la machine écrit sur ce qu'elle a fait, c'est l
 
 ## F. Une capture prouve, ou elle décore
 
-- **Quelle affirmation** : « après la relance 2, la ligne sans prix n'affiche aucun prix ».
+- **Quelle affirmation** : « après la relance 1, la ligne sans prix n'affiche aucun prix ».
 - **Quel état** elle montre : l'écran plein ne dit rien de l'écran vide.
 - **À quelle date, avec quel outil** : le nom du fichier répond à cette question.
 
 ```text
-AAAAMMJJ-HHMM-relance-02-largeur-etroite.png   prouve
+AAAAMMJJ-HHMM-relance-01-largeur-etroite.png   prouve
 Capture 2026-11-23 114722.png                  décore
 ```
 
@@ -1255,21 +1255,50 @@ Capture 2026-11-23 114722.png                  décore
 
 <!-- _class: exercise -->
 
-## EX-03 - Générer, confronter, relancer trois fois (25 min, individuel, débrief 5 min)
+## EX-03 - Écrire la charte, puis la faire tenir (25 min, individuel, débrief 5 min)
 
-Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout : jamais « refais-moi ça mieux ».
+Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran** ; la charte dit **comment c'est fait**. Personne ne l'a encore écrite.
 
-- **3 min — ce qu'on donne** : spec collée, `DESIGN.md` **entier** (les cinq listes), contraintes § V ; état du compte noté.
-- **4 min — la première sortie** : générez ; capture nommée et datée, « première sortie, écran plein ».
-- **6 min — la confrontation** : les huit contraintes une par une, un verdict ; deux premiers axes de la grille.
-- **7 min — les trois relances, mot pour mot** : quatre morceaux chacune - verbe, objet nommé, périmètre figé, observable ; fiche remplie au fil de l'eau.
-- **5 min — débrief** avec le voisin d'à côté, puis la trace.
+- **10 min - la charte, en cinq listes** : relever trois valeurs sur une page connue, puis trancher les siennes ; le fichier est `specs/DESIGN.md`.
+- **6 min - la demande d'EX-02, charte comprise** : les trois blocs tels quels, la charte entière, une phrase ; génération dans Stitch.
+- **5 min - la confrontation** : une ligne par décision, trois verdicts - tenu, approché, ignoré.
+- **4 min - une relance**, sur la ligne la plus mal tenue.
+- **5 min - débrief** avec le voisin d'à côté, puis la trace.
 
 ---
 
 <!-- _class: exercise -->
 
-## EX-03 - Une demande exécutable, en quatre morceaux
+## EX-03 - Une charte, c'est cinq listes de valeurs
+
+- **Couleurs**, en hexadécimal, chacune avec son rôle : texte, fond, action, alerte.
+- **Espacements** : une seule échelle, en pixels - 4, 8, 16, 24 - et aucune valeur hors de l'échelle.
+- **Typographie** : une famille, et trois tailles suffisent pour un écran.
+- **Composants autorisés** : la liste fermée de ce qui a le droit d'exister.
+- **Interdits** : la plus utile des cinq - note, promotion, photo, stock, avis, tout ce qui suppose un compte.
+- **Aucun adjectif** : « sobre » ne s'exécute pas ; `#1f7a3d` et `16 px`, si.
+
+---
+
+<!-- _class: exercise -->
+
+## EX-03 - Ce qu'on colle, et dans quel ordre
+
+```text
+1. la demande d'EX-02, en trois blocs   chapitre 02, telle quelle
+2. votre charte, entière                specs/DESIGN.md
+3. une seule phrase
+```
+
+- La phrase : « Génère l'écran décrit par ces blocs. Applique la charte à la lettre : couleurs, tailles, espacements, composants autorisés, rien d'autre. »
+- On ne réécrit pas la demande d'EX-02 pour l'occasion : c'est la comparaison qui vaut.
+- La charte se colle **entière** : la trier, c'est laisser la machine choisir ce qu'elle garde.
+
+---
+
+<!-- _class: exercise -->
+
+## EX-03 - Une relance exécutable, en quatre morceaux
 
 - **Le verbe** : retire, remplace, affiche, ajoute. Un seul, à l'impératif.
 - **L'objet nommé** : « la carte produit », pas « le bloc du haut ». Ce qui n'a pas de nom ne se corrige pas.
@@ -1282,27 +1311,24 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 
 <!-- _class: exercise -->
 
-## EX-03 - Les trois relances, mot pour mot
+## EX-03 - La relance, mot pour mot
 
-- **1. Retirer** : « Retire les étoiles de note des cartes produit ; la fiche de contraintes l'interdit. Ne change rien d'autre. Ensuite je vérifie que la grille n'a pas bougé. »
-- **2. Un état** : « Quand le champ de recherche est vide, affiche `Aucun produit ne correspond` à la place de la liste. Ne change rien d'autre. Ensuite je vérifie que la liste a disparu. »
-- **3. Les données** : « Remplace les données de la carte produit par celles de la fiche. Garde la mise en page. Ensuite je vérifie que chaque ligne affiche la bonne valeur. »
-- **Variante, largeur étroite** : « À 375 px de large, les trois cartes passent l'une sous l'autre. Ne touche à rien d'autre. »
+- **Sur une couleur** : « Remplace la couleur du bouton d'ajout par `#1f7a3d`, celle que la charte réserve à l'action. Ne change rien d'autre. Ensuite je vérifie le fond du bouton à la pipette. »
+- **Sur un espacement** : « Ramène à 16 px l'espace entre deux cartes produit ; la charte n'autorise que 4, 8, 16 et 24. Ne change rien d'autre. Ensuite je vérifie la valeur au navigateur. »
+- **Sur un interdit** : « Retire les étoiles de note des cartes produit ; la charte et la fiche les interdisent. Ne change rien d'autre. Ensuite je vérifie qu'elles ont disparu. »
+- **Une seule se joue** : celle de la ligne la plus mal tenue. Pas trois, pas dix - une chose à la fois, consignée.
 
 ---
 
 <!-- _class: exercise -->
 
-## EX-03 — Repli, rendu, dossier
+## EX-03 - Repli, rendu, dossier
 
-**Poste bloqué à l'étape 1 ?** Trois écrans d'un même panier vous attendent dans `assets/ateliers/pack-ecrans/` : vous partez de la
-première sortie déjà là, vous jouez la confrontation, vous écrivez vos trois relances, et le troisième
-écran vous montre ce que deux passes ont vraiment changé. Vous prenez sinon la sortie du voisin d'à côté
-et vous faites tout le reste avec lui.
+**Poste bloqué à l'étape 2 ?** Les trois écrans de `assets/ateliers/pack-ecrans/` remplacent la génération : vous confrontez le premier à votre charte, vous y jouez votre relance, et le troisième montre ce que deux passes changent. Vous prenez sinon la sortie du voisin d'à côté, et vous faites tout le reste dessus.
 
-**Rendu en fin d'atelier :** la fiche et ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
+**Rendu en fin d'atelier :** `specs/DESIGN.md`, la demande telle qu'envoyée, la capture datée, le tableau de confrontation, la grille en quatre axes, la relance, la ligne « reste à redemander ».
 
-*Dossier de l'atelier : la spec du chapitre 02, la fiche Panier Local et ses huit contraintes (§ V).*
+*Dossier de l'atelier : la spec du chapitre 02, la fiche Panier Local (§ V), le dépôt.*
 
 ---
 
@@ -1312,19 +1338,22 @@ et vous faites tout le reste avec lui.
 
 **Éléments attendus**
 
-- Une première sortie **pleine** : un élément que la fiche interdit, un total sans unités.
-- Une ligne par chose à changer, **un verdict** par ligne — sinon elle n'est pas vérifiée.
-- Trois relances distinctes, périmètre figé ; « reste à redemander » nomme les quatre états.
+- Une charte de **cinq listes**, sans un adjectif : chaque ligne porte une valeur qui se mesure.
+- La demande envoyée = les trois blocs d'EX-02, la charte entière, la phrase ; rien n'est réécrit pour l'occasion.
+- Une ligne de confrontation par décision, un verdict parmi trois ; un « approché » est chiffré.
+- Une relance en quatre morceaux, visant une décision de la charte.
+- Les deux derniers axes de la grille **restent vides** : ils remplissent « reste à redemander ».
 
 **Erreurs fréquentes**
 
-- Retoucher la spec au vol : on ne sait plus qui a bougé.
-- Une relance à trois demandes : on ignore laquelle a pris.
-- Croire l'annonce plutôt que remplir *Obtenu* ; ou embellir les dernières minutes.
+- Une charte d'intentions : la machine la remplit avec ses valeurs, et vous ne pouvez plus rien lui reprocher.
+- Recopier les valeurs de l'exemple du chapitre au lieu de trancher les siennes.
+- Confronter le design à la spec : c'est déjà vérifié au chapitre 02.
+- Un verdict « à peu près », ou la charte retouchée en cours de route.
 
-**Donner des objets, compter ce qui manque, relancer une chose à la fois, consigner ce qui a bougé.**
+**Une charte en valeurs rend chaque couleur, chaque taille et chaque espacement accusables : ce qui n'y est pas a été décidé par la machine.**
 
-<!-- 28 diapositives · ~15 min de projection (jour 1 : cours 30 min, reprise outillée 30 min, EX-03 joué 45 min à 13 h 30) · exercices projetés : EX-03 (énoncé + correction sur la diapositive suivante) -->
+<!-- 30 diapositives · ~15 min de projection (jour 1 : cours 30 min, reprise outillée 30 min, EX-03 joué 40 min à 13 h 30) · exercices projetés : EX-03 (énoncé + 3 diapos de méthode + repli + correction) -->
 ---
 
 

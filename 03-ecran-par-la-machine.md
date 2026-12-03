@@ -180,7 +180,7 @@ On ne colle pas une charte dans un générateur : c'est un PDF avec un logo en c
 
 Ces cinq listes tiennent dans un fichier versionné à côté de la spec : c'est `DESIGN.md`, et c'est la section suivante.
 
-**Atelier court** (10 min, individuel). Vous écrivez ici le `DESIGN.md` de *Panier Local*. Deux temps, dans cet ordre. **Relever, 5 min** : ouvrez une page que vous connaissez par cœur - la vôtre, celle d'une boutique, celle du centre - et relevez trois valeurs qu'elle utilise (deux couleurs et un espacement, par exemple), puis deux règles qu'elle semble suivre et deux qu'elle enfreint. C'est l'exercice du regard, et on le fait sur une page familière pour ne pas mélanger deux gestes. **Choisir, 5 min** : pour *Panier Local*, les cinq listes de la section C, en valeurs qu'une machine pourrait obéir, sans un seul adjectif. Quand la fiche *Panier Local*, § V, donne déjà une valeur, elle fait foi ; quand elle n'en donne pas, vous tranchez - une valeur choisie vaut mieux qu'une valeur juste que personne n'a posée. Le fichier se range sous `specs/DESIGN.md`. : la vôtre, celle d'une boutique, celle du centre. Relevez trois valeurs qu'elle utilise - deux couleurs et un espacement, ou une couleur et deux tailles - puis deux règles qu'elle semble suivre et deux qu'elle enfreint. Écrivez le tout en cinq lignes qu'une machine pourrait obéir, sans un seul adjectif.
+**Cette charte, vous l'écrirez vous-même à l'atelier de fin de chapitre** : c'est EX-03, dix minutes pour les cinq listes en valeurs, rangées dans `specs/DESIGN.md` (§ III.B). Ce que vous y mettrez, aucune machine ne peut le décider à votre place.
 
 ## III. Ce qu'on lui donne
 
@@ -345,7 +345,7 @@ Une relance du type « refais-moi ça mieux » renvoie un écran neuf : vous 
 
 Le quatrième point est celui que l'on saute, et c'est le seul qui distingue une relance d'une envie. Notez la nuance avec le chapitre 04 : là-bas, la relance se construit à partir d'un rapport d'audit. Ici, **aucun capteur n'est encore branché** — la relance sort de votre fiche de contrôle, et elle se vérifie contre la spec et contre la fiche, pas contre un numéro de critère.
 
-Pourquoi trois relances à l'atelier, et pas dix ? Parce qu'une relance ne compte que si elle est **consignée**. Au-delà de trois, on ne pilote plus, on explore — et une exploration sans fiche ne laisse rien à montrer. Trois relances dont vous pouvez dire ce qu'elles ont changé valent mieux que dix dont il ne reste que le souvenir vague d'« à un moment, ça a marché ».
+Pourquoi **une seule** relance à l'atelier, et pas dix ? Parce qu'une relance ne compte que si elle est **consignée**. L'atelier en joue une, celle qui vise la ligne la plus mal tenue de la charte ; le chapitre 04 en fera jouer d'autres, bâties sur un rapport d'audit. Au-delà de trois, on ne pilote plus, on explore - et une exploration sans fiche ne laisse rien à montrer.
 
 ### B. La fiche de contrôle
 
@@ -371,55 +371,52 @@ Une capture n'est pas une preuve parce qu'elle montre quelque chose. Elle en est
 
 - **quelle affirmation porte-t-elle ?** « après la relance 2, la ligne sans prix n'affiche aucun prix » est une affirmation ; « voilà le résultat » n'en est pas une ;
 - **quel état montre-t-elle ?** une capture de l'écran plein ne dit rien de l'écran vide, et personne ne le saura après coup ;
-- **à quelle date, avec quel outil ?** un fichier nommé `AAAAMMJJ-HHMM-relance-02-largeur-etroite.png` répond à la question ; `Capture 2026-11-23 114722.png` n'y répond pas.
+- **à quelle date, avec quel outil ?** un fichier nommé `AAAAMMJJ-HHMM-relance-01-largeur-etroite.png` répond à la question ; `Capture 2026-11-23 114722.png` n'y répond pas.
 
 Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : une capture collée dans une messagerie n'est pas une trace (chapitre 06, IV). Le geste tient en une ligne : **une capture ne prouve que ce qu'elle nomme.**
 
-### EX-03 - Générer, confronter, relancer trois fois (25 min, individuel, débrief 5 min)
+### EX-03 - Écrire la charte, puis la faire tenir (25 min, individuel, débrief 5 min)
 
-**Contexte.** Vous avez votre spec, écrite au chapitre 02, et votre compte, vérifié la veille. On ne produit **qu'un seul écran** : celui de la fiche *Panier Local* — la recherche, ses résultats, le panier. La consigne qui règle tout le reste : **jamais « refais-moi ça mieux »**.
+**Contexte.** Votre spec est au dépôt depuis le chapitre 02 : elle dit **ce qui est à l'écran**. Il lui manque **comment c'est fait**. C'est la charte, et personne ne l'a encore écrite pour *Panier Local*. Vous l'écrivez ici, en valeurs, puis vous la donnez à un outil de maquettage avec la demande d'EX-02, et vous regardez ce qui tient.
 
 **Déroulé (25 min).**
 
-1. **3 min — ce qu'on donne, dans cet ordre.** Trois blocs, collés à la suite et séparés par une ligne de trois tirets, sans aucun commentaire : la spec du chapitre 02 telle quelle ; votre `DESIGN.md` entier, les cinq listes et les interdits compris ; les contraintes de la fiche *Panier Local*, section V. Puis une seule phrase : « Génère l'écran décrit par ces trois blocs. N'ajoute rien qui ne soit pas décrit. » Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous partez des trois écrans de `assets/ateliers/pack-ecrans/`, ou vous prenez la sortie du voisin d'à côté**, et vous faites tout le reste avec lui : relecture, fiche, relances - qu'il jouera sur son compte.
-2. **4 min — la première sortie.** Générez, ouvrez le rendu. Avant de juger quoi que ce soit, nommez et datez la capture : `AAAAMMJJ-HHMM-relance-00-premiere-sortie.png`. Elle porte l'affirmation « première sortie, écran plein, largeur par défaut ».
-3. **6 min — la confrontation, ligne par ligne.** Les huit contraintes de la fiche, section V, une par une, avec un verdict pris dans cette liste et dans aucune autre : **présent**, **absent**, **absent de la spec**. « Présent » se juge sur le rendu, pas sur la réponse de la machine. « Absent de la spec » veut dire que la fiche l'avait oublié : c'est un constat sur votre travail, pas une excuse pour l'outil. Vous remplissez les deux premiers axes de la grille, composants et données ; les deux autres restent vides, c'est le chapitre suivant.
-4. **7 min — les trois relances, mot pour mot.** La forme est imposée, le contenu est à vous. Chacune vise **une** chose et s'écrit en quatre morceaux : **le verbe** (retire, remplace, affiche, ajoute), **l'objet nommé** (« la carte produit », pas « le bloc du haut »), **le périmètre figé** (« ne change rien d'autre : ni la mise en page, ni les couleurs, ni l'ordre des blocs »), **l'observable** (« ensuite je vérifie que... », une chose qu'on regarde sans interpréter).
+1. **10 min - la charte, en cinq listes.** Deux temps. **Relever, 4 min** : ouvrez une page que vous connaissez par cœur - la vôtre, celle d'une boutique, celle du centre - et relevez trois valeurs qu'elle utilise (deux couleurs, un espacement) et deux règles qu'elle enfreint. C'est l'exercice du regard, et on le fait sur une page familière pour ne pas mélanger deux gestes. **Choisir, 6 min** : les cinq listes du § II.G, pour *Panier Local*, en valeurs qu'une machine peut obéir. Quand la fiche *Panier Local*, § V, donne déjà une valeur, elle fait foi ; quand elle n'en donne pas, vous tranchez - une valeur choisie vaut mieux qu'une valeur juste que personne n'a posée. Le fichier se range sous `specs/DESIGN.md`, et c'est la charte en version écrite.
 
-   - **Relance 1, retirer.** « Retire {l'élément} de {l'endroit}. La fiche de contraintes l'interdit. Ne change rien d'autre. Ensuite je vérifie qu'il a disparu et que la mise en page n'a pas bougé. » Exemple : « Retire les étoiles de note des cartes produit. La fiche de contraintes l'interdit. Ne change rien d'autre. Ensuite je vérifie qu'elles ont disparu et que la grille des cartes n'a pas bougé. »
-   - **Relance 2, un comportement ou un état.** « Sur {la zone}, quand {l'action}, affiche {le comportement attendu}. Ne change rien d'autre. Ensuite je vérifie {l'observable}. » Exemple : « Sur la zone des résultats, quand le champ de recherche est vide, affiche le texte `Aucun produit ne correspond`. Ne change rien d'autre. Ensuite je vérifie que ce texte remplace la liste et que la mise en page ne bouge pas. »
-   - **Relance 3, les données de la fiche ou la largeur étroite.** Un seul des deux modèles s'emploie : « Remplace les données de {la zone} par celles de la fiche : {les recopier}. Garde la mise en page. Ensuite je vérifie que chaque ligne affiche {quoi}. » ou « À 375 px de large, {la zone} doit {le comportement attendu}. Ne touche à rien d'autre. Ensuite je vérifie {l'observable}. »
+2. **6 min - la demande d'EX-02, charte comprise.** Vous ne réécrivez pas la demande : vous reprenez celle d'EX-02, les **trois blocs** tels quels, et vous collez la charte **entière** à la suite. Puis une seule phrase : « Génère l'écran décrit par ces blocs. Applique la charte à la lettre : couleurs, tailles, espacements, composants autorisés, rien d'autre. » Vous notez l'état de votre compte avant de cliquer, et vous lancez la génération dans Stitch. **Si votre poste n'ouvre pas l'outil**, vous partez des trois écrans de `assets/ateliers/pack-ecrans/`, ou de la sortie du voisin d'à côté, et vous faites tout le reste dessus.
 
-   **Trois phrases qui ne sont pas des demandes**, et qui ont occupé la place d'une relance pour tout le monde un jour : « refais plus aéré », « mets le prix en rouge et change la police et enlève les étoiles », « c'est mieux ? ». La première ne nomme rien, la deuxième demande trois choses, la troisième ne demande rien. Réécrites : « Ajoute 16 px entre deux cartes produit. Ne change rien d'autre. Ensuite je vérifie l'espace. » ; trois relances séparées ; et le verdict pris sur le rendu, pas sur la réponse.
+3. **5 min - la confrontation, ligne par ligne.** Ce n'est plus la fiche que l'on confronte, c'est **votre charte** : une ligne par décision écrite, et un verdict pris dans cette liste et dans aucune autre - **tenu**, **approché**, **ignoré**. « Approché » veut dire une valeur voisine, et il se chiffre : 15 px au lieu de 16, un vert presque le vôtre. Ce qui se mesure se mesure : la couleur à la pipette, la taille en pixels, l'espacement à la règle du navigateur. Nommez et datez la capture : `AAAAMMJJ-HHMM-charte-premiere-sortie.png`. Puis la grille du § IV.A, en quatre axes : vous la remplissez, et **les deux derniers - états, accès - restent vides**, parce que ni la spec ni la charte ne les portent. Ce n'est pas un oubli de la grille : c'est ce qui remplira la ligne « reste à redemander ».
 
-   Vous remplissez la fiche de contrôle au fil de l'eau. Si le temps manque avant la troisième, vous la rendez **écrite**, avec ce que vous en attendiez et la mention « non jouée » : une relance écrite et non jouée est une trace, une relance jouée sans être consignée n'est rien.
-5. **5 min — débrief** avec le voisin d'à côté, puis la trace : fiche de contrôle remplie, les trois relances telles qu'écrites, la capture de la troisième sortie, et **une ligne sur ce qui reste à redemander**. Cette dernière ligne nourrit le chapitre 04 : ce n'est pas un aveu d'échec.
+4. **4 min - une relance, sur la ligne la plus mal tenue.** Une seule, et elle porte sur une décision de la charte, pas sur un goût. Elle s'écrit en quatre morceaux, comme au § V.A : le verbe, l'objet nommé, le périmètre figé, l'observable. Vous la jouez, et vous remplissez la colonne *Obtenu*.
 
-**Livrables, rendus en fin d'atelier :** votre `DESIGN.md` avec ses cinq listes, la fiche de contrôle avec ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
+5. **5 min - débrief** avec le voisin d'à côté, puis la trace.
 
-**Contraintes.** On ne régénère pas l'écran entier « pour voir ce que ça donne » : une régénération efface vos repères et vide le compte sans rien prouver. On ne corrige pas le HTML à la main — ce serait s'empêcher de mesurer l'effet de la relance. On ne met rien de réel dans l'outil.
+**Livrables, rendus en fin d'atelier :** `specs/DESIGN.md` avec ses cinq listes, la demande telle qu'elle a été envoyée (les blocs d'EX-02, la charte, la phrase), la capture datée, le tableau de confrontation avec ses verdicts, la grille en quatre axes dont les deux derniers restent vides, la relance, et **une ligne « reste à redemander »** : ce que l'écran attend que ni la spec ni la charte ne disent.
+
+**Contraintes.** On ne retouche pas la charte après avoir vu le design : chaque retouche détruit la comparaison, et vous ne savez plus si l'écart vient de la machine ou de vous. On ne corrige pas l'export à la main. On ne joue qu'une relance : c'est le temps qui le décide, et surtout la leçon - une chose à la fois, consignée. On ne met rien de réel dans l'outil.
 
 <details>
 <summary>Voir la correction</summary>
 
 **Éléments attendus.**
 
-- La première sortie est **pleine** : elle montre des produits, avec au moins un élément que la fiche interdit (note, photo, stock, promotion, compte), et un total dont on ne peut pas dire quelles unités s'y additionnent.
-- La fiche de contrôle contient une ligne par chose à faire changer, et chacune porte un verdict. Une ligne sans verdict est une ligne non vérifiée.
-- Chaque relance porte ses **quatre morceaux** : un verbe, un objet nommé, un périmètre figé, un observable. Une relance qui dit « plus aéré » ou « plus propre » n'en est pas une.
-- Les trois relances sont **distinctes et séparées** : la première retire typiquement un élément inventé, la deuxième attaque un comportement ou un état, la troisième porte sur les données de la fiche ou sur la largeur étroite. Chacune dit ce qu'on regarde après.
-- Le périmètre est figé dans les trois relances, et rien n'est corrigé à la main dans le code.
-- La ligne « reste à redemander » nomme typiquement les états — vide, chargement, erreur, cas limites. Ils n'ont été demandés à aucun moment, et c'est voulu.
+- La charte tient en **cinq listes**, et pas un adjectif n'y figure : chaque ligne porte une valeur qui se mesure - des couleurs en hexadécimal avec leur rôle, une échelle d'espacement en pixels, trois tailles de texte, les composants autorisés, les interdits.
+- Les **interdits** reprennent ceux de la fiche *Panier Local*, § V, traduits en lignes qu'une machine peut lire : note, promotion, photo, stock, avis, tout ce qui suppose un compte.
+- La demande envoyée se compose des **trois blocs d'EX-02 non réécrits**, de la charte **entière** et de la phrase. Ce qui manque à cette pile est exactement ce que la machine décidera.
+- Le tableau de confrontation porte **une ligne par décision de la charte**, avec un verdict parmi les trois. Un « approché » sans chiffre est une impression déguisée.
+- La **relance** porte ses quatre morceaux et vise une décision de la charte : une couleur, un espacement, un composant de trop.
+- Les deux derniers axes de la grille sont **vides, et assumés** : les états et les accès ne s'obtiennent pas en mieux demandant. La ligne « reste à redemander » les nomme.
 
 **Erreurs fréquentes.**
 
-- **Retoucher la spec au vol pendant la génération.** Chaque retouche détruit la comparaison : vous ne savez plus si ce qui a bougé vient de vous ou de la machine. La spec ne bouge pas aujourd'hui.
-- **Une relance à trois demandes.** Un seul des trois points passe, la sortie est « à moitié bonne », et l'atelier n'apprend plus rien : on ignore laquelle des trois a marché.
-- **Confondre l'annonce et la vérification.** « C'est corrigé ! » occupe deux lignes ; la colonne *Obtenu* en occupe une, et c'est la seule qui compte.
-- **S'en prendre à l'outil** (« il n'a rien compris »). Un écran ne déroute pas un outil : il révèle ce qu'on lui a montré à apprendre.
-- **Passer les dernières minutes à embellir.** Un élément de plus, joliment placé, sans ligne dans la fiche de contrôle, n'est pas du travail — c'est de la finition, exactement ce que le chapitre 01 a appris à suspecter.
+- **Écrire une charte d'intentions.** « Sobre », « moderne », « chaleureux » : la machine les remplit avec ses propres valeurs, et vous ne pouvez plus rien lui reprocher, faute d'avoir écrit ce que vous vouliez.
+- **Recopier la charte du chapitre.** Les valeurs du § III.B sont un exemple de forme, pas une charte à reprendre : elles ne décident rien de votre écran, et la confrontation devient un exercice de copie.
+- **Confronter le design à la spec.** La spec a déjà été vérifiée au chapitre 02. Ce que cette séance mesure, c'est si une charte écrite tient devant la machine.
+- **Un verdict « à peu près ».** Trois verdicts existent, aucun ne veut dire « j'aurais dit mieux ».
+- **Retoucher la charte en cours de route.** La comparaison meurt à la première retouche.
+- **Remplir les cases états et accès de la grille à la main.** On écrit ce qu'on espère, pas ce qu'on a vu, et la ligne « reste à redemander » perd son objet.
 
-**Ce qu'il faut retenir.** Vous repartez avec une sortie, une grille, trois relances et un reste. La boucle est complète, et elle tient en une ligne : **donner des objets, compter ce qui manque, relancer une chose à la fois, consigner ce qui a bougé.**
+**Ce qu'il faut retenir.** Une charte écrite en **valeurs** rend chaque couleur, chaque taille et chaque espacement accusables : ce qui est dans le fichier a été décidé par vous, ce qui n'y est pas a été décidé par la machine. C'est la même leçon qu'au chapitre 02, appliquée au style au lieu du contenu.
 
 </details>
 
@@ -471,7 +468,7 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 - C. À quelle date elle a été faite, avec quel outil
 - D. Combien de temps l'outil a mis à produire l'écran
 
-**5.** *Question ouverte (2-3 lignes).* Vous avez joué vos trois relances : la troisième n'a rien changé. Que consignez-vous, et qu'est-ce que cela change pour la suite de ces deux jours ?
+**5.** *Question ouverte (2-3 lignes).* Vous avez joué votre relance : elle n'a rien changé. Que consignez-vous, et qu'est-ce que cela change pour la suite de ces deux jours ?
 
 <details>
 <summary>Vérifier ses réponses</summary>
@@ -490,7 +487,7 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 **4. D.** Le temps de mise à jour n'est pas une affirmation : il ne porte sur rien de vérifiable à l'écran.
 **Pourquoi :** une capture est une preuve parce qu'un autre, qui n'était pas devant l'écran, peut la relire — affirmation, état, date et outil. Le reste est du décor.
 
-**5.** Attendu : on consigne les trois relances avec leur colonne *Obtenu*, la mention « joué, sans changement », et l'on reporte ce point dans la ligne « reste à redemander », qui sera reprise au chapitre 04 avec un capteur branché, cette fois.
+**5.** Attendu : on consigne la relance avec sa colonne *Obtenu*, la mention « joué, sans changement », et l'on reporte ce point dans la ligne « reste à redemander », qui sera reprise au chapitre 04 avec un capteur branché, cette fois.
 **Pourquoi :** un échec consigné est une information — sur la demande, ou sur l'outil ; un échec que l'on retape en espérant mieux est une dépense, et elle se paie en quota comme en temps.
 
 </details>
