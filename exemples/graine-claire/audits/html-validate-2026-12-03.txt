@@ -1,9 +1,0 @@
-html-validate 8 (epingle) sur rendus/recherche.html
-Date : 03/12/2026 23:07 - Node v20.19.2, npx html-validate@8
-Commande : npx --yes html-validate@8 rendus/recherche.html
-
-(aucune sortie du capteur)
-code de sortie : 0
-
-Lecture : zero erreur. Le capteur juge la structure, pas le rendu. Le passe manuel
-d'accessibilite et Lighthouse restent dus (voir compte-rendu-modele.md).
