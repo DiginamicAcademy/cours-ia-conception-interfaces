@@ -986,24 +986,7 @@ On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, de
 4. la liste des composants autorisés ;
 5. la liste des interdits, la plus utile des cinq.
 
-
 ---
-
-<!-- _class: exercise -->
-
-## Atelier court - votre `DESIGN.md` (10 min, individuel)
-
-Vous écrivez ici le `DESIGN.md` de *Panier Local*, celui que le chapitre 06 réutilisera.
-
-Ouvrez une page que vous connaissez par cœur : la vôtre, celle d'une boutique, celle du centre.
-
-- **Relever, 5 min** - **trois valeurs** qu'elle utilise : deux couleurs et un espacement, ou une couleur et deux tailles.
-- Relevez **deux règles** qu'elle semble suivre, et **deux** qu'elle enfreint.
-- **Choisir, 5 min** - pour *Panier Local*, les **cinq listes** ci-dessus, en valeurs qu'une machine pourrait obéir, sans un seul adjectif.
-- La fiche § V donne une valeur ? Elle fait foi. Elle n'en donne pas ? **Vous tranchez.** Le fichier se range sous `specs/DESIGN.md`.
-
----
-
 
 <!-- _class: section -->
 
