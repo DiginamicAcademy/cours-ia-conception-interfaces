@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Règles du lieu pour quiconque - humain ou machine - produit ou répare un écran de ce projet. Une page, cinq rubriques. Relue à chaque session.
+Règles du lieu pour quiconque - humain ou machine - produit ou répare un écran de ce projet. Une page, cinq rubriques. Elle se relit à chaque session, et avant chaque demande à l'outil.
 
 ## Commandes
 
@@ -8,7 +8,7 @@ Règles du lieu pour quiconque - humain ou machine - produit ou répare un écra
 - Vérifier la structure : `npx html-validate@8 rendus/*.html` - version épinglée, la dernière exigeant Node 22+ - rendu attendu : zéro erreur
 - Auditer le rendu : Lighthouse, dans Chrome DevTools, sur l'adresse `localhost` (jamais sur un double-clic de fichier)
 
-Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Sans elles, « vérifié » veut dire « relu des yeux ».
+Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Ce qui reste exigible en salle, c'est ce que dit la spec - un rendu identique ouvert en HTTP et en double-clic ; on le vérifie avec le kit d'atelier, pas en supposant que le protocole ne change rien. Sans ces commandes, « vérifié » veut dire « relu des yeux ».
 
 ## Conventions
 
@@ -19,8 +19,8 @@ Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Sa
 ## Arborescence
 
 - `specs/` - la spec, la charte, les données. S'écrit et se commit **avant** tout appel à l'outil ; on n'y touche pas sans décision écrite.
-- `prompts/` - ce qui est réellement envoyé. On remonte à la source et on remonte le fichier, on ne l'invente pas deux fois.
-- `rendus/` - ce qui sort de l'outil, tel quel, puis ce qui se corrige ici.
+- `prompts/` - ce qui est envoyé, remonté des sources. Une version conservée d'un prompt ne prouve pas ce qui a été envoyé : la preuve, c'est la sortie brute de l'outil, gardée à côté avec l'outil et la date.
+- `rendus/` - ce qui sort de l'outil, tel quel, puis ce qui se corrige ici. Chaque fichier porte la date, l'outil et l'adresse du commit qui l'a posé.
 - `controles/` - la fiche de contrôle et les corrections justifiées.
 - `captures/` - à créer à la première génération comparée : une capture datée par génération, avec son verdict écrit.
 
@@ -34,5 +34,7 @@ Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Sa
 ## Définition de « fini »
 
 On a le droit de dire « c'est bon » quand la commande de capteur des Commandes rend zéro **et** que, sur l'écran, chaque valeur de contrôle de `specs/SPEC-recherche.md` se retrouve, que les quatre états s'observent en manipulant la page, que le passage manuel d'accessibilité est fait, et que la liste de ce qui a été inventé hors spec est écrite et complétée.
+
+Ce qui reste rouge s'écrit dans la fiche de contrôle, ça ne se tait pas. Une case non passée n'est pas un échec ; un « c'est bon » qui la cache en est un.
 
 Les chiffres ne se recopient pas ici. Ils sont dans la spec, et la spec tient ses nombres du CSV : deux sources d'un même montant finissent par diverger, et c'est la machine qui arbitre.
