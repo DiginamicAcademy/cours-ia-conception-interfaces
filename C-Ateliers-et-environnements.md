@@ -31,6 +31,15 @@ n'est appelée de l'extérieur. Vous pouvez donc le copier sur une clé, l'envoy
 chez vous, il se comportera pareil. Le seul dossier multi-fichiers est celui de la section IV : son
 objet est justement l'arborescence.
 
+Deux fichiers servent dès la première heure, et ne font pas partie du pack de la section suivante :
+
+- **`ecran-ex01.html`** - l'écran de l'atelier des quatre familles : réserver son créneau de retrait
+  du jeudi. C'est volontairement **un autre écran que celui projeté en ouverture**, avec d'autres
+  informations et d'autres défauts : vous ne pouvez pas recopier ce qui vient d'être dit, il faut
+  regarder. Rien à corriger, rien à régénérer.
+- **`correction-ex01.md`** - sa clé, famille par famille, avec les contrastes mesurés et les défauts
+  secondaires recevables. Elle se lit après l'atelier, jamais avant.
+
 ## II. Les trois écrans à confronter
 
 Trois versions d'un même panier, à ouvrir côte à côte dans trois onglets. Elles ne sont pas là pour

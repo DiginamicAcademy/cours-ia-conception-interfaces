@@ -163,7 +163,7 @@ Le haut et le bas de cette liste se voient sans être designer. Le milieu se lit
 
 ### EX-01 - Quatre défauts, quatre familles (10 min, individuel, débrief en salle)
 
-**On vous donne un écran** : celui projeté à l'ouverture, remis dans un fichier distribué à chacun. Un écran généré, fini, soigné.
+**On vous donne un écran** : `ecran-ex01.html`, remis dans un fichier distribué à chacun, à ouvrir par double-clic. Ce n'est pas celui qui vient d'être projeté : autre page, autres informations, autres défauts. Un écran généré, fini, soigné.
 
 **Ce que vous rendez, en dix minutes** : **quatre défauts, un par famille**, sur quatre lignes au format
 
@@ -189,10 +189,10 @@ Trois contraintes : une famille par ligne, quatre lignes, quatre familles diff�
 | --- | --- |
 | Hiérarchie et groupement | « le prix et le nom sont à la même taille : rien ne dit lequel on lit en premier » |
 | Couleur et contraste | « le total est en gris pâle sur blanc : on ne le lit pas au premier coup d'œil » |
-| Rythme des espacements | « l'écart entre les lignes du panier change à chaque ligne : les articles n'ont pas l'air d'appartenir au même bloc » |
+| Rythme des espacements | « l'écart entre les éléments d'une liste change à chaque ligne : ils n'ont pas l'air d'appartenir au même bloc » |
 | Parcours | « rien n'indique ce qui se passe après la validation : le chemin s'arrête au bouton » |
 
-Sont aussi recevables : une image qui avale le nom du produit, un séparateur qui coupe un article en deux, deux boutons qui proposent la même action, un libellé seul porté par sa couleur, une carte plus haute que sa voisine sans raison.
+Sont aussi recevables : une image qui avale le nom de ce qu'on choisit, un séparateur qui coupe une ligne en deux, deux boutons qui proposent la même action, un libellé seul porté par sa couleur, une carte plus haute que sa voisine sans raison.
 
 **Erreurs fréquentes.**
 

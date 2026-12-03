@@ -261,7 +261,7 @@ Le chemin, dans ce cours, c'est le parcours de l'utilisateur : de son intention 
 
 ## EX-01 - Quatre défauts, quatre familles (10 min, individuel)
 
-- L'écran projeté à l'ouverture, remis dans un fichier distribué à chacun.
+- Un autre écran que celui qui vient d'être projeté : même entreprise, autre page, autres défauts.
 - Quatre défauts, un par famille, sur quatre lignes.
 - Les quatre familles — hiérarchie et groupement · couleur et contraste · rythme des espacements · parcours.
 

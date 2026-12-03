@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     ecran-ex01.html - l'ecran de l'atelier EX-01 "Quatre defauts, quatre familles"
+     ----------------------------------------------------------------------------
+     Ecran genere pour Panier Local : reserver son creneau de retrait du jeudi.
+     Monofichier, aucune requete, aucun compte. Ouvre-le par double-clic.
+
+     Il n'est pas la pour etre corrige : il est la pour etre regarde. Rien ici ne
+     demande d'etre retouche dans l'heure, et l'atelier ne se note pas.
+     ============================================================================ -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserver mon retrait - Panier Local</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf7;color:#2f2d2a;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5}
+.entete{background:#2f5d3a;color:#ffffff;padding:18px 28px;display:flex;align-items:center;gap:12px}
+.entete .marque{font-size:20px;font-weight:bold;letter-spacing:.5px}
+.entete .sous{font-size:13px;color:#eef6ee}
+.page{max-width:820px;margin:0 auto;padding:0 28px 48px}
+.promo{font-size:26px;font-style:italic;color:#b4553c;margin:26px 0 4px}
+.promo-suite{font-size:12px;color:#6b655d;margin:0 0 26px}
+.bloc{border:1px solid #e6e1d8;border-radius:8px;background:#ffffff;padding:14px 16px;margin:0 0 26px}
+.bloc h2{font-size:15px;font-weight:normal;color:#5d574f;margin:0 0 10px;text-transform:uppercase;letter-spacing:.6px}
+.adresse{font-size:11px;color:#6b655d;line-height:1.45;margin:0}
+.adresse strong{color:#6b655d;font-weight:bold}
+.creneaux{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.creneaux li{list-style:none}
+.creneau{display:inline-block;border:1px solid #e6e1d8;border-radius:6px;background:#ffffff;padding:9px 13px;font-size:15px;color:#2f2d2a;text-decoration:none}
+.creneaux li:nth-child(1){margin:0 14px 2px 0}
+.creneaux li:nth-child(2){margin:0 18px 18px 0}
+.creneaux li:nth-child(3){margin:0 3px 4px 0}
+.creneaux li:nth-child(4){margin:0 20px 2px 0}
+.creneaux li:nth-child(5){margin:0 4px 16px 0}
+.creneaux li:nth-child(6){margin:0 12px 4px 0}
+.etat{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;cursor:default;pointer-events:none}
+.etat-bon{background:#8fd39b}
+.etat-plein{background:#c9c3bd}
+.creneau-complet{color:#a39d97}
+.champ{margin:0 0 22px}
+.champ label{display:block;font-size:19px;font-weight:bold;color:#2f2d2a;margin:0 0 4px}
+.champ input{width:100%;max-width:320px;font-size:15px;padding:9px 10px;border:1px solid #cfc9c0;border-radius:6px;background:#ffffff;color:#2f2d2a}
+.aide{font-size:12px;color:#6b655d;margin:2px 0 0}
+.action{margin:0 0 10px}
+.action button{background:#86c58d;color:#ffffff;border:0;border-radius:8px;font-size:17px;padding:12px 22px;cursor:pointer}
+.action button:hover{background:#79bb80}
+.retour{font-size:11px;color:#6b655d;margin:6px 0 0}
+.pied{font-size:12px;color:#9a948e;border-top:1px solid #e6e1d8;margin:34px 0 0;padding:12px 0 0;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="entete">
+  <span class="marque">Panier Local</span>
+  <span class="sous">les producteurs du departement, retrait le jeudi</span>
+</div>
+
+<div class="page">
+
+  <p class="promo">Votre panier vous attend, frais et local !</p>
+  <p class="promo-suite">Creneaux du jeudi 4 decembre, 17 h 00 - 19 h 30.</p>
+
+  <div class="bloc">
+    <h2>Vos creneaux du jeudi</h2>
+    <ul class="creneaux">
+      <li><a class="creneau" href="#"><span class="etat etat-bon"></span>17 h 00 - 17 h 30</a></li>
+      <li><a class="creneau creneau-complet" href="#"><span class="etat etat-plein"></span>17 h 30 - 18 h 00</a></li>
+      <li><a class="creneau" href="#"><span class="etat etat-bon"></span>18 h 00 - 18 h 30</a></li>
+      <li><a class="creneau" href="#"><span class="etat etat-bon"></span>18 h 30 - 19 h 00</a></li>
+      <li><a class="creneau creneau-complet" href="#"><span class="etat etat-plein"></span>19 h 00 - 19 h 30</a></li>
+      <li><a class="creneau" href="#"><span class="etat etat-bon"></span>19 h 30 - 20 h 00</a></li>
+    </ul>
+    <p class="adresse">
+      <strong>Point de retrait :</strong> halle des producteurs, 12 rue des Tanneurs, 34000 Montpellier.<br>
+      Acces par la porte nord, deux marches. Le benevole de permanence est au comptoir 3.<br>
+      Passé 20 h 00, les paniers non retires sont remis au lendemain, sauf le vendredi.
+    </p>
+  </div>
+
+  <div class="bloc">
+    <div class="champ">
+      <label for="tel">Votre telephone</label>
+      <input id="tel" type="tel" value="" placeholder="06 12 34 56 78">
+      <p class="aide">Nous vous prevenons si un panier manque.</p>
+    </div>
+    <div class="action">
+      <button type="button">Confirmer mon creneau</button>
+      <p class="retour">modifier mon point de retrait</p>
+    </div>
+  </div>
+
+  <p class="pied">
+    Panier Local, association loi 1901. Donnees conservees 30 jours. Aucun paiement n'est demande
+    sur cette page. Les creneaux affiches dependent des paniers departis par les producteurs du
+    departement et peuvent changer jusqu'a la veille a 18 h 00.
+  </p>
+
+</div>
+
+</body>
+</html>
