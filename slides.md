@@ -902,6 +902,17 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
+## La signification des couleurs - des conventions, pas des lois
+
+- **Il n'existe pas de dictionnaire universel** : une même teinte change de sens avec la culture, l'époque et le contexte.
+- **Rouge** : danger et erreur dans une interface occidentale, chance et fête en Chine. **Blanc** : deuil dans une partie de l'Asie de l'Est, pureté ailleurs.
+- La revue de référence en psychologie de la couleur (Elliot et Maier, 2014) juge la littérature « à ses débuts » et estime que des recommandations d'application solides ne sont pas justifiées en l'état.
+- **Ce qui tient est local** : les conventions que le produit a installées et que son public reconnaît. Rouge pour une erreur, vert pour un succès : un accord, pas une vérité.
+- « Cette couleur inspire confiance » est une opinion ; « c'est la couleur que ces utilisateurs associent à l'action principale » se vérifie auprès d'eux.
+- La règle de la diapositive précédente ne bouge pas : une couleur ne porte jamais seule une information.
+
+---
+
 ## G. La police : une famille, deux ou trois graisses
 
 - **Une famille** pour toute l'interface, deux au maximum (titres, texte), jamais trois.
