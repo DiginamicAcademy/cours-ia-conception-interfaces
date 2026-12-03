@@ -1,0 +1,62 @@
+# SPEC - Écran de recherche de plantes
+
+Écrite avant tout appel à l'outil. C'est elle qui fait foi, pas la conversation.
+
+## Surface produit
+
+- Un champ de recherche (sur le nom du produit **et** sur le nom du producteur) et une liste de résultats.
+- Chaque résultat affiche : nom du produit, producteur, catégorie, prix avec son unité, période de disponibilité. Rien d'autre.
+- Ordre des résultats : alphabétique par producteur, puis par produit. La base ne classe pas « au mieux » ; elle ne connaît pas la demande.
+- Visible sans défiler : le champ de recherche et les trois premiers résultats.
+- Actions : ajouter une ligne au panier, vider le panier. Le panier liste ses lignes ; il ne fait pas de total (voir Conventions d'AGENTS.md).
+- Une ligne fermée à la vente reste visible, marquée « Fermé », sans bouton d'ajout.
+
+## Contexte d'usage
+
+- Qui : les trois personnes de la boutique, et les clients jardiniers qui consultent avant le retrait du samedi.
+- Chloé, maraîchère saisonnière : téléphone dans la voiture en circuit court, réseau par coupures ; un pouce, grandes cibles, une main occupée.
+- Marc, jardinier retraité : clavier et agrandissement à 150-200 % ; tout doit se piloter sans souris et rester lisible agrandi.
+- Inès, vendeuse à la boutique : poste partagé, navigateur partagé sans profil enregistré ; rien à installer, rien à retenir entre les sessions.
+- La première chose que chacun vient faire : retrouver une plante, savoir qui la vend et à quel prix, l'ajouter au panier avant vendredi soir.
+- Fréquence : occasionnelle, souvent en parallèle d'autre chose (la caisse, la route). L'écran ne doit rien promettre que la base ne sache tenir.
+
+## Contraintes et goût
+
+- Technique : un seul fichier HTML (HTML + CSS + JS inline), ouvrable en double-clic **et** rendu identique servi en HTTP. Pas d'installation, pas d'appel réseau, pas de dépendance.
+- Style : la charte `specs/DESIGN.md`, appliquée à la lettre.
+- Pas d'icônes, pas d'images, pas de design system.
+- Accessibilité : RGAA 4.1.2 / WCAG 2.2 niveau AA ; capteurs automatiques plus les six points manuels.
+- Goût : pépinière, dense en information, sobre. Pas de bannière décorative, pas d'accroche marketing.
+
+## Frontière - ce qui n'est pas demandé
+
+Paiement, comptes clients, fiche produit détaillée, espace producteur, livraison, points de retrait multiples, mentions légales. Ces écrans ne se font pas ici et ne sont pas annoncés à l'écran.
+
+## Valeurs de contrôle - à retrouver à l'écran
+
+- L'extrait compte 10 lignes. **9 lignes sont en vente** sur la semaine de référence (30/11 - 06/12/2026) ; « Ail violet de Brignoles, semence » est fermée depuis le 15/11 et sans prix (les deux défauts portent sur la même ligne).
+- « Menthe » existe chez deux producteurs, à deux prix : 5,20 € (Pépinière du Val Vert) et 4,60 € (Jardin de Beaulieu). Nommer le produit sans nommer le producteur ne désigne rien.
+- Panier témoin : **2 pots d'hellebore 'Onyx Niger' (Jardin de Beaulieu) + 1 pot de menthe (Pépinière du Val Vert) = 24,80 €**. C'est une valeur de contrôle, pas une valeur d'affichage : elle doit se retrouver à l'écran.
+- La ligne sans catégorie (Laurier sauce) affiche « Catégorie inconnue », pas un blanc.
+- Le nom le plus long (« Kiwi 'Jenny', femelle autofertile ») compte plus de cinq fois le plus court (« Menthe ») et doit passer sans être coupé.
+
+## Les quatre états
+
+1. **Vide** - rien de tapé : l'écran dit pourquoi il n'y a rien et par où commencer.
+2. **Chargement** - pendant le filtrage : indication visible + bouton « Ajouter » neutralisé.
+3. **Erreur** - catalogue indisponible (bouton de simulation fourni) : dire ce qui a échoué, que c'est rattrapable, et quoi faire (« Relancer »).
+4. **Cas limites** - le nom le plus long passe à la ligne sans coupure ; les décimales à la française ; les deux « Menthe » visibles côte à côte ; la ligne sans catégorie nommée.
+
+## Définition de « fini » pour cet écran
+
+1. `npx html-validate@8 rendus/*.html` rend zéro.
+2. Chaque valeur de contrôle ci-dessus se retrouve à l'écran.
+3. Les quatre états s'observent en manipulant la page.
+4. Le passage manuel d'accessibilité est fait : nom accessible, focus visible, ordre de tabulation, contrastes, cibles 24x24 px CSS, hiérarchie des titres.
+5. La liste de ce qui a été inventé est écrite et complétée.
+
+## Ce qui a été inventé hors spec - à tenir à jour à chaque génération
+
+- [ ] Bouton « Relancer » dans l'état d'erreur : la spec exige une erreur rattrapable ; le mot du bouton est un choix.
+- [ ] Forme du chargement (barres de squelette) : la spec exige une indication rassurante ; la forme est un choix.
+- [ ] Libellé « Catégorie inconnue » : la spec exige de nommer le manque ; le libellé est un choix.

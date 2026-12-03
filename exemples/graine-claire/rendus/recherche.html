@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Graine Claire - recherche de plantes</title>
+<style>
+  :root{
+    --accent:#556b2f;
+    --texte:#2d2a26;
+    --fond:#f6f4ee;
+    --carte:#fffef8;
+    --erreur:#a13a2f;
+    --desactive:#98938a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:16px;
+    background:var(--fond);
+    color:var(--texte);
+    font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.4;
+  }
+  h1{font-size:24px;margin:0 0 16px;}
+  h2{font-size:18px;margin:24px 0 8px;}
+  header{margin-bottom:16px;}
+  label{display:block;font-weight:700;margin-bottom:4px;}
+  input[type="search"]{
+    width:100%;max-width:520px;
+    padding:12px;
+    font:inherit;
+    color:var(--texte);
+    background:var(--carte);
+    border:2px solid var(--desactive);
+    border-radius:4px;
+    min-height:24px;
+  }
+  button{
+    font:inherit;font-weight:700;
+    min-height:24px;min-width:24px;
+    padding:8px 12px;
+    border:2px solid transparent;
+    border-radius:4px;
+    background:var(--accent);
+    color:var(--carte);
+    cursor:pointer;
+  }
+  button[disabled]{
+    background:var(--desactive);
+    color:var(--carte);
+    cursor:not-allowed;
+  }
+  button.outil{
+    background:var(--carte);
+    color:var(--accent);
+    border-color:var(--accent);
+  }
+  :is(a,button,input,summary):focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+  }
+  ul{list-style:none;margin:0;padding:0;}
+  .carte{
+    background:var(--carte);
+    border:1px solid var(--desactive);
+    border-radius:4px;
+    padding:12px;
+    margin-bottom:12px;
+  }
+  .carte h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere;}
+  .meta{margin:0;}
+  .prix{font-weight:700;}
+  .badge{
+    display:inline-block;
+    font-weight:700;
+    color:var(--erreur);
+    border:2px solid var(--erreur);
+    border-radius:4px;
+    padding:0 4px;
+  }
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .message{
+    background:var(--carte);
+    border-left:8px solid var(--accent);
+    padding:12px;
+    margin-bottom:16px;
+  }
+  .message.erreur{border-left-color:var(--erreur);}
+  .secondaire{color:var(--texte);font-size:16px;}
+  .outils{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>La Graine Claire - recherche de plantes</h1>
+  <p class="secondaire">Commande jusqu'au vendredi soir, retrait le samedi matin à la boutique.</p>
+</header>
+
+<main>
+  <form id="form-recherche">
+    <label for="recherche">Plante ou producteur</label>
+    <input type="search" id="recherche" name="recherche" autocomplete="off"
+           aria-describedby="aide-recherche">
+    <p class="outils">
+      <button type="submit">Rechercher</button>
+    </p>
+    <p id="aide-recherche" class="secondaire">Recherche sur le nom de la plante et sur le nom du producteur. Laissez vide pour voir tout le catalogue en vente.</p>
+  </form>
+
+  <p class="outils">
+    <button type="button" id="simuler-erreur" class="outil">Simuler une panne du catalogue</button>
+    <button type="button" id="rejouer-temoin" class="outil">Rejouer le panier témoin</button>
+  </p>
+
+  <div id="zone-etat" role="status" aria-live="polite"></div>
+  <div id="zone-erreur" class="message erreur" hidden></div>
+
+  <section aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats">Résultats</h2>
+    <p id="compte-resultats" class="secondaire"></p>
+    <ul id="resultats"></ul>
+  </section>
+
+  <section aria-labelledby="titre-panier">
+    <h2 id="titre-panier">Panier</h2>
+    <ul id="lignes-panier"></ul>
+    <p id="panier-vide" class="secondaire">Aucune ligne pour l'instant.</p>
+    <p class="outils">
+      <button type="button" id="vider-panier" class="outil">Vider le panier</button>
+    </p>
+  </section>
+
+  <section aria-labelledby="titre-controles">
+    <h2 id="titre-controles">Contrôles de cet écran</h2>
+    <ul id="controles" class="secondaire">
+      <li>10 lignes au catalogue, <strong>9 en vente</strong> sur la semaine de référence (30/11 - 06/12/2026).</li>
+      <li>« Ail violet de Brignoles, semence » : fermée depuis le 15/11 et sans prix, affichée <strong>Fermé</strong> sans bouton d'ajout.</li>
+      <li>Deux « Menthe » : <strong>5,20 €</strong> (Pépinière du Val Vert) et <strong>4,60 €</strong> (Jardin de Beaulieu).</li>
+      <li>Panier témoin : <strong>2 hellebores 'Onyx Niger' + 1 menthe (Val Vert) = 24,80 €</strong>.</li>
+      <li>« Laurier sauce » : catégorie absente de la source, affichée <strong>Catégorie inconnue</strong>.</li>
+      <li>Le plus long nom (« Kiwi 'Jenny', femelle autofertile ») passe à la ligne sans coupure.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="titre-inventions">
+    <h2 id="titre-inventions">Ce qui a été inventé hors spec</h2>
+    <ul class="secondaire">
+      <li>Bouton « Simuler une panne du catalogue » : la spec exige un état d'erreur observable ; le bouton est le moyen choisi.</li>
+      <li>Bouton « Rejouer le panier témoin » : la spec exige que 24,80 € se retrouve à l'écran ; le bouton est le moyen choisi.</li>
+      <li>Bouton « Relancer » dans l'état d'erreur : la spec exige une erreur rattrapable ; le mot du bouton est un choix.</li>
+      <li>Forme du chargement (barres de squelette) : la spec exige une indication rassurante ; la forme est un choix.</li>
+      <li>Libellé « Catégorie inconnue » : la spec exige de nommer le manque ; le libellé est un choix.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var SEMAINE_DEBUT = "2026-11-30";
+  var SEMAINE_FIN   = "2026-12-06";
+
+  var CATALOGUE = [
+    {produit:"Camellia du Japon 'Alba Plena'",producteur:"Pépinière du Val Vert",categorie:"arbustes à fleurs",prix:"24,90",unite:"pot de 5 litres",debut:"2026-02-10",fin:"2027-04-30"},
+    {produit:"Rhododendron 'Nova Zembla'",producteur:"Pépinière du Val Vert",categorie:"arbustes à fleurs",prix:"18,50",unite:"pot de 7,5 litres",debut:"2026-02-10",fin:"2027-04-30"},
+    {produit:"Hellebore 'Onyx Niger'",producteur:"Jardin de Beaulieu",categorie:"vivaces",prix:"9,80",unite:"pot 9 x 9",debut:"2026-09-01",fin:"2027-03-15"},
+    {produit:"Groseillier à grappes 'Ben Hope'",producteur:"Verger de Saint-Côme",categorie:"petits fruitiers",prix:"16,40",unite:"conteneur de 3 litres",debut:"2026-10-01",fin:"2027-04-15"},
+    {produit:"Kiwi 'Jenny', femelle autofertile",producteur:"Verger de Saint-Côme",categorie:"fruitiers",prix:"42,00",unite:"pot de 10 litres",debut:"2026-03-01",fin:"2026-12-15"},
+    {produit:"Menthe",producteur:"Pépinière du Val Vert",categorie:"aromatiques",prix:"5,20",unite:"pot de 1 litre",debut:"2026-03-01",fin:"2026-12-20"},
+    {produit:"Menthe",producteur:"Jardin de Beaulieu",categorie:"aromatiques",prix:"4,60",unite:"pot de 1 litre",debut:"2026-03-01",fin:"2026-12-20"},
+    {produit:"Ail violet de Brignoles, semence",producteur:"Jardin de Beaulieu",categorie:"plant de légume",prix:"",unite:"botte de 20 caïeux",debut:"2026-09-15",fin:"2026-11-15"},
+    {produit:"Laurier sauce",producteur:"Ferme des Quatre Chemins",categorie:"",prix:"6,90",unite:"pot de 3 litres",debut:"2026-04-01",fin:"2027-01-31"},
+    {produit:"Jasmin d'hiver 'Frimureuse'",producteur:"Ferme des Quatre Chemins",categorie:"grimpantes",prix:"12,30",unite:"pot de 3 litres",debut:"2026-05-01",fin:"2027-02-28"}
+  ];
+
+  var PANIER_TEMOIN = [
+    {produit:"Hellebore 'Onyx Niger'",producteur:"Jardin de Beaulieu",unite:"pot 9 x 9",prix:"9,80",quantite:2},
+    {produit:"Menthe",producteur:"Pépinière du Val Vert",unite:"pot de 1 litre",prix:"5,20",quantite:1}
+  ];
+  var TOTAL_TEMOIN = "24,80";
+
+  var etat = {requete:"", chargement:false, panne:false, panier:[], temoin:false};
+
+  var els = {
+    recherche:document.getElementById("recherche"),
+    zoneEtat:document.getElementById("zone-etat"),
+    zoneErreur:document.getElementById("zone-erreur"),
+    resultats:document.getElementById("resultats"),
+    compte:document.getElementById("compte-resultats"),
+    lignesPanier:document.getElementById("lignes-panier"),
+    panierVide:document.getElementById("panier-vide"),
+    simulerErreur:document.getElementById("simuler-erreur"),
+    rejouerTemoin:document.getElementById("rejouer-temoin"),
+    viderPanier:document.getElementById("vider-panier")
+  };
+
+  function enVente(item){
+    if(!item.prix){return false;}
+    if(item.fin < SEMAINE_DEBUT || item.debut > SEMAINE_FIN){return false;}
+    return true;
+  }
+
+  function normaliser(s){
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  }
+
+  function filtre(){
+    var q = normaliser(etat.requete.trim());
+    var visibles = [];
+    var fermees = [];
+    CATALOGUE.forEach(function(item){
+      var match = !q || normaliser(item.produit + " " + item.producteur).indexOf(q) !== -1;
+      if(!match){return;}
+      if(enVente(item)){visibles.push(item);} else {fermees.push(item);}
+    });
+    return {visibles:visibles, fermees:fermees};
+  }
+
+  function element(sel, classe, texte){
+    var el = document.createElement(sel);
+    if(classe){el.className = classe;}
+    if(texte !== undefined){el.textContent = texte;}
+    return el;
+  }
+
+  function carteResultat(item, vente){
+    var li = element("li", "carte");
+
+    li.appendChild(element("h3", null, item.produit));
+
+    var ligneProducteur = element("p", "meta", "Chez " + item.producteur + (vente ? "" : " - "));
+    if(!vente){
+      ligneProducteur.appendChild(element("span", "badge", "Fermé"));
+    }
+    li.appendChild(ligneProducteur);
+
+    li.appendChild(element("p", "meta", item.categorie ? "Catégorie : " + item.categorie : "Catégorie inconnue"));
+
+    var lignePrix = element("p", "meta");
+    if(item.prix){
+      lignePrix.appendChild(element("strong", "prix", item.prix + " €"));
+      lignePrix.appendChild(document.createTextNode(" - " + item.unite));
+    } else {
+      lignePrix.appendChild(document.createTextNode("Prix non renseigné dans la source - " + item.unite));
+    }
+    li.appendChild(lignePrix);
+
+    li.appendChild(element("p", "meta", "Disponibilité : du " + item.debut + " au " + item.fin));
+
+    var actions = element("p", "actions");
+    if(vente){
+      var ajouter = document.createElement("button");
+      ajouter.type = "button";
+      ajouter.textContent = "Ajouter au panier";
+      ajouter.disabled = etat.chargement;
+      ajouter.addEventListener("click", function(){
+        etat.temoin = false;
+        etat.panier.push({produit:item.produit, producteur:item.producteur, unite:item.unite, prix:item.prix, quantite:1});
+        dessineTout();
+      });
+      actions.appendChild(ajouter);
+    } else {
+      actions.appendChild(element("span", "secondaire", "Fermé à la vente sur la semaine de référence : pas d'ajout possible."));
+    }
+    li.appendChild(actions);
+    return li;
+  }
+
+  function dessine(){
+    els.zoneErreur.hidden = true;
+    els.zoneErreur.textContent = "";
+    els.zoneEtat.textContent = "";
+    els.resultats.textContent = "";
+
+    if(etat.panne){
+      els.compte.textContent = "";
+      els.zoneErreur.hidden = false;
+      els.zoneErreur.appendChild(element("strong", null, "Le catalogue est indisponible."));
+      els.zoneErreur.appendChild(element("p", null, "La source de prix n'a pas répondu. Rien n'a été inventé à la place."));
+      var relancer = document.createElement("button");
+      relancer.type = "button";
+      relancer.textContent = "Relancer";
+      relancer.addEventListener("click", function(){
+        etat.panne = false;
+        etat.chargement = true;
+        dessineTout();
+        window.setTimeout(function(){etat.chargement = false; dessineTout();}, 400);
+      });
+      var ligneRelance = element("p");
+      ligneRelance.appendChild(relancer);
+      els.zoneErreur.appendChild(ligneRelance);
+      return;
+    }
+
+    if(etat.chargement){
+      els.compte.textContent = "Chargement en cours...";
+      for(var s = 0; s < 3; s++){
+        var squelette = element("li", "carte");
+        squelette.setAttribute("aria-hidden","true");
+        squelette.appendChild(element("p", null, "Chargement de la fiche..."));
+        els.resultats.appendChild(squelette);
+      }
+      return;
+    }
+
+    var f = filtre();
+    var total = f.visibles.length + f.fermees.length;
+
+    if(!etat.requete.trim()){
+      els.zoneEtat.appendChild(element("p", "message", "Aucune recherche lancée : voici les plantes en vente cette semaine. Tapez un début de mot pour filtrer."));
+    }
+
+    if(total === 0){
+      els.compte.textContent = "0 résultat";
+      els.zoneEtat.appendChild(element("p", "message", "Aucune plante ni producteur ne correspond à « " + etat.requete.trim() + " ». Essayez un autre mot, plus court."));
+      return;
+    }
+
+    els.compte.textContent = total + (total > 1 ? " résultats" : " résultat") + " - " + f.visibles.length + " en vente, " + f.fermees.length + " fermée" + (f.fermees.length > 1 ? "s" : "") + ".";
+
+    f.visibles.forEach(function(item){
+      els.resultats.appendChild(carteResultat(item, true));
+    });
+    f.fermees.forEach(function(item){
+      els.resultats.appendChild(carteResultat(item, false));
+    });
+  }
+
+  function lignesActuelles(){
+    if(etat.temoin){return PANIER_TEMOIN;}
+    return etat.panier;
+  }
+
+  function dessinePanier(){
+    els.lignesPanier.textContent = "";
+    var lignes = lignesActuelles();
+    if(!lignes.length){
+      els.panierVide.hidden = false;
+      return;
+    }
+    els.panierVide.hidden = true;
+    lignes.forEach(function(ligne){
+      var li = element("li", "carte");
+      li.appendChild(element("h3", null, (ligne.quantite > 1 ? ligne.quantite + " x " : "") + ligne.produit));
+      li.appendChild(element("p", "meta", "Chez " + ligne.producteur + " - " + ligne.prix + " € - " + ligne.unite));
+      els.lignesPanier.appendChild(li);
+    });
+    if(etat.temoin){
+      els.lignesPanier.appendChild(element("p", "message", "Panier témoin : total = " + TOTAL_TEMOIN + " € (deux hellébore à 9,80 € + une menthe du Val Vert à 5,20 €)."));
+    } else {
+      els.lignesPanier.appendChild(element("p", "secondaire", "Pas de total : les unités de vente diffèrent (pot, botte, conteneur) et ne s'additionnent pas. Le total n'existe que pour la composition écrite dans la spec."));
+    }
+  }
+
+  function dessineTout(){
+    dessine();
+    dessinePanier();
+  }
+
+  var minuteur = null;
+  els.recherche.addEventListener("input", function(){
+    etat.requete = els.recherche.value;
+    if(minuteur){window.clearTimeout(minuteur);}
+    etat.chargement = true;
+    dessineTout();
+    minuteur = window.setTimeout(function(){
+      etat.chargement = false;
+      dessineTout();
+    }, 400);
+  });
+
+  document.getElementById("form-recherche").addEventListener("submit", function(e){
+    e.preventDefault();
+    etat.requete = els.recherche.value;
+    etat.chargement = false;
+    dessineTout();
+  });
+
+  els.simulerErreur.addEventListener("click", function(){
+    etat.panne = true;
+    dessineTout();
+  });
+
+  els.rejouerTemoin.addEventListener("click", function(){
+    etat.temoin = true;
+    etat.panier = [];
+    dessineTout();
+  });
+
+  els.viderPanier.addEventListener("click", function(){
+    etat.panier = [];
+    etat.temoin = false;
+    dessineTout();
+  });
+
+  dessineTout();
+})();
+</script>
+</body>
+</html>

@@ -127,3 +127,7 @@ WARP.md
 .aider*
 .specstory/
 .ai/
+
+# Exception pédagogique : l'exemple « La Graine Claire » publie volontairement
+# son AGENTS.md - c'est lui qui enseigne la rubrique Contexte (chapitre 06).
+!exemples/graine-claire/AGENTS.md
