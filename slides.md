@@ -1061,7 +1061,10 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 
 ## EX-03 — Repli, rendu, dossier
 
-**Poste bloqué à l'étape 1 ?** Vous prenez la sortie du voisin d'à côté et vous faites tout le reste avec lui.
+**Poste bloqué à l'étape 1 ?** Trois écrans d'un même panier vous attendent dans `assets/ateliers/pack-ecrans/` : vous partez de la
+première sortie déjà là, vous jouez la confrontation, vous écrivez vos trois relances, et le troisième
+écran vous montre ce que deux passes ont vraiment changé. Vous prenez sinon la sortie du voisin d'à côté
+et vous faites tout le reste avec lui.
 
 **Rendu en fin d'atelier :** la fiche et ses verdicts, les trois relances, la capture datée de la troisième sortie, la ligne « reste à redemander ».
 

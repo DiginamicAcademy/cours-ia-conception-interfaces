@@ -41,7 +41,7 @@ Le risque est assumé, et il vaut mieux le lire ici que le découvrir en salle 
 
 ### B. Le repli n'est pas une consolation
 
-Si votre poste n'ouvre pas l'outil, vous ne sortez pas de l'atelier les mains vides : **vous travaillez sur la sortie d'un voisin.** Vous menez la relecture en quatre axes, vous remplissez la fiche de contrôle, vous écrivez les relances — le voisin qui a l'outil les joue sur son compte, et vous gardez chacune d'elles dans votre dépôt.
+Si votre poste n'ouvre pas l'outil, vous ne sortez pas de l'atelier les mains vides : **vous avez deux portes, pas une.** La première est dans le dépôt : les trois écrans d'un même panier, déjà générés, dans `assets/ateliers/pack-ecrans/` - vous jouez la confrontation sur la première sortie, vous écrivez vos relances, et la troisième montre ce que deux passes changent vraiment. La seconde est dans la salle : **vous travaillez sur la sortie d'un voisin.** Vous menez la relecture en quatre axes, vous remplissez la fiche de contrôle, vous écrivez les relances — le voisin qui a l'outil les joue sur son compte, et vous gardez chacune d'elles dans votre dépôt.
 
 Ce n'est pas un lot de secours, c'est l'objet du chapitre : relire une sortie générée et conduire une relance. L'avoir produite de ses propres clics ne garantit rien — le chapitre 01 a montré une salle votant sur un écran que personne n'avait décidé.
 
@@ -271,7 +271,7 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 
 **Déroulé (25 min).**
 
-1. **3 min — ce qu'on donne.** Collez la spec telle quelle, ajoutez les quelques lignes de votre `DESIGN.md` (interdits compris) et la liste des contraintes de la fiche, § V. Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous prenez la sortie du voisin d'à côté** et vous faites tout le reste avec lui : relecture, fiche, relances — qu'il jouera sur son compte.
+1. **3 min — ce qu'on donne.** Collez la spec telle quelle, ajoutez les quelques lignes de votre `DESIGN.md` (interdits compris) et la liste des contraintes de la fiche, § V. Vous relevez l'état de votre compte et vous le notez. **Si votre poste n'ouvre pas l'outil, vous partez des trois écrans de `assets/ateliers/pack-ecrans/`, ou vous prenez la sortie du voisin d'à côté**, et vous faites tout le reste avec lui : relecture, fiche, relances — qu'il jouera sur son compte.
 2. **4 min — la première sortie.** Générez. Ouvrez le rendu. Nommez et datez la capture : elle porte l'affirmation « première sortie, écran plein, largeur par défaut ».
 3. **6 min — la confrontation.** Les huit contraintes de la fiche, § V, une par une, avec un verdict à chaque ligne : présent, absent, ou absent de la spec. Vous complétez les deux premiers axes de la grille — composants et données. Les deux autres restent vides : c'est le chapitre suivant.
 4. **7 min — les trois relances, jouées dans l'ordre.** Chacune ne demande **qu'une chose** et dit ce que vous regarderez après. Vous remplissez la fiche de contrôle au fil de l'eau. Si le temps manque avant la troisième, vous la rendez **écrite**, avec ce que vous en attendiez et la mention « non jouée » : une relance écrite et non jouée est une trace, une relance jouée sans être consignée n'est rien.
