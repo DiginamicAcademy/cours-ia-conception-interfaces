@@ -23,7 +23,7 @@ Sa finition tient lieu de substance, et c'est ce qui la rend plus dangereuse qu'
 
 **Un compte Google à vous.** Le centre n'en fournit pas et l'outil de maquettage refuse les adresses qui ne sont pas sur `gmail.com` : prenez un compte personnel que vous pouvez ouvrir en salle, vérifié la veille.
 
-**Un poste avec Chrome, à jour.** Rien à installer en salle: les ateliers s'ouvrent par un double-clic, et la voie de salle ne demande ni Node ni ligne de commande. Deux capteurs travaillent aussi en ligne de commande et exigent Node 22.22 ou plus, ou 24.8 dans la branche 24: ils ne sont jamais un prérequis de la salle, et `kit-capteurs/CAPTEURS.md` dit ce qu'ils entraînent avec eux.
+**Un poste avec Chrome, à jour.** Rien à installer en salle: les fichiers des ateliers s'ouvrent par un double-clic, et la voie de salle ne demande ni Node ni installation. Ce qu'elle demande quand même, parce que ce sont des gestes du métier et non des dépendances: deux commandes de Git (la spec part au dépôt avant la génération, chapitre 02) et un compte Google pour les générations du chapitre 03 et suivants. Deux capteurs travaillent aussi en ligne de commande et exigent Node 22.22 ou plus, ou 24.8 dans la branche 24: ils ne sont jamais un prérequis de la salle, et `kit-capteurs/CAPTEURS.md` dit ce qu'ils entraînent avec eux.
 
 Bases du HTML et du CSS, bases de Git et de GitHub. C'est tout — aucune connaissance en design graphique n'est attendue. Aucun logiciel à installer en salle, aucune licence payante : deux outils gratuits suffisent, et les capteurs sont déjà dans le navigateur ou tiennent sur une ligne de commande.
 

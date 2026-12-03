@@ -122,8 +122,10 @@ Ce que ce dossier doit vous apprendre n'est pas écrit ici. La consigne et les q
 
 ## Points clés
 
-- Un atelier de ces deux jours s'ouvre par un double-clic : pas d'installation, pas de compte, pas de
-  serveur, et la même page chez vous que dans la salle.
+- Les fichiers d'un atelier de ces deux jours s'ouvrent par un double-clic : pas d'installation, pas de
+  serveur, et la même page chez vous que dans la salle. Ce que les fichiers ne demandent pas, l'atelier le
+  demande parfois : un compte Google pour les générations du chapitre 03 et suivants, et deux commandes de
+  Git pour faire partir la spec au dépôt avant la génération.
 - Les écrans du pack portent des défauts comptés et une clé de correction publique : mesurer avant de
   juger, puis vérifier avec la clé, dans cet ordre.
 - Le capteur passe dix contrôles et mesure deux choses, un contraste et une taille de cible ; il ne
