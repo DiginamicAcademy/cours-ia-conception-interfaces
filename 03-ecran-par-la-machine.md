@@ -119,7 +119,7 @@ Reste la liste des interdits, la plus utile parce qu'elle se vérifie sur le ren
 
 La règle de travail de ce cours tient en une ligne : **une couleur d'accent, deux neutres, et l'on s'y tient**. Une interface qui emploie six teintes saturées ne paraît pas plus riche, elle paraît bruitée, et l'oeil ne sait plus ce qui compte. C'est l'effet arlequin : chaque bloc a sa couleur, donc plus aucune couleur ne signale quelque chose.
 
-Les neutres ne se comptent pas dans les deux ou trois : le fond, la surface d'une carte, le texte et ses deux niveaux sont des variations d'une même teinte, pas des couleurs. Ce qui compte est le nombre de couleurs qui **veulent dire quelque chose**.
+**Le blanc et le noir ne sont pas des couleurs** : ce sont deux neutres, les deux extrémités d'une même échelle de clarté, et personne ne les choisit « en plus » dans une palette. Les neutres ne se comptent pas dans les deux ou trois : le fond, la surface d'une carte, le texte et ses deux niveaux sont des variations d'une même teinte, pas des couleurs. Ce qui compte est le nombre de couleurs qui **veulent dire quelque chose**.
 
 Trois questions suffisent à fixer une palette.
 

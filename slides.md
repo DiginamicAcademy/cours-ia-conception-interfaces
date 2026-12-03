@@ -884,6 +884,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ## E. Les couleurs : deux ou trois, jamais l'arlequin
 
+- **Le blanc et le noir ne sont pas des couleurs** : deux neutres, les extrémités de la même échelle, jamais comptés dans la palette.
 - **Une couleur d'accent, deux neutres, et l'on s'y tient.**
 - Six teintes saturées ne rendent pas un écran plus riche : elles le rendent bruité.
 - **Effet arlequin** : chaque bloc a sa couleur, donc plus aucune couleur ne signale quelque chose.
