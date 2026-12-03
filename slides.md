@@ -144,7 +144,7 @@ Deux journées · deux outils · un écran vérifié
 
 <div class="flex justify-center"><img src="assets/grille-revelation-ecran-panier.svg" alt="Le même écran de panier, avec quatre repères numérotés : 1 sur le badge « En stock » et les étoiles de la première ligne de produit, 2 sur les deux boutons du récapitulatif, 3 sur une bande hachurée collée au bord droit de la fenêtre, 4 sur trois cadres vides en pointillés sous la fenêtre" style="max-height:380px"></div>
 
-<p style="text-align:center;font-size:0.8em"><a href="https://github.com/DiginamicAcademy/cours-ia-conception-interfaces/blob/main/assets/ecran-panier.html">Écran testable : github.com/DiginamicAcademy/cours-ia-conception-interfaces - assets/ecran-panier.html</a></p>
+<p style="text-align:center;font-size:0.8em"><a href="https://github.com/DiginamicAcademy/cours-ia-conception-interfaces/blob/main/assets/html/ecran-panier.html">Écran testable : github.com/DiginamicAcademy/cours-ia-conception-interfaces - assets/html/ecran-panier.html</a></p>
 
 ---
 
@@ -668,7 +668,7 @@ Un rendu ne montre **qu'un seul état, en général**. Les quatre entrent ici, o
 
 - La grille de composition compte 4 colonnes sur téléphone, 8 sur tablette, 12 sur ordinateur ; celle de Bootstrap en garde **12 partout** : seul change le nombre qu'un bloc en occupe.
 - Un seul HTML, une seule feuille, aucune page dupliquée : c'est cela, le responsive.
-- Pour le montrer : `assets/responsive-colonnes.html` dans le dépôt, ouvert en double-clic ; ses boutons forcent 375, 768 et 1280 px sans toucher à la fenêtre.
+- Pour le montrer : `assets/html/responsive-colonnes.html` dans le dépôt, ouvert en double-clic ; ses boutons forcent 375, 768 et 1280 px sans toucher à la fenêtre.
 
 ---
 

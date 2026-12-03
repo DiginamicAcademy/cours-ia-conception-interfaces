@@ -59,7 +59,7 @@ Trois versions d'un même panier, à ouvrir côte à côte dans trois onglets. E
 - **`pack-ecrans/REGISTRE.md`** - la clé : les défauts un par un, l'endroit exact où chacun se trouve,
   la valeur mesurée, et comment vérifier sans aucun outil. Elle est publique, comme toutes les
   corrections de ces deux jours : elle ne remplace pas votre relevé, elle le confirme après.
-- **`../ecran-panier.html`** - l'écran du panier tel qu'il est montré en salle, plus fourni que les
+- **`../html/ecran-panier.html`** - l'écran du panier tel qu'il est montré en salle, plus fourni que les
   trois ci-dessus : il sert de matière quand on veut un écran qui a déjà de la chair.
 
 Les montants sont les mêmes sur les trois écrans : total 20,50 €, 18,45 € avec le code `PANIER10`,
