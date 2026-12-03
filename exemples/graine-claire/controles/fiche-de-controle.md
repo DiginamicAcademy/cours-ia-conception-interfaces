@@ -4,17 +4,20 @@ Elle se remplit **après** une génération, jamais avant : avant, c'est la spec
 
 ## A. Conformité à la charte - une ligne par décision
 
-| Décision de la charte | Verdict (tenu / approché / ignoré) | Type (contenu manquant / style non tenu / invention / mesure hors seuil) | Preuve (capture datée ou valeur relevée) | Où part la correction (spec / charte / rendu) |
-|---|---|---|---|---|
-| Couleur d'action #556b2f | | | | |
-| Une seule couleur d'action, une d'alerte, quatre neutres | | | | |
-| Échelle d'espacements 4-8-12-16-24-32 | | | | |
-| Valeurs déclarées hors échelle (bordures, focus, 520 px) | | | | |
-| Trois tailles de texte, deux graisses | | | | |
-| Composants autorisés, rien d'autre | | | | |
-| Huit interdits | | | | |
+| Ce qui doit changer | Ce que je regarde pour le savoir | Attendu | Obtenu | Verdict | Type | Où part la correction |
+|---|---|---|---|---|---|---|
+| Couleur d'action #556b2f | CSS du bouton, du focus | le code exact du tableau | | | | |
+| Une seule couleur d'action, une d'alerte, quatre neutres | CSS complet, couleur par couleur | six valeurs, pas une de plus | | | | |
+| Échelle d'espacements 4-8-12-16-24-32 | CSS des marges et paddings | une valeur de l'échelle | | | | |
+| Valeurs déclarées hors échelle (bordures, focus, 520 px) | CSS des bordures et du focus | 1, 2, 3, 4 px et 520 px | | | | |
+| Trois tailles de texte, deux graisses | CSS des textes | 16, 18, 24 px ; 400, 700 | | | | |
+| Couples fond et texte autorisés | contraste mesuré de chaque couple rendu | celui de la table de la charte | | | | |
+| Composants autorisés, rien d'autre | la page, composant par composant | la liste du § 4 | | | | |
+| Huit interdits | la page, un interdit à la fois | aucun franchi | | | | |
 
-« Approché » se chiffre : de combien, sur quel élément. Ça se suit de génération en génération.
+Verdicts : tenu / approché / ignoré. « Approché » se chiffre : de combien, sur quel élément. Ça se suit de génération en génération.
+
+**Type** : contenu manquant (la spec ne le disait pas), style non tenu (la charte le disait), invention (rien ne le demandait). Le cours ferme la liste à ces trois-là. Une quatrième valeur circule dans ce dossier, « mesure hors seuil », pour les lignes chiffrées qu'aucun des trois ne classe : c'est une extension de l'exemple, pas une règle du cours.
 
 ## B. Valeurs de contrôle de la spec - une ligne par valeur
 
@@ -45,19 +48,19 @@ Elle se remplit **après** une génération, jamais avant : avant, c'est la spec
 | Nom accessible de chaque contrôle | | |
 | Focus visible sur tous les contrôles | | |
 | Ordre de tabulation suit l'ordre de lecture | | |
-| Contrastes (4,5:1 texte, 3:1 gros texte et limites) | | |
+| Contrastes (4,5:1 texte, 3:1 limites d'interface) | | |
 | Cibles 24 x 24 px CSS | | |
 | Hiérarchie des titres sans trou | | |
 
 ## E. Items de relance
 
-Gabarit d'un item - un item tient seul, se juge seul, se corrige seul, se revérifie seul. Pas de paragraphes, pas de « globalement c'est bien mais ».
+Gabarit d'un item - un item tient seul, se juge seul, se corrige seul, se revérifie seul. Pas de paragraphes, pas de « globalement c'est bien mais ». Les quatre points sont dans cet ordre, et le quatrième est celui qu'on saute.
 
 ```
-1. [nom de l'écart] : mesure constatée (valeur, élément)
-   | règle franchie (charte, spec, WCAG)
-   | correction attendue
+1. [ce qui ne va pas, localisé] : [mesure constatée - valeur, élément] ; règle franchie (charte, spec, WCAG)
+   | ce qui est attendu, écrit comme je l'aurais fait
    | périmètre figé (ce que la correction ne doit pas toucher)
+   | ce que je regarderai après, et où
 2. ...
 ```
 
@@ -72,3 +75,9 @@ Une ligne obligatoire. Une génération de soixante minutes ne vérifie pas un �
 À tenir à jour à chaque génération, en plus des trois items déjà écrits dans la spec. Non demandé = à valider ou à retirer, pas « tant pis, c'est beau ».
 
 - [ ] ...
+
+## H. Reste à redemander
+
+Ce que l'écran attend et que ni la spec ni la charte ne portent : un état que personne n'a décrit, une donnée qu'aucune ligne ne nomme, un comportement après une action. Cette ligne alimente le prompt suivant - ce n'est pas une relance, c'est une source à compléter.
+
+- ...
