@@ -120,6 +120,16 @@ Deux journées · deux outils · un écran vérifié
 
 ---
 
+## Une question pour commencer
+
+- Vous avez tous ouvert une application dont l'accueil était soigné, et qui cassait au deuxième clic.
+- **Levez la main** : qui a déjà validé un écran sans essayer le parcours qui vient après ?
+- Ce n'est pas une faute de goût : c'est exactement ce que produit une maquette finie.
+- Sur un écran, **à main levée** : qu'est-ce que vous regardez en premier ? Le titre, le prix, ou le bouton ?
+- Gardez votre réponse, on y revient dans deux heures.
+
+---
+
 <!-- _class: section -->
 
 # I. Un écran, un vote
@@ -463,6 +473,16 @@ Une spec d'écran ne décrit pas un goût : elle écrit ce qui doit être vrai 
 
 ---
 
+## Combien de décisions dans cette phrase ?
+
+- « Fais-moi une page produit moderne. »
+- Comptez ce que cette phrase laisse à la machine : l'ordre des blocs, les champs affichés, les couleurs, la largeur, les états.
+- **À main levée** : trois décisions ? sept ? plus de quinze ?
+- Celles que vous ne prenez pas, la machine les prend - et sans vous prévenir.
+- Le chapitre tient dans ce comptage : une demande qui ne décide rien délègue tout.
+
+---
+
 <!-- _class: section -->
 
 ## I. Le triptyque : ce que votre demande doit couvrir
@@ -769,6 +789,16 @@ est sorti.
 - III. Ce qu'on lui donne
 - IV. Ce qui en sort
 - V. Itérer avec des preuves
+
+---
+
+## Ouvrez un écran que vous utilisez tous les jours
+
+- Comptez ses **couleurs**, ses **tailles de texte**, ses **familles de police**.
+- **À main levée** : trois couleurs ou moins ? plus de six ?
+- Une seule police, ou trois ?
+- Ce que vous venez de compter s'appelle une charte graphique : celle de quelqu'un d'autre, appliquée sans avoir été lue.
+- Le chapitre en écrit une, la vôtre, en cinq listes.
 
 ---
 
@@ -1299,6 +1329,16 @@ Ce sera à vous de les demander.
 
 ---
 
+## Le bouton n'a pas répondu
+
+- Vous cliquez sur « Payer ». Pendant trois secondes, rien ne bouge.
+- **À main levée** : vous recliquez, vous attendez, vous rechargez, ou vous abandonnez ?
+- Aucune de ces quatre réactions n'est absurde : c'est l'écran qui n'a pas dit qu'il avait reçu le clic.
+- Un écran, ce n'est pas un écran : c'est quatre situations, et celle que vous voyez n'est jamais celle des autres.
+- Qui a déjà vu un écran vide sans une seule phrase pour en sortir ?
+
+---
+
 <!-- _class: section -->
 
 # I. Un écran n'est pas un écran, c'est quatre
@@ -1762,6 +1802,15 @@ Un écran tout seul ne dit pas s'il est juste : il dit qu'il est joli.
 
 ---
 
+## Ce prototype peut-il encore trancher ?
+
+- Vos trois écrans sont reliés. **À main levée** : que peut encore décider ce prototype ?
+- L'utilisateur trouve-t-il le produit ? Le parcours tient-il ? Le code est-il propre ? Le prix est-il juste ?
+- Deux de ces quatre questions ne se tranchent plus ici : le code n'existe pas encore, et le prix ne se décide pas dans une maquette.
+- Un prototype est une hypothèse : ce qu'il ne peut plus trancher, il faut le dire avant de le montrer.
+
+---
+
 ## Quatre crans, quatre questions
 
 <div class="flex justify-center"><img src="assets/les-quatre-crans.svg" alt="Escalier de quatre marches montantes de gauche à droite, numérotées de 1 à 4. Marche 1 : une maquette — l'idée est-elle juste ? Marche 2 : des écrans reliés — l'ordre tient-il ? Marche 3 : un projet — est-ce un projet, ou une page déguisée ? Marche 4 : une fonctionnalité — ce qu'on a dessiné existe-t-il dans les données ?" style="width:800px"></div>
@@ -2057,6 +2106,15 @@ et une relecture nommée avant ce qui est publié.
 
 - I. Vous surveillez le code
 - II. Deux capteurs
+
+---
+
+## Six mois plus tard
+
+- Vous rouvrez ce projet dans six mois. Qu'est-ce qui aura survécu ?
+- **À main levée** : l'écran généré, la spec, le `DESIGN.md`, le dossier de code, ou le souvenir de la demande ?
+- L'outil aura changé de version, de quota, peut-être de prix.
+- Ce chapitre ne parle que de ça : ce qui reste quand la machine n'est plus là.
 
 ---
 
