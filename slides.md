@@ -37,7 +37,9 @@ style: |
   .media-reduit img {max-height: 310px; width: auto}
   section.intercalaire {text-align: center}
   section.intercalaire ul {display: inline-block; text-align: left; font-size: 0.95em; line-height: 1.45}
-  section.intercalaire li {color: #ccc}
+  /* La couleur des puces du sommaire vient de la règle p,ul,li plus haut. La redéfinir ici,
+     plus spécifique, l'emporterait sur la variante blanche du workflow et donnerait du gris
+     clair sur fond blanc. */
 paginate: true
 header: "Concevoir des interfaces avec l'IA - du besoin au prototype"
 footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
