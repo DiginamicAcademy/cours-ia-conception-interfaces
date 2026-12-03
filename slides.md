@@ -1255,14 +1255,14 @@ Capture 2026-11-23 114722.png                  décore
 
 <!-- _class: exercise -->
 
-## EX-03 - Écrire la charte, puis la faire tenir (25 min, individuel, débrief 5 min)
+## EX-03 - Écrire la charte, générer, vérifier, relancer (25 min, individuel, débrief 5 min)
 
 Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran** ; la charte dit **comment c'est fait**. Personne ne l'a encore écrite.
 
-- **10 min - la charte, en cinq listes** : relever trois valeurs sur une page connue, puis trancher les siennes ; le fichier est `specs/DESIGN.md`.
-- **6 min - la demande d'EX-02, charte comprise** : les trois blocs tels quels, la charte entière, une phrase ; génération dans Stitch.
-- **5 min - la confrontation** : une ligne par décision, trois verdicts - tenu, approché, ignoré.
-- **4 min - une relance**, sur la ligne la plus mal tenue.
+- **10 min - écrire la charte** : cinq listes de valeurs, `specs/DESIGN.md`.
+- **6 min - reprendre le prompt d'EX-02 et générer** : les trois blocs, la charte entière, Stitch.
+- **5 min - vérifier les divergences et leur type** : tenu, approché, ignoré.
+- **4 min - compléter le prompt et relancer** : la ligne manquante va à la spec ou à la charte.
 - **5 min - débrief** avec le voisin d'à côté, puis la trace.
 
 ---
@@ -1298,7 +1298,7 @@ Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran**
 
 <!-- _class: exercise -->
 
-## EX-03 - Une relance exécutable, en quatre morceaux
+## EX-03 - La ligne qu'on ajoute, en quatre morceaux
 
 - **Le verbe** : retire, remplace, affiche, ajoute. Un seul, à l'impératif.
 - **L'objet nommé** : « la carte produit », pas « le bloc du haut ». Ce qui n'a pas de nom ne se corrige pas.
@@ -1311,12 +1311,13 @@ Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran**
 
 <!-- _class: exercise -->
 
-## EX-03 - La relance, mot pour mot
+## EX-03 - Trois types de divergence, trois endroits où corriger
 
-- **Sur une couleur** : « Remplace la couleur du bouton d'ajout par `#1f7a3d`, celle que la charte réserve à l'action. Ne change rien d'autre. Ensuite je vérifie le fond du bouton à la pipette. »
-- **Sur un espacement** : « Ramène à 16 px l'espace entre deux cartes produit ; la charte n'autorise que 4, 8, 16 et 24. Ne change rien d'autre. Ensuite je vérifie la valeur au navigateur. »
-- **Sur un interdit** : « Retire les étoiles de note des cartes produit ; la charte et la fiche les interdisent. Ne change rien d'autre. Ensuite je vérifie qu'elles ont disparu. »
-- **Une seule se joue** : celle de la ligne la plus mal tenue. Pas trois, pas dix - une chose à la fois, consignée.
+- **Contenu manquant** : la spec ne le dit pas. La ligne va dans la spec.
+- **Style non tenu** : la charte le dit, l'écran l'ignore. La ligne va dans la charte, en valeur.
+- **Invention** : personne ne l'a demandé. L'interdit entre dans la charte, et la relance le retire.
+- **Une seule chose ajoutée** avant de relancer : deux, et la comparaison ne dit plus laquelle a pris.
+- **Deux captures datées**, `-divergences-v1` puis `-v2` : la comparaison porte sur les deux sorties, pas sur le souvenir.
 
 ---
 
@@ -1324,9 +1325,9 @@ Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran**
 
 ## EX-03 - Repli, rendu, dossier
 
-**Poste bloqué à l'étape 2 ?** Les trois écrans de `assets/ateliers/pack-ecrans/` remplacent la génération : vous confrontez le premier à votre charte, vous y jouez votre relance, et le troisième montre ce que deux passes changent. Vous prenez sinon la sortie du voisin d'à côté, et vous faites tout le reste dessus.
+**Poste bloqué à l'étape 2 ?** Les trois écrans de `assets/ateliers/pack-ecrans/` remplacent la génération : vous confrontez le premier à votre charte, vous complétez le prompt, et le troisième montre ce que deux passes changent. Vous prenez sinon la sortie du voisin d'à côté, et vous faites tout le reste dessus.
 
-**Rendu en fin d'atelier :** `specs/DESIGN.md`, la demande telle qu'envoyée, la capture datée, le tableau de confrontation, la grille en quatre axes, la relance, la ligne « reste à redemander ».
+**Rendu en fin d'atelier :** `specs/DESIGN.md`, le prompt en deux versions, les deux captures datées, le tableau des divergences, la ligne « reste à redemander ».
 
 *Dossier de l'atelier : la spec du chapitre 02, la fiche Panier Local (§ V), le dépôt.*
 
@@ -1339,21 +1340,20 @@ Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran**
 **Éléments attendus**
 
 - Une charte de **cinq listes**, sans un adjectif : chaque ligne porte une valeur qui se mesure.
-- La demande envoyée = les trois blocs d'EX-02, la charte entière, la phrase ; rien n'est réécrit pour l'occasion.
-- Une ligne de confrontation par décision, un verdict parmi trois ; un « approché » est chiffré.
-- Une relance en quatre morceaux, visant une décision de la charte.
-- Les deux derniers axes de la grille **restent vides** : ils remplissent « reste à redemander ».
+- Un prompt **v1** = les trois blocs d'EX-02, la charte entière, la phrase ; un **v2** = le v1 plus une ligne.
+- La ligne ajoutée est **du bon côté** : spec pour le contenu, charte pour le style.
+- Une ligne par décision, avec verdict **et** type de divergence ; un « approché » est chiffré.
+- Deux captures datées, et une comparaison qui dit ce qui a bougé.
 
 **Erreurs fréquentes**
 
-- Une charte d'intentions : la machine la remplit avec ses valeurs, et vous ne pouvez plus rien lui reprocher.
+- Une charte d'intentions : la machine la remplit avec ses valeurs.
 - Recopier les valeurs de l'exemple du chapitre au lieu de trancher les siennes.
-- Confronter le design à la spec : c'est déjà vérifié au chapitre 02.
-- Un verdict « à peu près », ou la charte retouchée en cours de route.
+- Relancer sans avoir complété le prompt : la sortie ne peut pas changer.
+- Un verdict « à peu près », ou trois lignes ajoutées d'un coup.
 
-**Une charte en valeurs rend chaque couleur, chaque taille et chaque espacement accusables : ce qui n'y est pas a été décidé par la machine.**
+**Ce qui manque à l'écran manque au prompt : le style renvoie à la charte, le contenu à la spec.**
 
-<!-- 30 diapositives · ~15 min de projection (jour 1 : cours 30 min, reprise outillée 30 min, EX-03 joué 40 min à 13 h 30) · exercices projetés : EX-03 (énoncé + 3 diapos de méthode + repli + correction) -->
 ---
 
 

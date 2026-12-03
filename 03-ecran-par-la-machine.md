@@ -345,7 +345,7 @@ Une relance du type « refais-moi ça mieux » renvoie un écran neuf : vous 
 
 Le quatrième point est celui que l'on saute, et c'est le seul qui distingue une relance d'une envie. Notez la nuance avec le chapitre 04 : là-bas, la relance se construit à partir d'un rapport d'audit. Ici, **aucun capteur n'est encore branché** — la relance sort de votre fiche de contrôle, et elle se vérifie contre la spec et contre la fiche, pas contre un numéro de critère.
 
-Pourquoi **une seule** relance à l'atelier, et pas dix ? Parce qu'une relance ne compte que si elle est **consignée**. L'atelier en joue une, celle qui vise la ligne la plus mal tenue de la charte ; le chapitre 04 en fera jouer d'autres, bâties sur un rapport d'audit. Au-delà de trois, on ne pilote plus, on explore - et une exploration sans fiche ne laisse rien à montrer.
+Pourquoi **une seule** relance à l'atelier, et pas dix ? Parce qu'une relance ne compte que si elle est **consignée**. L'atelier en joue une : compléter le prompt, puis régénérer ; le chapitre 04 en fera jouer d'autres, bâties sur un rapport d'audit. Au-delà de trois, on ne pilote plus, on explore - et une exploration sans fiche ne laisse rien à montrer.
 
 ### B. La fiche de contrôle
 
@@ -375,48 +375,49 @@ Une capture n'est pas une preuve parce qu'elle montre quelque chose. Elle en est
 
 Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : une capture collée dans une messagerie n'est pas une trace (chapitre 06, IV). Le geste tient en une ligne : **une capture ne prouve que ce qu'elle nomme.**
 
-### EX-03 - Écrire la charte, puis la faire tenir (25 min, individuel, débrief 5 min)
+### EX-03 - Écrire la charte, générer, vérifier, relancer (25 min, individuel, débrief 5 min)
 
-**Contexte.** Votre spec est au dépôt depuis le chapitre 02 : elle dit **ce qui est à l'écran**. Il lui manque **comment c'est fait**. C'est la charte, et personne ne l'a encore écrite pour *Panier Local*. Vous l'écrivez ici, en valeurs, puis vous la donnez à un outil de maquettage avec la demande d'EX-02, et vous regardez ce qui tient.
+**Contexte.** Votre spec dit **ce qui est à l'écran** depuis le chapitre 02. Il lui manque **comment c'est fait** : la charte. Vous l'écrivez, vous générez avec les deux, vous regardez ce qui diverge, et vous complétez le prompt pour relancer.
 
 **Déroulé (25 min).**
 
-1. **10 min - la charte, en cinq listes.** Deux temps. **Relever, 4 min** : ouvrez une page que vous connaissez par cœur - la vôtre, celle d'une boutique, celle du centre - et relevez trois valeurs qu'elle utilise (deux couleurs, un espacement) et deux règles qu'elle enfreint. C'est l'exercice du regard, et on le fait sur une page familière pour ne pas mélanger deux gestes. **Choisir, 6 min** : les cinq listes du § II.G, pour *Panier Local*, en valeurs qu'une machine peut obéir. Quand la fiche *Panier Local*, § V, donne déjà une valeur, elle fait foi ; quand elle n'en donne pas, vous tranchez - une valeur choisie vaut mieux qu'une valeur juste que personne n'a posée. Le fichier se range sous `specs/DESIGN.md`, et c'est la charte en version écrite.
+1. **10 min - écrire la charte.** Les cinq listes du § II.G, pour *Panier Local*, en valeurs : couleurs en hexadécimal avec leur rôle, échelle d'espacement en pixels, trois tailles de texte, composants autorisés, interdits. Deux temps : **relever, 4 min** sur une page que vous connaissez (trois valeurs qu'elle utilise, deux règles qu'elle enfreint), puis **choisir, 6 min**. La fiche *Panier Local*, § V, fait foi quand elle donne une valeur ; sinon vous tranchez. Le fichier se range sous `specs/DESIGN.md`.
 
-2. **6 min - la demande d'EX-02, charte comprise.** Vous ne réécrivez pas la demande : vous reprenez celle d'EX-02, les **trois blocs** tels quels, et vous collez la charte **entière** à la suite. Puis une seule phrase : « Génère l'écran décrit par ces blocs. Applique la charte à la lettre : couleurs, tailles, espacements, composants autorisés, rien d'autre. » Vous notez l'état de votre compte avant de cliquer, et vous lancez la génération dans Stitch. **Si votre poste n'ouvre pas l'outil**, vous partez des trois écrans de `assets/ateliers/pack-ecrans/`, ou de la sortie du voisin d'à côté, et vous faites tout le reste dessus.
+2. **6 min - reprendre le prompt d'EX-02 et générer.** La spec d'EX-02, les **trois blocs** tels quels, la charte **entière** derrière, puis une phrase : « Génère l'écran décrit par ces blocs. Applique la charte à la lettre : couleurs, tailles, espacements, composants autorisés, rien d'autre. » Vous notez l'état du compte avant de cliquer, et vous générez dans Stitch.
 
-3. **5 min - la confrontation, ligne par ligne.** Ce n'est plus la fiche que l'on confronte, c'est **votre charte** : une ligne par décision écrite, et un verdict pris dans cette liste et dans aucune autre - **tenu**, **approché**, **ignoré**. « Approché » veut dire une valeur voisine, et il se chiffre : 15 px au lieu de 16, un vert presque le vôtre. Ce qui se mesure se mesure : la couleur à la pipette, la taille en pixels, l'espacement à la règle du navigateur. Nommez et datez la capture : `AAAAMMJJ-HHMM-charte-premiere-sortie.png`. Puis la grille du § IV.A, en quatre axes : vous la remplissez, et **les deux derniers - états, accès - restent vides**, parce que ni la spec ni la charte ne les portent. Ce n'est pas un oubli de la grille : c'est ce qui remplira la ligne « reste à redemander ».
+3. **5 min - vérifier les divergences, et leur type.** Une ligne par décision de la charte, un verdict - **tenu**, **approché**, **ignoré** - et un **type**, qui dit où la correction ira : **contenu manquant** (la spec ne le dit pas), **style non tenu** (la charte le dit, l'écran l'ignore), **invention** (personne ne l'a demandé). « Approché » se chiffre : 15 px au lieu de 16, un vert presque le vôtre. Capture datée et nommée : `AAAAMMJJ-HHMM-divergences-v1.png`.
 
-4. **4 min - une relance, sur la ligne la plus mal tenue.** Une seule, et elle porte sur une décision de la charte, pas sur un goût. Elle s'écrit en quatre morceaux, comme au § V.A : le verbe, l'objet nommé, le périmètre figé, l'observable. Vous la jouez, et vous remplissez la colonne *Obtenu*.
+4. **4 min - compléter le prompt, relancer.** La ligne qui manque va **dans la spec** si c'est du contenu, **dans la charte** si c'est du style. Vous relancez la génération avec le prompt complété, vous nommez la seconde capture `AAAAMMJJ-HHMM-divergences-v2.png`, et vous dites ce qui a bougé et ce qui n'a pas bougé.
 
 5. **5 min - débrief** avec le voisin d'à côté, puis la trace.
 
-**Livrables, rendus en fin d'atelier :** `specs/DESIGN.md` avec ses cinq listes, la demande telle qu'elle a été envoyée (les blocs d'EX-02, la charte, la phrase), la capture datée, le tableau de confrontation avec ses verdicts, la grille en quatre axes dont les deux derniers restent vides, la relance, et **une ligne « reste à redemander »** : ce que l'écran attend que ni la spec ni la charte ne disent.
+**Livrables, rendus en fin d'atelier :** `specs/DESIGN.md`, le prompt dans ses deux versions, les deux captures datées, le tableau des divergences avec verdict et type, la ligne ajoutée, et **une ligne « reste à redemander »** : ce que l'écran attend que ni la spec ni la charte ne disent.
 
-**Contraintes.** On ne retouche pas la charte après avoir vu le design : chaque retouche détruit la comparaison, et vous ne savez plus si l'écart vient de la machine ou de vous. On ne corrige pas l'export à la main. On ne joue qu'une relance : c'est le temps qui le décide, et surtout la leçon - une chose à la fois, consignée. On ne met rien de réel dans l'outil.
+**Contraintes.** On n'ajoute **qu'une chose** entre les deux générations : deux, et la comparaison ne dit plus laquelle a pris. On ne corrige pas l'export à la main. On ne réécrit pas la spec d'EX-02 pour l'occasion. On ne met rien de réel dans l'outil.
 
 <details>
 <summary>Voir la correction</summary>
 
 **Éléments attendus.**
 
-- La charte tient en **cinq listes**, et pas un adjectif n'y figure : chaque ligne porte une valeur qui se mesure - des couleurs en hexadécimal avec leur rôle, une échelle d'espacement en pixels, trois tailles de texte, les composants autorisés, les interdits.
+- La charte tient en **cinq listes**, et pas un adjectif n'y figure : chaque ligne porte une valeur qui se mesure.
 - Les **interdits** reprennent ceux de la fiche *Panier Local*, § V, traduits en lignes qu'une machine peut lire : note, promotion, photo, stock, avis, tout ce qui suppose un compte.
-- La demande envoyée se compose des **trois blocs d'EX-02 non réécrits**, de la charte **entière** et de la phrase. Ce qui manque à cette pile est exactement ce que la machine décidera.
-- Le tableau de confrontation porte **une ligne par décision de la charte**, avec un verdict parmi les trois. Un « approché » sans chiffre est une impression déguisée.
-- La **relance** porte ses quatre morceaux et vise une décision de la charte : une couleur, un espacement, un composant de trop.
-- Les deux derniers axes de la grille sont **vides, et assumés** : les états et les accès ne s'obtiennent pas en mieux demandant. La ligne « reste à redemander » les nomme.
+- Le prompt **v1** se compose des trois blocs d'EX-02 non réécrits, de la charte entière et de la phrase ; le prompt **v2** est le v1 plus **une** ligne.
+- La ligne ajoutée est **du bon côté** : dans la spec quand c'est du contenu, dans la charte quand c'est du style, et en valeur quand elle va dans la charte.
+- Le tableau porte **une ligne par décision**, un verdict parmi trois et un type ; un « approché » sans chiffre est une impression déguisée.
+- Deux captures datées, et une comparaison qui dit **ce qui a bougé**.
+- La ligne « reste à redemander » nomme les **états** - vide, chargement, erreur - que ni la spec ni la charte ne portent.
 
 **Erreurs fréquentes.**
 
-- **Écrire une charte d'intentions.** « Sobre », « moderne », « chaleureux » : la machine les remplit avec ses propres valeurs, et vous ne pouvez plus rien lui reprocher, faute d'avoir écrit ce que vous vouliez.
-- **Recopier la charte du chapitre.** Les valeurs du § III.B sont un exemple de forme, pas une charte à reprendre : elles ne décident rien de votre écran, et la confrontation devient un exercice de copie.
-- **Confronter le design à la spec.** La spec a déjà été vérifiée au chapitre 02. Ce que cette séance mesure, c'est si une charte écrite tient devant la machine.
+- **Écrire une charte d'intentions.** « Sobre », « moderne » : la machine les remplit avec ses propres valeurs, et vous ne pouvez plus rien lui reprocher.
+- **Recopier les valeurs du chapitre.** Celles du § III.B sont un exemple de forme, pas une charte à reprendre.
+- **Confronter le design à la spec.** La spec est déjà vérifiée au chapitre 02 ; ici on mesure la charte.
+- **Relancer sans avoir complété le prompt.** La sortie ne peut pas changer, et le compte s'entame pour rien.
+- **Compléter au hasard.** « Plus aéré » ajouté à la spec ne se vérifie pas plus que dans une relance.
 - **Un verdict « à peu près ».** Trois verdicts existent, aucun ne veut dire « j'aurais dit mieux ».
-- **Retoucher la charte en cours de route.** La comparaison meurt à la première retouche.
-- **Remplir les cases états et accès de la grille à la main.** On écrit ce qu'on espère, pas ce qu'on a vu, et la ligne « reste à redemander » perd son objet.
 
-**Ce qu'il faut retenir.** Une charte écrite en **valeurs** rend chaque couleur, chaque taille et chaque espacement accusables : ce qui est dans le fichier a été décidé par vous, ce qui n'y est pas a été décidé par la machine. C'est la même leçon qu'au chapitre 02, appliquée au style au lieu du contenu.
+**Ce qu'il faut retenir.** Ce qui manque à l'écran manque au **prompt** : la divergence de style renvoie à la charte, la divergence de contenu à la spec. Compléter l'entrée vaut mieux que redemander la sortie.
 
 </details>
 
@@ -468,7 +469,7 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 - C. À quelle date elle a été faite, avec quel outil
 - D. Combien de temps l'outil a mis à produire l'écran
 
-**5.** *Question ouverte (2-3 lignes).* Vous avez joué votre relance : elle n'a rien changé. Que consignez-vous, et qu'est-ce que cela change pour la suite de ces deux jours ?
+**5.** *Question ouverte (2-3 lignes).* Vous avez complété le prompt et relancé : la sortie n'a pas bougé. Que consignez-vous, et qu'est-ce que cela change pour la suite de ces deux jours ?
 
 <details>
 <summary>Vérifier ses réponses</summary>
