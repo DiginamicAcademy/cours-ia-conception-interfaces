@@ -2,7 +2,7 @@
 
 Cinq listes. Ce fichier se relit **avant** chaque demande, pas après la déception. Il se réutilise sans y toucher d'un écran à l'autre : le retoucher à chaque écran, c'est organiser soi-même la dérive des styles.
 
-**Relu le 04/12/2026 avant la reprise de cet exemple.** Référence : la carte produit d'une pépinière en vente directe - titre, producteur, catégorie, prix avec son unité, période de disponibilité. La fiche d'extrait de ce dépôt, `specs/donnees/catalogue-extrait.csv`, en tient lieu. Aucune capture de référence n'est jointe à ce dossier : il n'en a pas prise, et il ne le dit pas autrement.
+**Relu le 04/12/2026 avant la reprise de cet exemple.** Référence : la carte produit d'une pépinière en vente directe - titre, producteur, catégorie, prix avec son unité, période de disponibilité. La fiche d'extrait de ce dépôt, `specs/donnees/catalogue-extrait.csv`, figée le 03/12/2026, en tient lieu. Aucune capture de référence n'est jointe à ce dossier : il n'en a pas prise, et il ne le dit pas autrement.
 
 ## 1. Couleurs (hexadécimal + rôle)
 
@@ -13,13 +13,26 @@ Cinq listes. Ce fichier se relit **avant** chaque demande, pas après la décept
 | Fond de page | #f6f4ee | page entière |
 | Fond de carte / zone | #fffef8 | résultats, panier, messages |
 | Erreur / alerte | #a13a2f | état d'erreur, badge « Fermé » |
-| Désactivé | #98938a | bouton neutralisé, mention secondaire |
+| Désactivé / bordure | #98938a | bouton neutralisé, bordure de champ et de carte |
 
-Compte : **une** couleur d'action, **une** couleur d'alerte, **quatre** neutres (texte, fond de page, fond de carte, secondaire). Ce sont les rôles porteurs de sens qu'on compte, pas les nuances : blanc et noir ne sont pas ici deux couleurs de plus, ce sont deux bornes qu'on n'emploie pas.
+**Couples fond et texte autorisés**, mesurés sur les valeurs du tableau. Un couple que cette table ne liste pas est une dette, comme une couleur hors du tableau :
+
+| Couple | Ratio mesuré | Ce qu'il autorise |
+|---|---|---|
+| #2d2a26 sur #f6f4ee | 12,98:1 | tout le texte courant de la page |
+| #2d2a26 sur #fffef8 | 14,13:1 | le texte des cartes, du panier, des messages |
+| #556b2f sur #f6f4ee | 5,41:1 | libellé d'accent posé sur la page |
+| #556b2f sur #fffef8 | 5,89:1 | libellé d'accent posé sur une carte |
+| #fffef8 sur #556b2f | 5,89:1 | le texte du bouton d'action |
+| #a13a2f sur #fffef8 | 6,57:1 | le message d'erreur et le badge « Fermé » |
+
+**La couleur ne porte jamais, seule, une information.** Un statut s'écrit en mots : le badge dit « Fermé », il n'est pas seulement rouge ; une ligne sans prix dit qu'elle n'a pas de prix, il ne suffit pas de laisser la place vide. Le chapitre 04 compte ces lignes, la charte les écrit avant.
+
+Compte : **une** couleur d'action, **une** couleur d'alerte, **quatre** neutres (texte, fond de page, fond de carte, désactivé). Ce sont les rôles porteurs de sens qu'on compte, pas les nuances : blanc et noir ne sont pas ici deux couleurs de plus, ce sont deux bornes qu'on n'emploie pas.
 
 Une valeur couleur dans le CSS qui n'est pas dans ce tableau est une dette, même « à deux digits près ». Ni blanc pur (#ffffff), ni noir pur (#000000).
 
-**Borne d'emploi du gris secondaire :** #98938a ne sort pas de son rôle non textuel (bordure de champ et de carte, bouton neutralisé). Posé en texte sur le fond de page, il tombe à **2,78:1** - sous le 4,5:1 du texte courant comme sous le 3:1 des limites d'interface. Une mention secondaire s'écrit en #2d2a26, pas en gris.
+**Borne d'emploi du gris #98938a :** il ne sort pas de son rôle non textuel (bouton neutralisé, bordure de champ et de carte). Posé en texte sur le fond de page, il tombe à **2,78:1** - sous le 4,5:1 du texte courant : une mention secondaire s'écrit en #2d2a26, jamais en gris. Posé en bordure, il mesure **3,02:1** sur le fond de carte et **2,78:1** sur le fond de page. Le premier passe le 3:1 des limites d'interface (WCAG 2.2, 1.4.11), le second ne le passe pas. C'est une **dette de cet exemple**, écrite ici au lieu d'être présentée comme une zone sûre : la corriger demanderait une valeur plus foncée, et cette valeur n'existe pas encore dans le tableau.
 
 ## 2. Espacements (px, échelle unique)
 
