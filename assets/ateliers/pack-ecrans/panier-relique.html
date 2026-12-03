@@ -35,9 +35,16 @@
         arbitrage de forme, donc arbitrage formateur.
      8. Montants sans separateur de milliers : au-dela de 1000 euros, l'affichage
         devient "1234,56 €". Hors barème de l'atelier, donc non traite.
-     9. Rien n'a ete instrumente : ni passage clavier, ni lecteur d'ecran, ni
-        outil automatique. Les verdicts de ce pack sont visuels et calcules (voir
-        REGISTRE.md), pas mesures sur un navigateur.
+     9. Etiquettes des trois champs de quantite non nommees : le capteur signale
+        chaque "-" et chaque "+" comme "etiquette non descriptive" (WCAG 2.4.4),
+        soit six fois par ecran. Le geste est evident a l'oeil, pas au lecteur
+        d'ecran qui annonce "bouton moins". Corriger ici supprimerait le defaut
+        que l'atelier sert a entendre : c'est la ligne "ce qu'on garde" du
+        REGISTRE.md, pas un oubli.
+    10. Aucun passage clavier ni lecteur d'ecran n'a ete lance en salle. Les cotes
+        et les contrastes de ce pack ont en revanche ete mesures dans Chromium
+        (les valeurs figurent au REGISTRE.md et le capteur les rend), mais les
+        autres verdicts restent visuels et calcules.
 
      Monofichier, aucune requete, CSS et JS reels. Ouvre-le par double-clic.
      Piece du pack : panier-brut.html, panier-relance.html, REGISTRE.md.
