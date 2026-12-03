@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <!--
-  SORTIE D'OUTIL, NON RELUE.
+  SORTIE D'OUTIL, NON RELUE, PROVENANCE INCONNUE.
 
-  Ce fichier est laissé tel qu'il est sorti de la machine : aucune relecture,
-  aucune correction, aucun capteur lancé dessus depuis. Il sert de matiere a
-  audit, pas de modele.
+  Provenance : ce fichier n'est pas sorti du prompt conserve dans prompts/v1.md,
+  et rien ne dit d'aucun appel il est sorti. Aucun journal, aucun outil nomme,
+  aucune date d'appel ne sont gardes ici. Les dix lignes qu'il affiche, avec
+  leurs prix, unites et dates, ne figurent dans aucune version conservee du
+  prompt (celle du commit 8363fa1 en nomme quatre, celle d'aujourd'hui deux).
+  C'est un item pour la colonne « invente » de controles/fiche-de-controle.md.
 
-  Ecart connu avec specs/SPEC-recherche.md : la spec impose un ordre de resultats
-  (alphabete par produit, puis par producteur) ; ce fichier n'en applique aucun,
-  il affiche les lignes dans l'ordre du CSV. Cherche les autres avant de les lire :
-  deux sections affichees ne sont pas demandees, et une troisieme nomme un ecran
+  Etat : aucune correction, ni html-validate ni Lighthouse lances dessus. Les
+  lignes ci-dessous ne sont pas une revue de la page, elles disent seulement où
+  chercher. Il sert de matiere a audit, pas de modele.
+
+  Ecarts connus avec specs/SPEC-recherche.md : la spec impose un ordre de
+  resultats (alphabete par produit, puis par producteur) ; ce fichier n'en
+  applique aucun, il rend les lignes dans l'ordre du fichier de donnees, la
+  fermee en dernier. Cherche les autres avant de les lire : deux sections
+  affichees ne sont pas demandees, et un paragraphe du squelette nomme un ecran
   que la Frontiere de la spec exclut.
 
   Donne : copie en dur de specs/donnees/catalogue-extrait.csv, faite le 03/12/2026
