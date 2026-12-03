@@ -830,7 +830,78 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## C. Ce qu'elle ne dit pas
+## C. Le logo : versions, taille, zone de protection
+
+- Plusieurs **versions** : horizontale, empilée, symbole seul (favicon, avatar), monochrome, inversée pour fond sombre. La charte dit laquelle va où.
+- Une **taille minimale**, en pixels à l'écran et en millimètres pour l'imprimé : en dessous, le nom devient illisible et les détails se bouchent.
+- Une **zone de protection** sur les quatre côtés, exprimée dans une unité du logo - la hauteur d'une lettre du nom, par exemple.
+- C'est ce qui empêche le titre d'un écran de venir coller la marque.
+- Une génération redessine le logo de mémoire et l'étire pour remplir une case : ces trois règles sont exactement ce qu'elle ignore.
+
+---
+
+## D. Le logo : ce qu'on n'a pas le droit d'en faire
+
+- **Déformer** : étirer ou comprimer pour remplir une case, changer les proportions.
+- **Recolorer** hors des versions prévues, ou ajouter dégradé, ombre, contour.
+- **Recomposer** : déplacer le symbole, changer la police du nom, réécrire le nom à côté.
+- **Poser sur un fond non autorisé** : photo, motif, couleur d'accent.
+- **Utiliser une capture d'écran** quand le fichier vectoriel existe.
+- Chaque ligne se vérifie sur le rendu, sans jugement de goût : c'est ce qui rend une charte utilisable.
+
+---
+
+## E. Les couleurs : deux ou trois, jamais l'arlequin
+
+- **Une couleur d'accent, deux neutres, et l'on s'y tient.**
+- Six teintes saturées ne rendent pas un écran plus riche : elles le rendent bruité.
+- **Effet arlequin** : chaque bloc a sa couleur, donc plus aucune couleur ne signale quelque chose.
+- Les neutres ne se comptent pas : fond, surface, texte et ses deux niveaux sont une même teinte à plusieurs valeurs de clarté.
+- Ce qui compte est le nombre de couleurs qui **veulent dire quelque chose**.
+
+---
+
+## F. Trois questions suffisent à fixer une palette
+
+- **Quel fond, quelle surface dessus ?** La même teinte à deux valeurs : page légèrement grise et cartes blanches, ou l'inverse.
+- **Quelle couleur de texte, et ses niveaux ?** Principal, secondaire, tertiaire. Bootstrap 5.3 : les deux derniers sont le premier à 75 % et 50 % d'opacité.
+- **Quel accent, et à quoi sert-il ?** L'action principale, rien d'autre. Une alerte a sa propre couleur et ne sert qu'à alerter.
+- La charte donne les **codes** (hexadécimal, CMJN) et les **couples fond et texte autorisés**.
+- Et elle interdit à la couleur de porter seule une information : un rouge sans mot ni icône disparaît pour qui ne distingue pas le rouge.
+
+---
+
+## G. La police : une famille, deux ou trois graisses
+
+- **Une famille** pour toute l'interface, deux au maximum (titres, texte), jamais trois.
+- Trois critères de choix : les **graisses** disponibles, la **lisibilité en petit corps**, la **licence**.
+- Une police n'est pas libre parce qu'elle s'affiche dans un navigateur : la plupart s'achètent, et certaines licences interdisent l'usage web.
+- **Deux graisses** suffisent presque toujours : une normale, une plus forte.
+- Une troisième graisse employée une seule fois n'est pas une hiérarchie, c'est une exception.
+
+---
+
+## H. L'échelle, et le repli qui sauve la page
+
+- **Trois tailles** sur un écran, produites par un rapport - 1,125, 1,25 ou 1,333 - et non choisies une par une.
+- Bootstrap fait autrement : 2,5 / 2 / 1,75 / 1,5 / 1,25 / 1 rem. Ce qui compte est qu'il y ait une suite.
+- Deux réglages suivent toujours : l'**interligne** (1,5 chez Bootstrap) et la **longueur de ligne**, comptée en caractères.
+- **Pile de repli** obligatoire, dans l'ordre : `system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`.
+- Le rendu ne sera pas identique, et ce n'est pas la question : le texte reste lisible et la page ne s'effondre pas.
+
+---
+
+## I. Les espacements et la grille
+
+- **Espacement par pas** : une suite finie, 0 / 4 / 8 / 16 / 24 / 48 px chez Bootstrap 5.3.8, et rien hors échelle.
+- Le pas doit être **unique** : « 13 px ici, 21 plus bas » est exactement ce qu'une échelle interdit.
+- **Grille de composition** : 12 colonnes sur un écran large, 8, 4, avec gouttière et marges.
+- Convention de métier, pas un standard, et elle ne se voit pas sur le rendu : elle explique les alignements.
+- Rien à voir avec la **grille d'audit** du § IV, qui est une liste de contrôle à quatre axes.
+
+---
+
+## J. Ce qu'elle ne dit pas
 
 Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre choses qui décident de l'usage :
 
@@ -841,7 +912,7 @@ Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre ch
 
 ---
 
-## D. Ce que la machine peut en recevoir
+## K. Ce que la machine peut en recevoir
 
 On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, des Pantone, des « à utiliser avec sobriété ». Ce qui se transmet, ce sont des **valeurs** :
 
@@ -851,14 +922,6 @@ On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, de
 4. la liste des composants autorisés ;
 5. la liste des interdits, la plus utile des cinq.
 
----
-
-## E. Choisir ces valeurs, et non les recopier
-
-- **Couleurs, par rôle** : fond, surface, texte, texte secondaire, action, alerte. Un seul accent, le reste est la même couleur à plusieurs niveaux.
-- **Espacement, par pas** : une suite finie, 0 / 4 / 8 / 16 / 24 / 48 px chez Bootstrap 5.3.8, et rien hors échelle.
-- **Typographie, par rapport** : 1,125, 1,25 ou 1,333 ; trois tailles suffisent, interligne 1,5, longueur de ligne comptée en caractères.
-- **Grille de composition** : 12 colonnes, 8, 4. Convention de métier, pas un standard, et rien à voir avec la grille d'audit.
 
 ---
 

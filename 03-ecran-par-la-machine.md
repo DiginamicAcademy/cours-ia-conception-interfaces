@@ -97,7 +97,59 @@ Trois objets voisins se confondent en entretien, et ne se remplacent pas :
 - la **charte graphique** est la règle qui encadre cette matière : où, comment, avec quoi, et ce qui est interdit ;
 - le **design system** est l'outillage d'un produit : des composants (bouton, champ, carte) et les valeurs qui les font tenir ensemble.
 
-### B. Ce qu'elle ne dit pas
+### B. Le logo, et ce qu'on n'a pas le droit d'en faire
+
+Le logo est l'élément que la charte protège le plus, et celui qu'une génération abîme le plus vite : elle le redessine de mémoire, l'étire pour remplir une case, le repose sur une photo chargée. Une charte répond à trois questions, dans cet ordre.
+
+**Quelle version, où ?** Un logo existe en plusieurs versions : horizontale (symbole et nom côte à côte), empilée, réduite au symbole seul pour un favicon ou un avatar, monochrome pour un fond uni, inversée pour un fond sombre. La charte dit laquelle va où ; le rendu n'a plus à choisir.
+
+**Quelle taille minimale ?** En dessous d'une certaine largeur, souvent donnée en pixels à l'écran et en millimètres pour l'imprimé, le nom devient illisible et les détails se bouchent. Cette valeur se mesure, elle ne s'apprécie pas.
+
+**Quelle zone de protection ?** Un logo ne touche rien. La charte définit une marge, exprimée dans une unité du logo lui-même (la hauteur d'une lettre du nom, par exemple), à respecter sur les quatre côtés. C'est ce qui empêche le titre d'un écran de venir coller la marque, et c'est la première chose qu'un rendu généré ignore.
+
+Reste la liste des interdits, la plus utile parce qu'elle se vérifie sur le rendu, ligne à ligne :
+
+- **ne pas déformer** : étirer ou comprimer pour remplir une case change les proportions, et cela se voit ;
+- **ne pas recolorer** hors des versions prévues, ni appliquer un dégradé, une ombre ou un contour ;
+- **ne pas recomposer** : déplacer le symbole, changer la police du nom, réécrire le nom à côté du logo ;
+- **ne pas poser le logo sur un fond absent de la liste** : photo, motif, couleur d'accent ;
+- **ne pas utiliser une capture d'écran** du logo quand le fichier vectoriel existe : la capture se pixellise et vieillit au premier changement.
+
+### C. Les couleurs : deux ou trois, jamais l'arlequin
+
+La règle de travail de ce cours tient en une ligne : **une couleur d'accent, deux neutres, et l'on s'y tient**. Une interface qui emploie six teintes saturées ne paraît pas plus riche, elle paraît bruitée, et l'oeil ne sait plus ce qui compte. C'est l'effet arlequin : chaque bloc a sa couleur, donc plus aucune couleur ne signale quelque chose.
+
+Les neutres ne se comptent pas dans les deux ou trois : le fond, la surface d'une carte, le texte et ses deux niveaux sont des variations d'une même teinte, pas des couleurs. Ce qui compte est le nombre de couleurs qui **veulent dire quelque chose**.
+
+Trois questions suffisent à fixer une palette.
+
+- **Quel fond, et quelle surface dessus ?** Souvent la même teinte à deux valeurs de clarté : une page légèrement grise et des cartes blanches, ou l'inverse.
+- **Quelle couleur de texte, et ses niveaux ?** Un texte principal, puis un secondaire et un tertiaire qui en dérivent au lieu d'être choisis à part. Bootstrap 5.3 ne connaît que ces trois rôles : texte principal, secondaire à 75 % d'opacité, tertiaire à 50 %.
+- **Quel accent, et à quoi sert-il ?** L'action principale, et rien d'autre. Une couleur d'alerte existe, mais elle ne sert qu'à alerter : un accent qui décore un titre en même temps qu'il signale le bouton ne signale plus rien.
+
+Trois choses doivent figurer dans la charte, et pas seulement sur une capture d'écran : les **codes** (hexadécimal à l'écran, CMJN pour l'imprimé), les **couples fond et texte autorisés**, et la règle qui interdit à la couleur de porter seule une information. Un état d'erreur rouge sans mot ni icône disparaît pour qui ne distingue pas le rouge : c'est l'accessibilité du chapitre 04, et une charte qui l'ignore fabrique des écrans non conformes avec des couleurs pourtant validées.
+
+### D. La police : une famille, deux ou trois graisses, une échelle
+
+Une charte typographique tient en quatre décisions, et chacune se vérifie sur le rendu.
+
+**La famille.** Une seule pour toute l'interface, deux au maximum (une pour les titres, une pour le texte), jamais trois. Elle se choisit sur trois critères : les **graisses** disponibles, la **lisibilité en petit corps**, et la **licence**. Une police n'est pas libre parce qu'elle s'affiche dans un navigateur : la plupart des polices d'entreprise s'achètent, et certaines licences interdisent l'usage web ou la modification. Une charte qui nomme la police sans nommer sa licence ne sert à rien.
+
+**Les graisses.** Deux suffisent presque toujours : une normale, une plus forte. Une graisse intermédiaire employée une seule fois ne fabrique pas une hiérarchie, elle fabrique une exception. C'est aussi le levier le moins coûteux quand la famille n'en propose que deux.
+
+**L'échelle.** Trois tailles sur un écran, produites par un rapport - 1,125, 1,25 et 1,333 sont les trois conventions les plus répandues - et non choisies une par une. Bootstrap prend un autre chemin, un multiple de rem par niveau de titre (2,5 / 2 / 1,75 / 1,5 / 1,25 / 1 rem) : ce qui compte n'est pas la suite retenue, c'est qu'il y en ait une. Deux réglages l'accompagnent toujours : l'**interligne** du texte courant, 1,5 chez Bootstrap, et la **longueur de ligne**, qui se compte en caractères et non en pixels - passé une certaine mesure, l'oeil perd le début de la ligne suivante.
+
+**Le repli.** Une police web peut ne pas arriver : réseau coupé, fichier bloqué, droit expiré. La charte donne donc une **pile de repli**, dans l'ordre. Celle de Bootstrap 5.3 : `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif`. Le rendu ne sera pas identique, et ce n'est pas la question : il s'agit que le texte reste lisible et que la page ne s'effondre pas quand la police manque.
+
+### E. Les espacements et la grille
+
+**L'espacement, par pas.** Une échelle est une suite **finie** de valeurs dont on ne sort pas. Celle de Bootstrap 5.3.8 : 0, 4, 8, 16, 24 et 48 px, tout le reste étant un multiple d'un pas de 4. Le pas n'a pas besoin d'être joli, il doit être **unique** : « 13 px ici, 21 plus bas » est exactement ce qu'une échelle interdit. Ce que cela achète est double : le rythme se reproduit d'un écran à l'autre, et une machine qui reçoit cinq valeurs n'en invente pas une sixième.
+
+**La grille, par colonnes.** Une grille de composition, c'est un nombre de colonnes, une gouttière et des marges : douze colonnes sur un écran large, huit sur une tablette, quatre sur un téléphone. C'est une convention de métier, pas un standard, et elle ne se voit pas sur le rendu : elle explique seulement pourquoi deux blocs s'alignent et pourquoi un troisième ne s'aligne pas.
+
+À ne pas confondre avec la grille d'audit du § IV, qui est une liste de contrôle à quatre axes et n'a rien de graphique : dans ce cours, « grille » seule désigne celle de l'audit.
+
+### F. Ce qu'elle ne dit pas
 
 Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre choses qui décident pourtant de l'usage :
 
@@ -108,7 +160,7 @@ Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre ch
 
 C'est là que se sépare une page élégante d'une page utilisable, et c'est l'objet du reste de ce chapitre.
 
-### C. Ce que la machine peut en recevoir
+### G. Ce que la machine peut en recevoir
 
 On ne colle pas une charte dans un générateur : c'est un PDF avec un logo en courbes, des références Pantone et des phrases comme « à utiliser avec sobriété ». Ce qui se transmet, ce sont des **valeurs** :
 
@@ -117,20 +169,6 @@ On ne colle pas une charte dans un générateur : c'est un PDF avec un logo en c
 3. une échelle typographique : trois tailles suffisent pour un écran ;
 4. la liste des composants autorisés ;
 5. la liste des interdits, qui est la plus utile des cinq.
-
-### D. Choisir ces valeurs, et non les recopier
-
-Les cinq listes ci-dessus disent **quoi** transmettre. Reste à savoir d'où sortent les valeurs, parce que c'est là qu'un écran se décide. Quatre familles, quatre façons de choisir.
-
-**Les couleurs, par rôle.** On ne choisit pas une palette, on nomme des rôles : fond, surface (une carte posée sur le fond), texte, texte secondaire, action, alerte. Un seul accent. Le reste est une même couleur à plusieurs niveaux : Bootstrap 5.3 ne connaît que trois rôles de texte - principal, secondaire, tertiaire -, les deux derniers étant le premier à 75 % et à 50 % d'opacité. Un rôle se vérifie : chaque couleur de texte se mesure contre son fond, et le seuil est au chapitre 04.
-
-**L'espacement, par pas.** Une échelle est une suite **finie** de valeurs dont on ne sort pas. Celle de Bootstrap 5.3.8 : 0, 4, 8, 16, 24 et 48 px, tout le reste étant un multiple d'un pas de 4. Le pas n'a pas besoin d'être joli, il doit être **unique** : « 13 px ici, 21 plus bas » est exactement ce qu'une échelle interdit. Ce que cela achète est double : le rythme se reproduit d'un écran à l'autre, et une machine qui reçoit cinq valeurs n'en invente pas une sixième.
-
-**La typographie, par rapport.** Trois tailles suffisent sur un écran, parce qu'un écran se lit à une distance connue. On ne les prend pas au hasard : on choisit un **rapport** - 1,125, 1,25 et 1,333 sont les trois conventions les plus répandues - et on le suit. Bootstrap fait autrement, avec un multiple de rem par niveau de titre (2,5 / 2 / 1,75 / 1,5 / 1,25 / 1 rem) : ce qui compte n'est pas la suite retenue, c'est qu'il y en ait une. Deux réglages accompagnent toujours l'échelle : l'interligne du texte courant, 1,5 chez Bootstrap, et la longueur de ligne, qui se compte en caractères et non en pixels - passé une certaine mesure, l'oeil perd le début de la ligne suivante.
-
-**La grille, par colonnes.** Une grille de composition, c'est un nombre de colonnes, une gouttière et des marges : douze colonnes sur un écran large, huit sur une tablette, quatre sur un téléphone. C'est une convention de métier, pas un standard, et elle ne se voit pas sur le rendu : elle explique seulement pourquoi deux blocs s'alignent et pourquoi un troisième ne s'aligne pas. À ne pas confondre avec la grille d'audit du § IV, qui est une liste de contrôle à quatre axes et n'a rien de graphique : dans ce cours, « grille » seule désigne celle de l'audit.
-
-Quatre familles, donc quatre lignes dans votre `DESIGN.md` qui ne se recopient pas : elles se tranchent, se datent, et se relisent avant chaque demande.
 
 Ces cinq listes tiennent dans un fichier versionné à côté de la spec : c'est `DESIGN.md`, et c'est la section suivante.
 
