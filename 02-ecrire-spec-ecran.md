@@ -203,9 +203,7 @@ C'est du bricolage, et c'est exactement l'intérêt : une définition de fini n
 
 **Étape 3 - la spec part au dépôt (5 min).** Votre spec ne reste pas dans un brouillon : elle entre dans le dépôt, seule, avant toute génération. Rangez le fichier sous `specs/02-recherche-produits.md`, puis deux commandes : `git add specs/` et `git commit -m "spec: recherche produits, les trois blocs"`. Créez le dépôt avec `git init` une fois pour toutes si vous n'en avez pas encore. Rien d'autre ne part dans ce commit : ni capture, ni brouillon, ni le futur rendu. La section V dit ce que ce commit achète ; à cette étape, vous en avez besoin pour une seule raison - l'étape suivante génère, et ce qui sortira de la machine ne doit plus pouvoir se confondre avec ce que vous avez écrit.
 
-**Étape 4 - les deux rendus (5 min).** Le formateur lance les deux générations au projecteur, dans l'ordre : la demande vague d'abord, la demande en trois blocs ensuite. À cette étape vous ne pilotez rien : vous **regardez**, et vous notez ce que vous voyez.
-
-**Étape 5 - la grille (5 min).** Remplissez le tableau ci-dessous pour les deux rendus. Une case « inventé » se remplit même si le résultat vous plaît : la question n'est pas de savoir si c'est joli, mais **qui a décidé**.
+Le formateur lance ensuite les deux générations au projecteur, la demande vague d'abord, celle en trois blocs ensuite. Vous ne pilotez rien : vous **regardez** ce qui sort, et vous remplissez le tableau ci-dessous pour les deux rendus. Une case « inventé » se remplit même si le résultat vous plaît : la question n'est pas de savoir si c'est joli, mais **qui a décidé**.
 
 | Point comparé | Rendu de la demande vague | Rendu de la demande en trois blocs |
 | --- | --- | --- |

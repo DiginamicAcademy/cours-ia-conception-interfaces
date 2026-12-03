@@ -701,8 +701,6 @@ git commit -m "gen: rendu brut recherche produits (sortie d'outil, non relu)"
 - **Étape 1 (5 min)** — la demande la plus naturelle du monde, sur une ligne. Vous ne la corrigez pas.
 - **Étape 2 (10 min)** — la **même** demande, en trois blocs. Un croquis ASCII compte pour une ligne ; **deux** croquis valent mieux qu'un : deux hiérarchies, celle que vous retenez et celle que vous écartez.
 - **Étape 3 (5 min)** — la spec part **au dépôt, seule**, avant toute génération : `git add specs/` puis `git commit`.
-- **Étape 4 (5 min)** — les deux générations sont lancées au projecteur. Vous ne pilotez rien, vous notez.
-- **Étape 5 (5 min)** — la grille, pour les deux rendus.
 
 Vos deux demandes portent sur le **même** écran, au mot près. N'empruntez pas l'exemple du chapitre : c'est votre écran.
 
