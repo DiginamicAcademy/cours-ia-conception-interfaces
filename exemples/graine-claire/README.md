@@ -1,6 +1,6 @@
 # La Graine Claire - exemple de synthèse : les documents d'un projet d'écran, avant la machine
 
-**Ce dossier s'arrête au moment où les artefacts sont écrits, juste avant l'appel à l'outil.** Il montre à quoi ressemble le travail d'un projet d'écran une fois les documents posés : la fiche de poste, la spec, la charte, les données, le prompt assemblé. Ce qu'une machine en tire, et ce qu'on en vérifie, c'est ton travail, pas celui de l'exemple.
+**Ce dossier s'arrête aux artefacts : rien n'a été envoyé à une machine depuis qu'ils sont écrits.** Il montre à quoi ressemble le travail d'un projet d'écran une fois les documents posés - la fiche de poste, la spec, la charte, les données, le prompt assemblé. Ce qu'une machine en tire, et ce qu'on en vérifie, c'est ton travail, pas celui de l'exemple. Le seul fichier qui vienne d'une machine, `rendus/recherche.html`, est là comme matière d'audit : il est antérieur à ces documents et ne sort pas du prompt conservé ici.
 
 C'est un **exemple de synthèse**, pas un corrigé et pas un exercice à copier. Tout est fictif : boutique, producteurs, prix. Les données servent de source unique et vérifiable.
 
@@ -8,11 +8,11 @@ C'est un **exemple de synthèse**, pas un corrigé et pas un exercice à copier.
 
 1. `AGENTS.md` - la loi du lieu : une page, cinq rubriques. C'est ce que lit d'abord quiconque touche au projet.
 2. `specs/SPEC-recherche.md` - la demande d'écran : trois blocs, un croquis, la hiérarchie retenue **et celle qui a été écartée avec sa raison**, la frontière, les valeurs de contrôle, les quatre états, la définition de « fini ».
-3. `specs/DESIGN.md` - la charte : cinq listes de valeurs, relu et daté en tête, avec ce que l'échelle couvre et ce qu'elle déclare hors échelle.
-4. `specs/donnees/catalogue-extrait.csv` - les données sources : 10 lignes, une sans prix et fermée, une sans catégorie, deux « Menthe » à deux producteurs. Tout ce que l'écran pourra avancer se vérifie ici, et nulle part ailleurs.
-5. `prompts/v1.md` - le prompt **assemblé, pas rédigé** : les blocs de la spec, la charte entière, une phrase. `prompts/v2-une-ligne.md` - la ligne qu'on ajoute entre deux générations, et où elle migre.
-6. `controles/fiche-de-controle.md` - la fiche vide, avec ses colonnes verdict, type de divergence, preuve, et la ligne « ce qui reste non vérifié ».
-7. `rendus/recherche.html` - une **sortie d'outil, non relue**. Voir plus bas.
+3. `specs/DESIGN.md` - la charte : cinq listes de valeurs, relu et daté en tête, les couples fond et texte mesurés, ce que l'échelle couvre et ce qu'elle déclare hors échelle, et la dette qu'elle reconnaît.
+4. `specs/donnees/catalogue-extrait.csv` - les données sources : dix lignes, une sans prix et fermée, une sans catégorie, deux « Menthe » à deux producteurs. Tout ce que l'écran pourra avancer se vérifie ici, et nulle part ailleurs.
+5. `prompts/v1.md` - le prompt **assemblé, pas rédigé** : cinq sections de la spec, la charte entière, une phrase, et en tête ce qu'il ne contient pas et pourquoi. `prompts/v2-une-ligne.md` - la ligne qu'on ajoute entre deux générations, et où elle migre.
+6. `controles/fiche-de-controle.md` - la fiche vide : huit sections, les colonnes attendu / obtenu / verdict / type, la ligne « reste à redemander » et celle « ce qui reste non vérifié ».
+7. `rendus/recherche.html` - une **sortie d'outil, non relue**, antérieure à ces documents. Voir plus bas.
 
 ## Ce que ce dossier ne prouve pas
 
@@ -22,10 +22,13 @@ C'est la partie utile de la liste. Un exemple qui prétend avoir vérifié ce qu
 - **Aucune revue n'est faite à ta place.** Pas de grille de conformité remplie, pas de compte rendu tout cuit : la fiche de contrôle est vide parce que c'est toi qui la remplis.
 - **Aucun capteur n'a été lancé dans cet exemple.** Ni `html-validate`, ni Lighthouse : les commandes existent, elles sont écrites dans `AGENTS.md`, elles ne sont pas revendiquées ici.
 - **Aucune capture** : pas de dossier `captures/`, parce qu'une capture que personne n'a prise ne prouve rien.
+- **La sortie conservée n'a ni outil ni date.** Le cours demande, devant une production, de répondre « ça sort d'où ? » par une adresse de commit, un outil et une date. Ici, aucune des trois pièces n'est gardée : ce n'est pas un détail de rangement, c'est la trace qui manque, et elle se voit.
 
-## `rendus/recherche.html` : une sortie d'outil, non relue
+## `rendus/recherche.html` : une sortie d'outil, non relue, de provenance inconnue
 
 Ce fichier est laissé **tel qu'il est sorti**, sans relecture et sans correction, pour qu'il reste quelque chose à auditer. Il contient au moins un écart avec la spec - cherche-le dans la liste des résultats avant de lire cette phrase : la spec impose un ordre, cette page n'en applique aucun. Elle affiche aussi deux sections que la spec ne demande pas, et le nom d'un écran que la frontière exclut.
+
+Ce n'est **pas** la sortie du prompt de ce dossier. Il vient d'une version antérieure du prompt, conservée au commit `8363fa1`, et aucune version conservée ne donne les dix lignes du catalogue avec leurs prix, leurs unités et leurs dates - or la page les affiche. Le dépôt ne garde aucune trace de l'appel. Le fichier de données a peut-être été transmis à part ; rien ici ne permet de l'affirmer, rien ne permet de l'exclure. Tiens-le pour ce qu'il est : une sortie d'outil, dont la colonne « inventé » de la fiche de contrôle a la charge.
 
 Les données du CSV y sont recopiées en dur dans le script (une copie, datée du 03/12/2026, source : `specs/donnees/catalogue-extrait.csv`) : la page doit s'ouvrir hors ligne, donc elle ne peut pas lire le fichier.
 
@@ -33,7 +36,7 @@ Pour le faire tourner : double-clic sur le fichier, tout fonctionne hors ligne. 
 
 ## Ce que tu en gardes, ce que tu n'empruntes pas
 
-La **forme** se copie : les cinq rubriques de la fiche de poste, les trois blocs de la spec avec son croquis, les cinq listes de la charte, l'assemblage du prompt, les colonnes de la fiche de contrôle.
+La **forme** se copie : les cinq rubriques de la fiche de poste, les trois blocs de la spec avec son croquis, les cinq listes de la charte avec ses couples mesurés, l'assemblage du prompt, les colonnes de la fiche de contrôle.
 
 Le **contenu** ne se copie pas. N'emprunte pas cette spec pour ton écran : écris la tienne, sur ton contexte, avec tes valeurs de contrôle. Un écran qu'on n'a pas spécifié soi-même ne s'audite pas, il se subit.
 
