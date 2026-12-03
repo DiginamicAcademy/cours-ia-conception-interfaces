@@ -109,7 +109,7 @@ pour briller dans un compte rendu.
 - **Loi de Fitts** - le temps qu'il faut pour atteindre une cible dépend de sa taille et de la distance à parcourir. C'est l'un des motifs d'une taille minimale de cible ; le critère WCAG 2.5.8, lui, vise tout pointeur et non le seul tactile, et admet une exception d'espacement : des cibles plus petites passent si elles sont assez espacées.
 - **Heuristiques de Nielsen** - dix principes généraux d'utilisabilité énoncés par Jakob Nielsen : des règles de jugement, pas des contrôles, et donc pas une checklist. Elles jugent un écran à l'œil ; les huit signes du chapitre 05 jugent un fichier, avec un verdict rejouable.
 - **Loi de Jakob** - l'utilisateur passe l'essentiel de son temps sur d'autres sites et arrive chez vous avec ces habitudes. C'est exactement ce que reproduit un modèle entraîné sur le web : la fréquence commune, pas votre produit.
-- **Règle des trois clics** - « aucune information à plus de trois clics ». Énoncée sans aucune donnée depuis Zeldman en 2001, jamais étayée depuis : le nombre de clics ne prédit ni l'abandon ni la satisfaction (Porter, 2003 ; Nielsen Norman Group, 2019 - sources au chapitre 01). Ce qui prédit, c'est le scent informationnel et le repérage.
+- **Règle des trois clics** - « aucune information à plus de trois clics ». Relevée chez Zeldman en 2001, déjà répandue et sans une seule donnée, et à ce jour aucune étude publiée ne l'appuie : le nombre de clics ne prédit ni l'abandon ni la satisfaction (Porter, 2003 ; Nielsen Norman Group, 2019 - sources au chapitre 01). Ce qui prédit, c'est le scent informationnel et le repérage.
 
 ### C. Les mots de l'accessibilité
 

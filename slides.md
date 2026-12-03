@@ -384,11 +384,11 @@ Ces mots viennent avec des règles. L'une des plus répétées du web n'a jamais
 
 ## B. La règle des trois clics : aucune donnée publiée
 
-« Aucune information à plus de trois clics » - énoncée sans une seule donnée par Zeldman, *Taking Your Talent to the Web* (2001), et jamais étayée depuis.
+« Aucune information à plus de trois clics » - un mot d'ordre déjà répandu, relevé chez Zeldman, *Taking Your Talent to the Web* (2001), sans une seule donnée, et à ce jour aucune donnée publiée.
 
-- Joshua Porter (2003 - 44 utilisateurs, 620 tâches, 8 000 clics) : aucune corrélation entre clics et réussite. On ne renonce pas plus à 3 qu'à 12.
-- *Prioritizing Web Usability* (Nielsen et Loranger, 2006) : +600 % pour retrouver un produit, après une refonte qui comptait un clic de plus. Le gain vient de la refonte, pas du clic.
-- Deux mythes se contredisent : pas plus de trois clics, et pas plus de sept rubriques. Un catalogue un peu fourni ne tient pas les deux sans payer le prix ailleurs - 133 liens sur une page.
+- Joshua Porter (2003 - 44 utilisateurs, 620 tâches, plus de 8 000 clics) : aucune corrélation entre clics et réussite. On ne renonce pas plus à 3 qu'à 12.
+- *Prioritizing Web Usability* (Nielsen et Loranger, 2006) : +600 % pour retrouver un produit, après une refonte qui comptait un clic de plus. Le gain vient de la refonte, pas du clic. Chiffre cité, pas lu.
+- Deux mythes se contredisent : pas plus de trois clics, et pas plus de sept rubriques. Un catalogue un peu fourni ne tient pas les deux sans payer le prix ailleurs - le 133e lien d'une liste.
 
 Compter les clics, seuls, ne dit rien d'utile : cela dépend de la tâche, tous les clics ne se valent pas, et un décompte ne dit pas où l'on se perd. Ce qui tient porte un nom - le **coût d'interaction**, et le **scent informationnel**.
 
