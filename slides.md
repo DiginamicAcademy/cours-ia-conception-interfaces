@@ -414,7 +414,7 @@ Les dix heuristiques de Nielsen sont des règles de jugement, pas des contrôles
      correction). L'auto-quiz du chapitre (4 QCM + 1 ouverte) garde sa forme dans le PDF
      et n'est pas projeté. -->
 
-## D. Ce que vous gardez - la maquette
+## Ce que vous gardez - la maquette
 
 - La finition **tient lieu de substance** : c'est elle qui persuade, et elle persuade d'abord
 celui qui devait vérifier.
