@@ -1118,8 +1118,8 @@ qu'il autorise, la politique de données lue et datée.
 de la fiche. Ce que vous ne nommez pas est décidé à votre place.
 - Relecture en **quatre axes** : composants, données, états, accès. Le vide des deux derniers est
 une information, pas un oubli.
-- **Une relance, une chose à vérifier.** Une capture prouve ce qu'elle nomme, et ce qui décide est
-le rendu - jamais la réponse de la machine à propos d'elle-même.
+- **Une relance, une chose à vérifier.** Une capture prouve ce qu'elle nomme, **ou elle décore**.
+Ce qui décide est le rendu après la relance, jamais la réponse de la machine.
 
 ---
 
@@ -1565,15 +1565,15 @@ Aucune matière nouvelle n'est apportée : le jour 2 repart de ce qui tient dé
 ## H. Ce que vous gardez - les quatre etats
 
 - **Un écran n'est pas un écran, c'est quatre** : vide, chargement, erreur, cas limites. Chacun a
-son contenu, sa sortie, son ton.
+son contenu, sa sortie, son ton - et le blanc n'est pas un oubli, c'est un défaut.
 - L'état par défaut **n'est pas un oubli** : la machine reproduit la fréquence de ce qu'elle a
-appris, et cette substitution ne s'annonce pas.
+appris. **Ne pas demander les états, c'est les supprimer.**
 - L'accessibilité **se mesure** contre un référentiel nommé et daté : RGAA 4.1.2, WCAG 2.2,
 contraste 4,5:1 en texte courant, cible 24 × 24 pixels CSS.
-- Un audit automatique **laisse passer environ 30 % des barrières** et n'audite que l'état où on le
-lance : quatre états, quatre lancers.
-- La relance utile tient en quatre mots : **écart mesuré, critère nommé, correction attendue,
-périmètre figé.** C'est la re-mesure qui décide, pas la promesse de la machine.
+- Un rapport vert **n'est pas un écran accessible** : l'automatique laisse passer environ 30 % des
+barrières et n'audite que l'état où on le lance - quatre états, quatre lancers.
+- "Je te liste ce qui ne va pas" **est un capteur, pas une politesse** : la relance fait baisser le
+chiffre, et c'est le chiffre - pas la promesse de la machine - qui le dit.
 
 ---
 
@@ -2221,17 +2221,17 @@ Des points de contrôle, pas des points : l'atelier ne se note pas.
 
 ## N. Ce que vous gardez - tenir l'ecran
 
-- Un capteur est une **vérification hors de vous qui rend un verdict rejouable**. Votre œil, relu
-par votre œil, n'en est pas un.
-- **Deux capteurs, parce qu'ils sont aveugles de l'aveuglement de l'autre** : l'un juge le rendu
-réel, l'autre juge le fichier à la ligne près.
+- Un écran que rien ne surveille est du **code non surveillé qui se donne pour un livrable** : le
+remède est le même geste que pour le code, pas un regard plus attentif.
+- **Deux capteurs, choisis pour ce qu'ils mesurent, ce qu'ils pèsent et ce qu'ils installent** : ils
+sont aveugles l'un de l'autre, et sur dix candidats examinés quatre partagent le même moteur, six
+téléchargent un navigateur de 150 à 300 Mo.
 - La dette d'une interface générée **est là à la sortie de la machine** : tokens qui dérivent,
-composants dupliqués, fonctionnalités fantaisie. Elle se repère contre la spec, jamais contre le
-rapport.
-- **Datez, épinglez, gardez les sorties** : ce qui ne survivrait pas à l'outil doit être chez vous.
-Un commit pour la machine, un commit pour vous.
-- **Vous ne signez pas du code que vous n'avez pas lu.** La déclaration écrite dit ce qui a été
-généré, ce que vous avez vérifié, et **ce qui reste non vérifié** - la plus utile des trois lignes.
+composants dupliqués, fonctionnalités fantaisie. Elle se règle à l'heure où elle coûte peu.
+- **Un commit pour la machine, un commit pour vous** : c'est une preuve, pas une politesse. Datez,
+épinglez, gardez les sorties - le seul avenir de l'outil en ligne, c'est votre dépôt.
+- **Vous ne signez pas du code que vous n'avez pas lu.** La déclaration dit ce qui a été généré,
+par quoi, ce que vous avez vérifié, et **ce qui reste non vérifié** : la plus utile des quatre lignes.
 
 ---
 
