@@ -409,28 +409,23 @@ Les dix heuristiques de Nielsen sont des règles de jugement, pas des contrôles
 
 ---
 
-<!-- _class: exercise -->
+<!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, projetés tels quels,
+     une seule diapo. Consigne de Robin du 03/12 01:39 (un vrai récap, pas de diapo de
+     correction). L'auto-quiz du chapitre (4 QCM + 1 ouverte) garde sa forme dans le PDF
+     et n'est pas projeté. -->
 
-## Ce que vous gardez - vérifiez
+## D. Ce que vous gardez - la maquette
 
-Non noté. Répondez sans relire, deux minutes à l'oral.
-
-1. Toute la salle a validé la maquette en dix minutes : elle est prête à être codée.
-2. Une maquette plus fidèle est une meilleure question à poser à l'équipe.
-3. « Aucune information à plus de trois clics » : une règle, ou une intuition ?
-
----
-
-<!-- _class: correction -->
-
-## Ce que vous gardez - les réponses
-
-1. **Faux.** Vous avez voté sur l'écran de quelqu'un d'autre, pas sur votre intention. Ce que
-personne n'avait dit reste à décider, et c'est maintenant que ça coûte le moins cher.
-2. **Faux.** La fidélité est un niveau de question : plus l'écran est fini, plus il coûte à changer.
-On montre le niveau qui se discute encore.
-3. **Une intuition.** A ce jour aucune étude publiée ne l'appuie. Ce qui tient, c'est ce que le nom
-d'un lien promet - le scent - et savoir où l'on est.
+- La finition **tient lieu de substance** : c'est elle qui persuade, et elle persuade d'abord
+celui qui devait vérifier.
+- Un écran généré est rempli d'**hypothèses sans signe distinctif** : même police, même carte,
+même poids que vos décisions.
+- Le niveau de fidélité doit être **celui de la question posée** ; trop de finition déplace la
+discussion et fait grimper le coût d'abandon.
+- Quatre familles pour nommer un défaut : **hiérarchie et groupement, couleur et contraste, rythme
+des espacements, parcours**. Ce qui est nommé se transmet et se vérifie.
+- **États, validation, persistance, comportement** manquent par construction : voilà les quatre
+choses qu'il reste à écrire.
 
 ---
 
@@ -730,6 +725,26 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 - **Chercher la plus belle spec** : le critère est *quelle invention cette ligne a-t-elle empêchée ?*
 
 <!-- 26 diapositives · ~20 min de projection (jour 1 : créneau 50 min, atelier EX-02 joué, grille remplie au tableau) · exercices projetés : EX-02 (énoncé 2 diapos : consignes + grille ; correction 2 diapos : attendu + erreurs fréquentes) -->
+---
+
+<!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
+     Consigne de Robin du 03/12 01:39. -->
+
+## B. Ce que vous gardez - la spec
+
+- Une machine ne devine pas, elle **remplit** : tout silence de la demande est une décision prise
+sans vous.
+- Le triptyque - surface produit, contexte d'usage, contraintes et goût - **n'est pas une question
+de longueur** : chacun des trois coupe une couche différente de l'invention.
+- Une contrainte se juge à ce qu'elle **supprime d'hypothèses**. Le test : si je retire cette ligne,
+qu'aurait choisi la machine ?
+- Un **artefact bat un adjectif** : un croquis, une capture datée avec ce que l'on garde et ce que
+l'on écarte, le fichier de l'écran à continuer.
+- Un écran se reçoit sur des **critères**, pas sur une impression générale - et au moins un critère
+se vérifie par une commande.
+- La spec **vit dans le dépôt**, en deux commits distincts : ce qui a été demandé, puis ce qui en
+est sorti.
+
 ---
 
 <!-- _class: lead -->
@@ -1088,6 +1103,23 @@ Un seul écran : celui de la fiche *Panier Local*. La consigne qui règle tout�
 - Les points qui ont bloqué se rejouent en binômes, à deux sur le même écran.
 - Ce que la marge n'a pas absorbé se traite ici.
 - Aucune matière nouvelle : l'après-midi repart de ce qui tient déjà.
+
+---
+
+<!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
+     Consigne de Robin du 03/12 01:39. -->
+
+## H. Ce que vous gardez - la generation
+
+- Un service en ligne qui produit votre travail **se vérifie la veille** : le compte du jour, ce
+qu'il autorise, la politique de données lue et datée.
+- **Une barrière payante se remplace, elle ne se contourne pas.**
+- On donne des **objets, pas des adjectifs** : la spec collée, le fichier de style, les contraintes
+de la fiche. Ce que vous ne nommez pas est décidé à votre place.
+- Relecture en **quatre axes** : composants, données, états, accès. Le vide des deux derniers est
+une information, pas un oubli.
+- **Une relance, une chose à vérifier.** Une capture prouve ce qu'elle nomme, et ce qui décide est
+le rendu - jamais la réponse de la machine à propos d'elle-même.
 
 ---
 
@@ -1527,6 +1559,24 @@ Aucune matière nouvelle n'est apportée : le jour 2 repart de ce qui tient dé
 
 ---
 
+<!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
+     Consigne de Robin du 03/12 01:39. -->
+
+## H. Ce que vous gardez - les quatre etats
+
+- **Un écran n'est pas un écran, c'est quatre** : vide, chargement, erreur, cas limites. Chacun a
+son contenu, sa sortie, son ton.
+- L'état par défaut **n'est pas un oubli** : la machine reproduit la fréquence de ce qu'elle a
+appris, et cette substitution ne s'annonce pas.
+- L'accessibilité **se mesure** contre un référentiel nommé et daté : RGAA 4.1.2, WCAG 2.2,
+contraste 4,5:1 en texte courant, cible 24 × 24 pixels CSS.
+- Un audit automatique **laisse passer environ 30 % des barrières** et n'audite que l'état où on le
+lance : quatre états, quatre lancers.
+- La relance utile tient en quatre mots : **écart mesuré, critère nommé, correction attendue,
+périmètre figé.** C'est la re-mesure qui décide, pas la promesse de la machine.
+
+---
+
 <!-- _class: lead -->
 
 # 05 - Le prototype qui devient du code
@@ -1812,6 +1862,23 @@ Le code ne récupère pas une apparence,
 il récupère des engagements.
 
 <!-- 25 diapositives · ~14 min de projection (jour 2 : reprise 40 min à 09:00, cours 35 min à 09:40 dont les huit signes, EX-05 joué 55 min à 10:30) · exercices projetés : EX-05 (énoncé + correction) · la reprise du jour 2 (1 diapo) compte dans ce bloc -->
+---
+
+<!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
+     Consigne de Robin du 03/12 01:39. -->
+
+## Ce que vous gardez - le passage au code
+
+- Un prototype répond à une **question écrite avant** ; sinon on s'arrête quand « ça ressemble ».
+- Relier deux écrans est une décision. Le référentiel a un mot pour ça, **enchaînement**, et ce mot
+engage le RGAA.
+- **Le fichier qui déclare les dépendances et les commandes est ce qui fait projet** : à lire avant
+tout le reste.
+- Trois questions au dossier récupéré : **quels composants, d'où viennent les données, où sont les
+états.** Elles se répondent avec vos propres outils.
+- **Le handoff est un instant, la synchro est une pratique** : un lien ouvert dans les deux sens,
+et une relecture nommée avant ce qui est publié.
+
 ---
 
 <!-- _class: lead -->
@@ -2145,6 +2212,26 @@ Des points de contrôle, pas des points : l'atelier ne se note pas.
 - **La liste des décisions.** Ce qui a été écarté avec sa raison, et ce qui reste non vérifié.
 
 <!-- 24 diapositives · ~34 min de projection (jour 2 : cours 35 min à 11:40 et 30 min à 14:30, EX-06 joué 45 min à 13:30, EX-07 60 min à 15:00) · exercices projetés : EX-06 (énoncé + correction), EX-07 (énoncé + sept points de contrôle) -->
+
+---
+
+<!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
+     Consigne de Robin du 03/12 01:39. Pas de reprise du « environ 30 % » : il est posé
+     au chapitre des états, il n'est pas dit deux fois. -->
+
+## N. Ce que vous gardez - tenir l'ecran
+
+- Un capteur est une **vérification hors de vous qui rend un verdict rejouable**. Votre œil, relu
+par votre œil, n'en est pas un.
+- **Deux capteurs, parce qu'ils sont aveugles de l'aveuglement de l'autre** : l'un juge le rendu
+réel, l'autre juge le fichier à la ligne près.
+- La dette d'une interface générée **est là à la sortie de la machine** : tokens qui dérivent,
+composants dupliqués, fonctionnalités fantaisie. Elle se repère contre la spec, jamais contre le
+rapport.
+- **Datez, épinglez, gardez les sorties** : ce qui ne survivrait pas à l'outil doit être chez vous.
+Un commit pour la machine, un commit pour vous.
+- **Vous ne signez pas du code que vous n'avez pas lu.** La déclaration écrite dit ce qui a été
+généré, ce que vous avez vérifié, et **ce qui reste non vérifié** - la plus utile des trois lignes.
 
 ---
 
