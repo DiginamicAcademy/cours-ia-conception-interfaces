@@ -8,7 +8,8 @@
 - Chaque résultat affiche : nom du produit, producteur, catégorie, prix avec son unité, période de disponibilité. Rien d'autre.
 - Ordre des résultats : alphabétique par **produit**, puis par producteur. La base ne classe pas « au mieux » ; elle ne connaît pas la demande. Motif du choix : « Hiérarchie retenue, hiérarchie écartée », plus bas.
 - Visible sans défiler à **1280 x 720 px** : le champ de recherche et les trois premiers résultats. À **375 x 667 px** : le champ et le premier résultat. Ces deux paires de dimensions sont la référence de contrôle ; sans elles, « sans défiler » ne se vérifie pas.
-- Actions : ajouter une ligne au panier, vider le panier. Le panier liste ses lignes ; il ne fait pas de total (voir Conventions d'AGENTS.md).
+- Les données viennent de `specs/donnees/catalogue-extrait.csv` (10 lignes, figée le 03/12/2026) et en viennent telles quelles : l'écran ne calcule aucun prix, n'invente ni produit, ni producteur, ni catégorie. Une valeur absente du fichier n'a rien à faire à l'écran.
+- Actions : ajouter une ligne au panier, vider le panier. Le panier liste ses lignes ; il ne fait pas de total (voir Conventions d'AGENTS.md). Ajouter une ligne se voit tout de suite : la ligne paraît dans le bloc Panier, le repère de résultat ne bouge pas, rien d'autre à l'écran ne change.
 - Une ligne fermée à la vente reste visible, marquée « Fermé », sans bouton d'ajout.
 
 ### Croquis (il compte pour une ligne de spec)
@@ -23,7 +24,7 @@
 | 9 lignes en vente cette semaine                      |  repère de résultat
 +------------------------------------------------------+
 | +--------------------------------------------------+ |
-| | Nom du produit            12,40 €/pot            | |  carte de résultat
+| | Nom du produit            9,80 €/pot 9 x 9       | |  carte de résultat
 | | Producteur · Catégorie                           | |
 | | En vente du 30/11 au 06/12    [ Ajouter ]         | |
 | +--------------------------------------------------+ |
