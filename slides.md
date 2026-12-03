@@ -409,6 +409,31 @@ Les dix heuristiques de Nielsen sont des règles de jugement, pas des contrôles
 
 ---
 
+<!-- _class: exercise -->
+
+## Ce que vous gardez - vérifiez
+
+Non noté. Répondez sans relire, deux minutes à l'oral.
+
+1. Toute la salle a validé la maquette en dix minutes : elle est prête à être codée.
+2. Une maquette plus fidèle est une meilleure question à poser à l'équipe.
+3. « Aucune information à plus de trois clics » : une règle, ou une intuition ?
+
+---
+
+<!-- _class: correction -->
+
+## Ce que vous gardez - les réponses
+
+1. **Faux.** Vous avez voté sur l'écran de quelqu'un d'autre, pas sur votre intention. Ce que
+personne n'avait dit reste à décider, et c'est maintenant que ça coûte le moins cher.
+2. **Faux.** La fidélité est un niveau de question : plus l'écran est fini, plus il coûte à changer.
+On montre le niveau qui se discute encore.
+3. **Une intuition.** A ce jour aucune étude publiée ne l'appuie. Ce qui tient, c'est ce que le nom
+d'un lien promet - le scent - et savoir où l'on est.
+
+---
+
 <!-- _class: lead -->
 
 # 02 - Écrire une spec d'écran
