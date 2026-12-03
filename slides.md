@@ -668,6 +668,7 @@ Un rendu ne montre **qu'un seul état, en général**. Les quatre entrent ici, o
 
 - La grille de composition compte 4 colonnes sur téléphone, 8 sur tablette, 12 sur ordinateur ; celle de Bootstrap en garde **12 partout** : seul change le nombre qu'un bloc en occupe.
 - Un seul HTML, une seule feuille, aucune page dupliquée : c'est cela, le responsive.
+- Pour le montrer : `assets/responsive-colonnes.html` dans le dépôt, ouvert en double-clic ; ses boutons forcent 375, 768 et 1280 px sans toucher à la fenêtre.
 
 ---
 
