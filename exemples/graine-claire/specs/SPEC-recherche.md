@@ -6,10 +6,42 @@
 
 - Un champ de recherche (sur le nom du produit **et** sur le nom du producteur) et une liste de résultats.
 - Chaque résultat affiche : nom du produit, producteur, catégorie, prix avec son unité, période de disponibilité. Rien d'autre.
-- Ordre des résultats : alphabétique par producteur, puis par produit. La base ne classe pas « au mieux » ; elle ne connaît pas la demande.
-- Visible sans défiler : le champ de recherche et les trois premiers résultats.
+- Ordre des résultats : alphabétique par **produit**, puis par producteur. La base ne classe pas « au mieux » ; elle ne connaît pas la demande. Motif du choix : « Hiérarchie retenue, hiérarchie écartée », plus bas.
+- Visible sans défiler à **1280 x 720 px** : le champ de recherche et les trois premiers résultats. À **375 x 667 px** : le champ et le premier résultat. Ces deux paires de dimensions sont la référence de contrôle ; sans elles, « sans défiler » ne se vérifie pas.
 - Actions : ajouter une ligne au panier, vider le panier. Le panier liste ses lignes ; il ne fait pas de total (voir Conventions d'AGENTS.md).
 - Une ligne fermée à la vente reste visible, marquée « Fermé », sans bouton d'ajout.
+
+### Croquis (il compte pour une ligne de spec)
+
+```
++------------------------------------------------------+
+| La Graine Claire                                     |  titre d'écran
++------------------------------------------------------+
+| Plante ou producteur                                 |  label, au-dessus
+| [________________________________________]           |  champ
++------------------------------------------------------+
+| 9 lignes en vente cette semaine                      |  repère de résultat
++------------------------------------------------------+
+| +--------------------------------------------------+ |
+| | Nom du produit            12,40 €/pot            | |  carte de résultat
+| | Producteur · Catégorie                           | |
+| | En vente du 30/11 au 06/12    [ Ajouter ]         | |
+| +--------------------------------------------------+ |
+|   (même carte, répérée ; ligne fermée = badge        |
+|    « Fermé », pas de bouton d'ajout)                 |
++------------------------------------------------------+
+| Panier                                               |
+| - 2 x Hellebore 'Onyx Niger' (Beaulieu)              |
+| - 1 x Menthe (Val Vert)                [ Vider ]      |
++------------------------------------------------------+
+```
+
+Ordre de lecture : titre, champ, repère de résultat, cartes, panier. **Une seule colonne à toutes les largeurs** : pas de grille à deux colonnes, pas d'empilement latéral.
+
+### Hiérarchie retenue, hiérarchie écartée
+
+- **Retenue - produit, puis producteur.** Le client arrive avec une plante et veut savoir qui la vend, à quel prix. Trié par produit, les deux « Menthe » (4,60 € et 5,20 €) tombent l'une contre l'autre : la comparaison se fait d'un coup d'œil, et la valeur de contrôle « les deux Menthe côte à côte » est satisfaisable.
+- **Écartée - producteur, puis produit** (la découpe dont la boutique vit : quatre producteurs, quatre étals). Écartée parce qu'elle sépare les deux « Menthe » en deux groupes éloignés : pour comparer deux prix sur la même plante, il faut sauter d'un groupe à l'autre, et la valeur de contrôle « côte à côte » devient impossible à écrire, donc impossible à vérifier.
 
 ## Contexte d'usage
 
@@ -36,9 +68,10 @@ Paiement, comptes clients, fiche produit détaillée, espace producteur, livrais
 
 - L'extrait compte 10 lignes. **9 lignes sont en vente** sur la semaine de référence (30/11 - 06/12/2026) ; « Ail violet de Brignoles, semence » est fermée depuis le 15/11 et sans prix (les deux défauts portent sur la même ligne).
 - « Menthe » existe chez deux producteurs, à deux prix : 5,20 € (Pépinière du Val Vert) et 4,60 € (Jardin de Beaulieu). Nommer le produit sans nommer le producteur ne désigne rien.
-- Panier témoin : **2 pots d'hellebore 'Onyx Niger' (Jardin de Beaulieu) + 1 pot de menthe (Pépinière du Val Vert) = 24,80 €**. C'est une valeur de contrôle, pas une valeur d'affichage : elle doit se retrouver à l'écran.
+- Panier témoin : **2 pots d'hellébore 'Onyx Niger' (Jardin de Beaulieu) + 1 pot de menthe (Pépinière du Val Vert) = 24,80 €**. C'est une valeur de contrôle, pas une valeur d'affichage : elle doit se retrouver à l'écran.
 - La ligne sans catégorie (Laurier sauce) affiche « Catégorie inconnue », pas un blanc.
 - Le nom le plus long (« Kiwi 'Jenny', femelle autofertile ») compte plus de cinq fois le plus court (« Menthe ») et doit passer sans être coupé.
+- **Ordre** : trié par produit, le premier résultat est « Ail violet de Brignoles, semence » - donc une ligne fermée, avec badge « Fermé » et sans bouton d'ajout ; les deux « Menthe » occupent les 8e et 9e places, dans cet ordre : Beaulieu 4,60 €, puis Val Vert 5,20 €. L'ordre se vérifie en premier : il ne coûte qu'un coup d'œil et il est le seul que la machine ait une chance de manquer.
 
 ## Les quatre états
 
