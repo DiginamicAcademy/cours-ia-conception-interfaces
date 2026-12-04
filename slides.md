@@ -1373,8 +1373,9 @@ qu'il autorise, la politique de données lue et datée.
 - **Une barrière payante se remplace, elle ne se contourne pas.**
 - On donne des **objets, pas des adjectifs** : la spec collée, le fichier de style, les contraintes
 de la fiche. Ce que vous ne nommez pas est décidé à votre place.
-- La **charte** fixe des valeurs vérifiables, l'**identité** dit ce qu'elle veut dire, le **design
-system** applique les deux ; le thème que l'outil applique déjà n'est pas une charte.
+- La **charte** fixe des valeurs vérifiables, l'**identité visuelle** est la matière (logo, couleurs,
+typographies), le **design system** applique les deux ; le thème que l'outil applique déjà n'est pas
+une charte.
 - Relecture en **quatre axes** : composants, données, états, accès. Le vide des deux derniers est
 une information, pas un oubli.
 - **Une relance, une chose à vérifier.** Une capture prouve ce qu'elle nomme, **ou elle décore**.

@@ -456,7 +456,7 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 - Un service en ligne qui produit votre travail se vérifie **la veille** : le compte du jour, ce qu'il autorise réellement, la politique de données lue par vous et datée.
 - **Une barrière payante se remplace, elle ne se contourne pas** : aucun achat, aucun second compte, aucune séance otage d'un quota.
 - On donne des **objets, pas des adjectifs** : la spec collée, `DESIGN.md`, les contraintes de la fiche. Ce que vous ne nommez pas est décidé à votre place, sans signe distinctif.
-- La **charte graphique** fixe des valeurs vérifiables, l'**identité** dit ce que la marque veut dire, le **design system** est la bibliothèque qui applique les deux : ils se recouvrent sans que l'un contienne l'autre, et le thème qu'un projet d'outil applique déjà n'est pas une charte.
+- La **charte graphique** fixe des valeurs vérifiables, l'**identité visuelle** est la matière (le logo, les couleurs, les typographies), le **design system** est la bibliothèque qui applique les deux : ils se recouvrent sans que l'un contienne l'autre, et le thème qu'un projet d'outil applique déjà n'est pas une charte.
 - La relecture se conduit en **quatre axes** — composants, données, états, accès. Les deux derniers sont l'objet du chapitre suivant, et leur vide est une information, pas un oubli.
 - **Une relance, une chose à vérifier** ; une capture prouve ce qu'elle nomme, ou elle décore. Ce qui décide est le rendu après la relance, jamais la réponse de la machine.
 
