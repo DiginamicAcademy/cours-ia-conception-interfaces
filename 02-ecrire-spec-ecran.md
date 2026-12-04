@@ -16,6 +16,7 @@
 - **Convertir** un adjectif de style en artefact : un croquis, une capture, un écran qui existe déjà.
 - **Formuler** les critères d'acceptation d'un écran et une « définition de fini » dont au moins un critère s'évalue par une commande.
 - **Comparer** deux rendus obtenus sur la même demande, et nommer ligne par ligne ce qui a été inventé.
+- **Nommer** les largeurs auxquelles un écran doit rester utilisable et ce qui se déplace à chacune, plutôt que d'écrire « c'est responsive ».
 
 ## Sommaire
 
