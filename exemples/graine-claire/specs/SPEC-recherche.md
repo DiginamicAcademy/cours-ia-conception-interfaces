@@ -9,7 +9,7 @@
 - Ordre des résultats : alphabétique par **produit**, puis par producteur. La base ne classe pas « au mieux » ; elle ne connaît pas la demande. Motif du choix : « Hiérarchie retenue, hiérarchie écartée », plus bas.
 - Visible sans défiler à **1280 x 720 px** : le champ de recherche et les trois premiers résultats. À **375 x 667 px** : le champ et le premier résultat. Ces deux paires de dimensions sont la référence de contrôle ; sans elles, « sans défiler » ne se vérifie pas.
 - Les données viennent de `specs/donnees/catalogue-extrait.csv` (10 lignes, figée le 03/12/2026) et en viennent telles quelles : l'écran ne calcule aucun prix, n'invente ni produit, ni producteur, ni catégorie. Une valeur absente du fichier n'a rien à faire à l'écran.
-- Actions : ajouter une ligne au panier, vider le panier. Le panier liste ses lignes ; il ne fait pas de total (voir Conventions d'AGENTS.md). Ajouter une ligne se voit tout de suite : la ligne paraît dans le bloc Panier, le repère de résultat ne bouge pas, rien d'autre à l'écran ne change.
+- Actions : ajouter une ligne au panier, vider le panier. Le panier liste ses lignes et n'additionne rien : le seul montant écrit à l'écran est celui que cette spec donne tout fait - le panier témoin des « Valeurs de contrôle », dont le total est une donnée de la spec, pas un calcul de l'écran. Ajouter une ligne se voit tout de suite : la ligne paraît dans le bloc Panier, le repère de résultat ne bouge pas, rien d'autre à l'écran ne change.
 - Une ligne fermée à la vente reste visible, marquée « Fermé », sans bouton d'ajout.
 
 ### Croquis (il compte pour une ligne de spec)
@@ -26,7 +26,7 @@
 | +--------------------------------------------------+ |
 | | Nom du produit            9,80 €/pot 9 x 9       | |  carte de résultat
 | | Producteur · Catégorie                           | |
-| | En vente du 30/11 au 06/12    [ Ajouter ]         | |
+| | Du 01/09/2026 au 15/03/2027    [ Ajouter ]        | |
 | +--------------------------------------------------+ |
 |   (même carte, répérée ; ligne fermée = badge        |
 |    « Fermé », pas de bouton d'ajout)                 |
@@ -67,7 +67,7 @@ Paiement, comptes clients, fiche produit détaillée, espace producteur, livrais
 
 ## Valeurs de contrôle - à retrouver à l'écran
 
-- L'extrait compte 10 lignes. **9 lignes sont en vente** sur la semaine de référence (30/11 - 06/12/2026) ; « Ail violet de Brignoles, semence » est fermée depuis le 15/11 et sans prix (les deux défauts portent sur la même ligne).
+- L'extrait compte 10 lignes de données (11 lignes physiques, en-tête comprise). **9 lignes sont en vente** sur la semaine de référence (30/11 - 06/12/2026) ; « Ail violet de Brignoles, semence » a sa dernière journée de disponibilité au 15/11 - fin inclusive, donc fermée à partir du 16 - et n'a pas de prix : les deux défauts portent sur la même ligne.
 - « Menthe » existe chez deux producteurs, à deux prix : 5,20 € (Pépinière du Val Vert) et 4,60 € (Jardin de Beaulieu). Nommer le produit sans nommer le producteur ne désigne rien.
 - Panier témoin : **2 pots d'hellébore 'Onyx Niger' (Jardin de Beaulieu) + 1 pot de menthe (Pépinière du Val Vert) = 24,80 €**. C'est une valeur de contrôle, pas une valeur d'affichage : elle doit se retrouver à l'écran.
 - La ligne sans catégorie (Laurier sauce) affiche « Catégorie inconnue », pas un blanc.
