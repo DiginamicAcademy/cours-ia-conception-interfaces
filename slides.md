@@ -873,11 +873,23 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 - L'**identité visuelle** est la matière : le logo, les couleurs, les typographies.
 - La **charte graphique** est la règle qui encadre cette matière : où, comment, avec quoi, et ce qui est interdit.
-- Le **design system** est l'outillage d'un produit : des composants (bouton, champ, carte) et les valeurs qui les font tenir ensemble.
+- Le **design system** est l'outillage d'un produit : des composants (bouton, champ, carte), leurs états, et les valeurs qui les font tenir ensemble.
+- Recouvrement, pas hiérarchie : le design system reprend de la charte ce qui s'outille, et y ajoute les composants et le code.
+- Ce qui tranche : la charte se lit, le design system s'installe.
 
 ---
 
-## C. Le logo : versions, taille, zone de protection
+## C. Le design system que l'outil apporte avec lui
+
+- Un projet Stitch porte un **thème** - mode de couleur, polices, arrondis - appliqué à toutes ses pages, sans être répété dans le prompt.
+- Vous ne l'avez pas décidé : sans votre charte, l'écran applique les valeurs de l'outil.
+- Ce thème s'exporte en **`DESIGN.md`** : les jetons et les raisons de chaque choix, en markdown lisible par un agent.
+- Dans le contexte du projet, il vaut pour toutes les pages ; versionné dans le dépôt, il date chaque changement de valeur.
+- Exporté tel quel, il décrit les décisions de l'outil. L'atelier écrit les vôtres.
+
+---
+
+## D. Le logo : versions, taille, zone de protection
 
 - Plusieurs **versions** : horizontale, empilée, symbole seul (favicon, avatar), monochrome, inversée pour fond sombre. La charte dit laquelle va où.
 - Une **taille minimale**, en pixels à l'écran et en millimètres pour l'imprimé : en dessous, le nom devient illisible et les détails se bouchent.
@@ -887,7 +899,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## D. Le logo : ce qu'on n'a pas le droit d'en faire
+## E. Le logo : ce qu'on n'a pas le droit d'en faire
 
 - **Déformer** : étirer ou comprimer pour remplir une case, changer les proportions.
 - **Recolorer** hors des versions prévues, ou ajouter dégradé, ombre, contour.
@@ -898,7 +910,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## E. Les couleurs : deux ou trois, jamais l'arlequin
+## F. Les couleurs : deux ou trois, jamais l'arlequin
 
 - **Le blanc et le noir ne sont pas des couleurs** : deux neutres, les extrémités de la même échelle, jamais comptés dans la palette.
 - **Une couleur d'accent, deux neutres, et l'on s'y tient.**
@@ -909,7 +921,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## F. Trois questions suffisent à fixer une palette
+## G. Trois questions suffisent à fixer une palette
 
 - **Quel fond, quelle surface dessus ?** La même teinte à deux valeurs : page légèrement grise et cartes blanches, ou l'inverse.
 - **Quelle couleur de texte, et ses niveaux ?** Principal, secondaire, tertiaire. Bootstrap 5.3 : les deux derniers sont le premier à 75 % et 50 % d'opacité.
@@ -920,7 +932,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## G. La signification des couleurs - des conventions, pas des lois
+## H. La signification des couleurs - des conventions, pas des lois
 
 - **Il n'existe pas de dictionnaire universel** : une même teinte change de sens avec la culture, l'époque et le contexte.
 - **Rouge** : danger et erreur dans une interface occidentale, chance et fête en Chine. **Blanc** : deuil dans une partie de l'Asie de l'Est, pureté ailleurs.
@@ -931,7 +943,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## H. La police : une famille, deux ou trois graisses
+## I. La police : une famille, deux ou trois graisses
 
 - **Une famille** pour toute l'interface, deux au maximum (titres, texte), jamais trois.
 - Trois critères de choix : les **graisses** disponibles, la **lisibilité en petit corps**, la **licence**.
@@ -941,7 +953,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## I. L'échelle, et le repli qui sauve la page
+## J. L'échelle, et le repli qui sauve la page
 
 - **Trois tailles** sur un écran, produites par un rapport - 1,125, 1,25 ou 1,333 - et non choisies une par une.
 - Bootstrap fait autrement : 2,5 / 2 / 1,75 / 1,5 / 1,25 / 1 rem. Ce qui compte est qu'il y ait une suite.
@@ -951,7 +963,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## J. Les espacements et la grille
+## K. Les espacements et la grille
 
 - **Espacement par pas** : une suite finie, 0 / 4 / 8 / 16 / 24 / 48 px chez Bootstrap 5.3.8, et rien hors échelle.
 - Le pas doit être **unique** : « 13 px ici, 21 plus bas » est exactement ce qu'une échelle interdit.
@@ -961,7 +973,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## K. Ce qu'elle ne dit pas
+## L. Ce qu'elle ne dit pas
 
 Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre choses qui décident de l'usage :
 
@@ -972,7 +984,7 @@ Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre ch
 
 ---
 
-## L. Ce que la machine peut en recevoir
+## M. Ce que la machine peut en recevoir
 
 On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, des Pantone, des « à utiliser avec sobriété ». Ce qui se transmet, ce sont des **valeurs** :
 
