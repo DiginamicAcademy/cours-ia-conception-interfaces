@@ -1,27 +1,38 @@
 <!DOCTYPE html>
 <!--
-  SORTIE D'OUTIL, NON RELUE, PROVENANCE INCONNUE.
+  SORTIE D'OUTIL, NON RELUE, PROVENANCE NON ÉTABLIE.
 
-  Provenance : ce fichier n'est pas sorti du prompt conserve dans prompts/v1.md,
-  et rien ne dit d'aucun appel il est sorti. Aucun journal, aucun outil nomme,
-  aucune date d'appel ne sont gardes ici. Les dix lignes qu'il affiche, avec
-  leurs prix, unites et dates, ne figurent dans aucune version conservee du
-  prompt (celle du commit 8363fa1 en nommait cinq, celle d'aujourd'hui deux).
-  C'est un item pour la colonne « invente » de controles/fiche-de-controle.md.
+  Provenance : rien dans ce dépôt n'établit l'appel qui a produit cette page -
+  aucun journal, aucun outil nommé, aucune date. Ce qui est établi va à l'envers :
+  la structure de la page correspond section par section à la version du prompt
+  conservée au commit 8363fa1, seule hypothèse compatible avec ce qu'elle affiche.
+  Cette version-là montait dans la demande les valeurs de contrôle et la définition
+  de « fini » ; la machine les a posées à l'écran telles quelles. D'où les deux
+  sections « Contrôles de cet écran » et « Ce qui a été inventé hors spec » : elle
+  a collé ce qu'on lui donnait, y compris les corrigés. Les dix lignes du
+  catalogue, elles, avec leurs prix, leurs unités et leurs dates, ne figurent dans
+  aucune version conservée du prompt : celle de 8363fa1 nommait cinq produits,
+  celle d'aujourd'hui deux, et aucune ne porte le fichier de données. Ces lignes
+  restent un item pour la colonne « inventé » de controles/fiche-de-controle.md.
 
-  Etat : aucune correction, ni html-validate ni Lighthouse lances dessus. Les
-  lignes ci-dessous ne sont pas une revue de la page, elles disent seulement où
-  chercher. Il sert de matiere a audit, pas de modele.
+  Tout ce que la page affirme sur elle-même est non vérifié. Les deux listes du
+  corps annoncent des contrôles comme faits : ils ne sont pas faits. La fiche de
+  contrôle est là pour les faire, et elle est vide.
 
-  Ecarts connus avec specs/SPEC-recherche.md : la spec impose un ordre de
-  resultats (alphabete par produit, puis par producteur) ; ce fichier n'en
-  applique aucun, il rend les lignes dans l'ordre du fichier de donnees, la
-  fermee en dernier. Cherche les autres avant de les lire : deux sections
-  affichees ne sont pas demandees, et un paragraphe du squelette nomme un ecran
-  que la Frontiere de la spec exclut.
+  État : aucune correction, aucun capteur lancé sur ce fichier - ni html-validate,
+  ni Lighthouse. Les lignes ci-dessous ne sont pas une revue de la page : elles
+  disent où chercher. Ce fichier sert de matière d'audit, pas de modèle.
 
-  Donne : copie en dur de specs/donnees/catalogue-extrait.csv, faite le 03/12/2026
-  (la page doit s'ouvrir hors ligne, elle ne peut pas lire le fichier).
+  Écarts connus avec specs/SPEC-recherche.md : la spec impose un ordre
+  (alphabétique par produit, puis par producteur) ; cette page ne trie pas, elle
+  rend les lignes dans l'ordre du fichier de données, la fermée en dernier.
+  Cherche les autres avant de les lire : une chaîne du squelette de chargement
+  écrit « Chargement de la fiche... », un écran que la Frontière de la spec
+  exclut, et l'état « chargement » neutralise un bouton que le code ne dessine
+  plus à ce moment-là.
+
+  Données : copie en dur de specs/donnees/catalogue-extrait.csv, faite le
+  03/12/2026 (la page doit s'ouvrir hors ligne, elle ne peut pas lire le fichier).
 -->
 <html lang="fr">
 <head>
