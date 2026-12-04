@@ -336,6 +336,7 @@ La qualité ne se juge pas au nombre de défauts trouvés mais à la **forme** d
 **Elles s'écrivent, se complètent, se contrôlent, se prouvent par des traces.**
 
 <!-- 17 diapositives · ~12 min de projection (jour 1 : créneau 30 min, atelier EX-01 joué) · exercices projetés : EX-01 (énoncé + correction) · aucune diapositive statement : la ligne « la seule chose sur laquelle la salle avait de l'assurance était la moins vérifiable de toutes » tient en fin de diapo 3 pour rester dans le budget, à promouvoir en statement si l'assemblage a de la marge -->
+
 ---
 
 
@@ -771,12 +772,13 @@ La colonne de gauche n'est pas un échec de la machine : c'est **l'inventaire d
 - **Chercher la plus belle spec** : le critère est *quelle invention cette ligne a-t-elle empêchée ?*
 
 <!-- 26 diapositives · ~20 min de projection (jour 1 : créneau 50 min, atelier EX-02 joué, grille remplie au tableau) · exercices projetés : EX-02 (énoncé 2 diapos : consignes + grille ; correction 2 diapos : attendu + erreurs fréquentes) -->
+
 ---
 
 <!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
      Consigne de Robin du 03/12 01:39. -->
 
-## B. Ce que vous gardez - la spec
+## Ce que vous gardez - la spec
 
 - Une machine ne devine pas, elle **remplit** : tout silence de la demande est une décision prise
 sans vous.
@@ -924,7 +926,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## La signification des couleurs - des conventions, pas des lois
+## G. La signification des couleurs - des conventions, pas des lois
 
 - **Il n'existe pas de dictionnaire universel** : une même teinte change de sens avec la culture, l'époque et le contexte.
 - **Rouge** : danger et erreur dans une interface occidentale, chance et fête en Chine. **Blanc** : deuil dans une partie de l'Asie de l'Est, pureté ailleurs.
@@ -935,7 +937,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## G. La police : une famille, deux ou trois graisses
+## H. La police : une famille, deux ou trois graisses
 
 - **Une famille** pour toute l'interface, deux au maximum (titres, texte), jamais trois.
 - Trois critères de choix : les **graisses** disponibles, la **lisibilité en petit corps**, la **licence**.
@@ -945,7 +947,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## H. L'échelle, et le repli qui sauve la page
+## I. L'échelle, et le repli qui sauve la page
 
 - **Trois tailles** sur un écran, produites par un rapport - 1,125, 1,25 ou 1,333 - et non choisies une par une.
 - Bootstrap fait autrement : 2,5 / 2 / 1,75 / 1,5 / 1,25 / 1 rem. Ce qui compte est qu'il y ait une suite.
@@ -955,7 +957,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## I. Les espacements et la grille
+## J. Les espacements et la grille
 
 - **Espacement par pas** : une suite finie, 0 / 4 / 8 / 16 / 24 / 48 px chez Bootstrap 5.3.8, et rien hors échelle.
 - Le pas doit être **unique** : « 13 px ici, 21 plus bas » est exactement ce qu'une échelle interdit.
@@ -965,7 +967,7 @@ Un **document de référence** : l'identité visuelle d'une marque, et les règl
 
 ---
 
-## J. Ce qu'elle ne dit pas
+## K. Ce qu'elle ne dit pas
 
 Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre choses qui décident de l'usage :
 
@@ -976,7 +978,7 @@ Une charte respectée ne fait pas un écran juste. Elle ne dit rien de quatre ch
 
 ---
 
-## K. Ce que la machine peut en recevoir
+## L. Ce que la machine peut en recevoir
 
 On ne colle pas une charte dans un générateur : un PDF, un logo en courbes, des Pantone, des « à utiliser avec sobriété ». Ce qui se transmet, ce sont des **valeurs** :
 
@@ -1358,7 +1360,7 @@ Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran**
 <!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
      Consigne de Robin du 03/12 01:39. -->
 
-## H. Ce que vous gardez - la generation
+## Ce que vous gardez - la generation
 
 - Un service en ligne qui produit votre travail **se vérifie la veille** : le compte du jour, ce
 qu'il autorise, la politique de données lue et datée.
@@ -1386,8 +1388,11 @@ Ce qui décide est le rendu après la relance, jamais la réponse de la machine.
 <h2>Sommaire</h2>
 
 - I. Un écran n'est pas un écran, c'est quatre
+- II. Pourquoi la machine ne génère que l'état par défaut
 - III. L'accessibilité n'est pas une opinion
+- IV. Le premier audit, et ses angles morts
 - V. La relance change le résultat
+- VI. L'atelier — deux passes sur l'écran d'un autre
 
 ---
 
@@ -1526,8 +1531,14 @@ Cette phrase se vérifie. C'est ce qui la distingue de « l'écran est beau »
 - L'affordance est une promesse, le feedback la tient.
 
 ---
+<!-- _class: section -->
 
-## J. Pourquoi la machine ne sert que l'état par défaut
+# II. Pourquoi la machine ne génère que l'état par défaut
+
+---
+
+
+## A. Le cas favorable est le plus représenté
 
 - Entraînée sur des écrans publiés : accueils, démos, captures marketing, composants en vitrine
 - Sur ces écrans, **il y a toujours des données**
@@ -1539,7 +1550,7 @@ Et la finition rend le blanc invisible : on ne conteste pas volontiers ce qui e
 
 ---
 
-## K. Trois formulations, trois résultats
+## B. Trois formulations, trois résultats
 
 | Ce que vous demandez | Ce que vous obtenez | Ce qui manque |
 |---|---|---|
@@ -1635,8 +1646,14 @@ Techniquement conforme et parfaitement inutilisable : aucun outil automatique n
 La seconde coûte deux lignes : atteignable au clavier, annoncée par un lecteur d'écran, acceptée par l'audit. Vos yeux de développeurs y suffisent.
 
 ---
+<!-- _class: section -->
 
-## G. Lancer l'audit, lire les items — pas la note
+# IV. Le premier audit, et ses angles morts
+
+---
+
+
+## A. Lancer l'audit, lire les items — pas la note
 
 - **Lighthouse** : l'audit d'accessibilité de Chrome et Edge, aucune installation
 - Ouvrir le rendu, lancer l'audit, **lire les items un par un**
@@ -1647,7 +1664,7 @@ Ce sont des violations **objectives, localisées, corrigeables une par une**. C'
 
 ---
 
-## H. Ce qu'un audit ne trouvera jamais
+## B. Ce qu'un audit ne trouvera jamais
 
 **Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité** — donnée du Government Digital Service, reprise dans la documentation de l'outil de test `jest-axe`.
 
@@ -1665,7 +1682,7 @@ Un rapport vert n'est pas un écran accessible : c'est un rapport vert. D'où q
 
 <!-- Repère formateur : reprise d'`ecran-quatre-etats.svg` (§ X, reprise choisie à « Ce qu'un audit ne trouvera jamais » plutôt qu'à la clôture du ch. 06). On re-projette la même figure, un audit par état affiché. -->
 
-## I. Quatre audits, un par état
+## C. Quatre audits, un par état
 
 <div class="flex justify-center"><img src="assets/ecran-quatre-etats.svg" alt="Le même écran de panier dessiné quatre fois : vide avec une issue, chargement en squelette de formes grises avec bouton neutralisé, erreur avec un champ signalé et une seule action, et les données réelles qui débordent"></div>
 
@@ -1750,6 +1767,12 @@ Personne ne peut le préremplir à votre place, et c'est très exactement la le�
 **Ce que la relance ne garantit pas :** une sortie valide n'est pas un écran accessible. Second audit, même écran, même état.
 
 ---
+<!-- _class: section -->
+
+# VI. L'atelier — deux passes sur l'écran d'un autre
+
+---
+
 
 <!-- _class: exercise -->
 
@@ -1763,6 +1786,7 @@ Vous n'auditez pas votre écran : vous auditez **celui du voisin d'à côté**.
 2. **4 min — échange.** Chacun ouvre le rendu du voisin ; on note quelle donnée on a sous les yeux, le rendu n'est peut-être pas l'écran vide.
 3. **7 min — passe 1, sans capteur.** À l'œil, au clavier, avec les quatre états autant que possible : vous produisez une liste numérotée de défauts.
 4. **7 min — passe 2, avec capteur.** Même écran, audit lancé : vous ajoutez ce qu'elle signale, vous **barrez** ce que vous aviez écrit et qu'elle ne confirme pas, vous **entourez** ce qu'elle ne dit pas.
+
 ---
 
 <!-- _class: exercise -->
@@ -1818,9 +1842,10 @@ Même écran, même état — on compare des listes, pas des impressions.
 **À retenir : compter, rendre la liste, recompter.**
 
 <!-- 34 diapositives · ~25 min de projection hors atelier (jour 1 : cours 35 min, EX-04 joué 55 min les deux passes, § 4.5 20 min) · exercices projetés : EX-04 (énoncé + consigne, puis 2 corrections) -->
+
 ---
 
-## G. Jour 2 - la reprise
+## Jour 2 - la reprise
 
 - Les maquettes sont rouvertes : la spec en trois blocs, l'écran généré, son budget de crédits.
 - Les quatre états reviennent à l'écran : vide, chargement, erreur, cas limites.
@@ -1835,7 +1860,7 @@ Aucune matière nouvelle n'est apportée : le jour 2 repart de ce qui tient dé
 <!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
      Consigne de Robin du 03/12 01:39. -->
 
-## H. Ce que vous gardez - les quatre etats
+## Ce que vous gardez - les quatre etats
 
 - **Un écran n'est pas un écran, c'est quatre** : vide, chargement, erreur, cas limites. Chacun a
 son contenu, sa sortie, son ton - et le blanc n'est pas un oubli, c'est un défaut.
@@ -1861,14 +1886,11 @@ Un écran tout seul ne dit pas s'il est juste : il dit qu'il est joli.
 
 <h2>Sommaire</h2>
 
-- Quatre crans, quatre questions
-- Écrire la question avant de cliquer
-- Le référentiel a un mot : enchaînement
-- Relier les trois écrans, dans les deux sens
-- Ce que l'enchaînement montre
-- Relier sans retravailler
+- I. Un prototype est une hypothèse
+- II. Le clic : relier les écrans
 - III. Récupérer le dossier, et le relire
 - IV. Le handoff n'est pas un envoi
+- V. Ce qui survit, ce qui meurt
 
 ---
 
@@ -1880,8 +1902,14 @@ Un écran tout seul ne dit pas s'il est juste : il dit qu'il est joli.
 - Un prototype est une hypothèse : ce qu'il ne peut plus trancher, il faut le dire avant de le montrer.
 
 ---
+<!-- _class: section -->
 
-## Quatre crans, quatre questions
+## I. Un prototype est une hypothèse
+
+---
+
+
+## A. Quatre crans, quatre questions
 
 <div class="flex justify-center"><img src="assets/les-quatre-crans.svg" alt="Escalier de quatre marches montantes de gauche à droite, numérotées de 1 à 4. Marche 1 : une maquette — l'idée est-elle juste ? Marche 2 : des écrans reliés — l'ordre tient-il ? Marche 3 : un projet — est-ce un projet, ou une page déguisée ? Marche 4 : une fonctionnalité — ce qu'on a dessiné existe-t-il dans les données ?" style="width:800px"></div>
 
@@ -1895,7 +1923,7 @@ C'est une question posée à un objet.
 
 ---
 
-## Écrire la question avant de cliquer
+## B. Écrire la question avant de cliquer
 
 - la question que ce cran doit trancher
 - ce qui y répondra : ce que vous devrez voir
@@ -1905,8 +1933,14 @@ C'est une question posée à un objet.
 Ces trois lignes donnent un **critère d'arrêt**. Sans lui on s'arrête quand ça ressemble : c'est une humeur, pas un critère.
 
 ---
+<!-- _class: section -->
 
-## Le référentiel a un mot : enchaînement
+## II. Le clic : relier les écrans
+
+---
+
+
+## A. Le référentiel a un mot : enchaînement
 
 - le titre adossé : RNCP37873, Concepteur développeur d'applications (CDA)
 - pas seulement « réaliser les maquettes » : **modéliser leur enchaînement**
@@ -1915,13 +1949,13 @@ Ces trois lignes donnent un **critère d'arrêt**. Sans lui on s'arrête quand �
 
 ---
 
-## Relier les trois écrans, dans les deux sens
+## B. Relier les trois écrans, dans les deux sens
 
 <div class="flex justify-center"><img src="assets/enchainement-trois-ecrans.svg" alt="Trois écrans neutres étiquetés recherche, résultats, panier, reliés par deux flèches entre chaque paire, une vers la droite et une vers la gauche. Sous le panier, une flèche descend vers un encadré « panier vide : impasse, aucun message ». Au-dessus des écrans, une ligne pointillée part du panier et s'arrête sur une croix avant le premier écran, annotée « rien ne dit où l'on revient »." style="width:800px"></div>
 
 ---
 
-## Ce que l'enchaînement montre
+## C. Ce que l'enchaînement montre
 
 | L'écran seul laissait croire | L'enchaînement montre |
 |---|---|
@@ -1936,7 +1970,7 @@ Ce n'est pas une liste de défauts : ce sont les **décisions que la maquette a
 
 ---
 
-## Relier sans retravailler
+## D. Relier sans retravailler
 
 - ne reliez que le **chemin principal** écrit par la spec
 - annoncez à l'outil en termes d'écrans, pas d'effets
@@ -2091,7 +2125,7 @@ Le handoff est un instant, la synchro est une pratique.
 
 ---
 
-## B. Trois pratiques, et elles suffisent
+## Trois pratiques, et elles suffisent
 
 - ce que l'outil écrit porte un **signe** qui dit que ce n'est pas vous
 - une personne **relit** avant ce qui devient public ou publié, et elle est nommée
@@ -2100,8 +2134,14 @@ Le handoff est un instant, la synchro est une pratique.
 Un outil qui sait pousser **et** tirer ne donne pas un gain de temps : il donne une responsabilité.
 
 ---
+<!-- _class: section -->
 
-## C. Ce qui survit, ce qui meurt
+## V. Ce qui survit, ce qui meurt
+
+---
+
+
+## A. Un tri, ni une perte ni un gain
 
 | Objet | Survit si | Meurt si |
 |---|---|---|
@@ -2116,7 +2156,7 @@ Le tableau se remplit individuellement, à la fin de l'atelier.
 
 ---
 
-## D. Ce qui survit, ce qui meurt
+## B. Ce que contient l’archive
 
 <div class="split">
 <div class="split-media"><img src="assets/contenu-de-l-archive.svg" alt="Deux zones séparées par une ligne verticale épaisse, la ligne d'archive. À gauche, zone grise « le projet, à la fin des deux jours » : six étiquettes — trois bleues sous « à déposer vous-même » (l'écran voté, la spec versionnée, les décisions d'écran), trois grises en pointillés sous « ce qui n'a jamais été commité » (la conversation avec la machine, les variantes non votées, les captures, dans un fil). À droite, zone à contour bleu épais « l'archive, six mois plus tard » : trois cartes alignées sur les bleues, chacune prolongeant sa flèche — l'écran voté avec un petit écran et « et le prototype, versionné », la spec versionnée avec un fichier et « trois blocs, un fichier », les décisions d'écran avec une liste et « noms · valeurs », « ce qui a été écarté ». Les trois flèches bleues traversent la ligne ; les trois grises s'arrêtent sur une barre posée devant. En bas de la zone de droite : « quelqu'un d'autre peut le refaire »."></div>
@@ -2128,7 +2168,7 @@ La spec, l'écran voté, la liste des décisions — ce qui est écrit se rejoue
 
 ---
 
-## E. Note de lecture : les outils écartés, et pourquoi
+## C. Note de lecture : les outils écartés, et pourquoi
 
 - Penpot : maquette libre, le CSS écrit par la machine reste visible
 - vous n'en ferez rien aujourd'hui, et ce n'est pas demandé
@@ -2144,6 +2184,7 @@ Le code ne récupère pas une apparence,
 il récupère des engagements.
 
 <!-- 25 diapositives · ~14 min de projection (jour 2 : reprise 40 min à 09:00, cours 35 min à 09:40 dont les huit signes, EX-05 joué 55 min à 10:30) · exercices projetés : EX-05 (énoncé + correction) · la reprise du jour 2 (1 diapo) compte dans ce bloc -->
+
 ---
 
 <!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
@@ -2331,8 +2372,25 @@ cd rendus/02-recherche-produits && python -m http.server 8000
 - Avant de démarrer : `node -v`, puis `npm run docteur` — il dit si le poste convient
 
 ---
+## G. Ouvrir le rapport, de bout en bout
 
-## G. Servir la page, ou n'importe quoi d'autre
+<!-- Repère formateur : les libellés exacts des boutons changent d'une version de Chrome à l'autre. On nomme le panneau et la catégorie, pas le bouton. Source : developer.chrome.com, consulté le 04/12/2026. -->
+
+```text
+F12                  ouvre les outils du navigateur, sur la poste
+onglet Lighthouse    le capteur est déjà là : rien à installer, rien à télécharger
+Adresse              http://localhost:8000   la page servie, jamais le double-clic
+```
+
+- Les cinq catégories restent cochées par défaut : en salle, on ne lit qu'Accessibilité
+- Le lancement prend 30 à 60 secondes : mettez ce temps à profit pour noter l'adresse et l'heure
+- Ce sont les items échoués qu'on lit, pas le chiffre du haut : un rapport vert n'est pas un écran accessible
+- Une ligne se recopie telle quelle dans la relance : « Libellés et noms, échoue, `<input name="quantite">` »
+
+---
+
+
+## H. Servir la page, ou n'importe quoi d'autre
 
 <!-- Repère formateur : 06-tenez-ecran.md — § II.B, point de salle. La page du bas a deux lignes manquantes et le même voyant vert que celle du haut. -->
 
@@ -2344,7 +2402,7 @@ cd rendus/02-recherche-produits && python -m http.server 8000
 
 ---
 
-## H. Un rapport vert n'est pas un écran accessible
+## I. Un rapport vert n'est pas un écran accessible
 
 - Les outils automatiques laissent passer environ 30 % des barrières (vue au chapitre des états, avec sa source)
 - Un capteur qui ne trouve rien a épuisé ce qu'il sait voir
@@ -2402,7 +2460,7 @@ Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu 
 
 ---
 
-## I. La dette est là à la sortie de la machine
+## J. La dette est là à la sortie de la machine
 
 - Valeurs de style qui dérivent : un bleu posé, dix écrits par l'outil
 - Chaque valeur est une décision que vous n'avez pas prise
@@ -2415,7 +2473,7 @@ Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu 
 
 ---
 
-## J. Ce que le dossier contient déjà
+## K. Ce que le dossier contient déjà
 
 <div class="split">
 <div class="split-media"><img src="assets/dette-immediate.svg" alt="Trois panneaux côte à côte. « les valeurs qui dérivent » : dix aplats de bleu presque identiques en deux lignes de cinq, un seul cerclé de noir et légendé « le contrat », sous-légende « un bleu posé / dix écrits par l'outil ». « les composants dupliqués » : trois cartes produit voisines mais légèrement différentes, la première coiffée d'une pastille verte de correction, les deux autres d'une pastille pointillée à point d'interrogation, sous-légende « une copie corrigée / deux, jamais signalées ». « les fonctionnalités fantaisie » : trois boutons — Favoris avec une étoile, Code promo, Voir plus — chacun relié par un trait pointillé qui bute sur un trait plein, avec le mot « rien ». Sous l'ensemble, une plaque : « à l'écran, personne ne voit la dérive »."></div>
@@ -2427,7 +2485,7 @@ Le troisième ne se compte pas : c'est celui qu'aucun des deux capteurs ne surv
 
 ---
 
-## K. Un commit pour la machine, un commit pour vous
+## L. Un commit pour la machine, un commit pour vous
 
 ```text
 gen(panier) : export de l'outil de design, aucun fichier retouché
@@ -2445,7 +2503,7 @@ fix(panier) : état vide de la liste, absent de l'export
 
 ---
 
-## L. Et si l'outil disparaît
+## M. Et si l'outil disparaît
 
 - Datez : l'outil et la date, dans le commit, le fichier, la déclaration
 - Épinglez : la version locale est fixée dans le kit ; chez l'éditeur, on ne peut pas
@@ -2457,7 +2515,7 @@ fix(panier) : état vide de la liste, absent de l'export
 
 ---
 
-## M. Ce qui survit, et où cela se pose
+## N. Ce qui survit, et où cela se pose
 
 <div class="split">
 <div class="split-media"><img src="assets/ce-qui-survit-a-l-outil.svg" alt="Deux zones et une flèche. En haut, zone au contour pointillé intitulée « chez l'éditeur » : une seule étiquette, « la maquette », avec la mention « elle est empruntée · elle change, ou ferme ». En bas, zone au contour plein intitulée « votre dépôt » : trois colonnes — les trois temps, avec spec(panier), gen(panier), fix(panier) ; les traces, avec sorties des capteurs datées, export .zip versionné, fichier de dépendances ; la déclaration, avec ce qui est généré, ce qui est vérifié et ce qui reste non vérifié. La flèche descend de la zone du haut dans celle du bas et s'intitule « la copie, versionnée et datée »."></div>
@@ -2509,7 +2567,7 @@ Des points de contrôle, pas des points : l'atelier ne se note pas.
      Consigne de Robin du 03/12 01:39. Pas de reprise du « environ 30 % » : il est posé
      au chapitre des états, il n'est pas dit deux fois. -->
 
-## N. Ce que vous gardez - tenir l'ecran
+## Ce que vous gardez - tenir l'ecran
 
 - Un écran que rien ne surveille est du **code non surveillé qui se donne pour un livrable** : le
 remède est le même geste que pour le code, pas un regard plus attentif.
