@@ -23,9 +23,9 @@ Sa finition tient lieu de substance, et c'est ce qui la rend plus dangereuse qu'
 
 **Un compte Google à vous.** Le centre n'en fournit pas et l'outil de maquettage refuse les adresses qui ne sont pas sur `gmail.com` : prenez un compte personnel que vous pouvez ouvrir en salle, vérifié la veille.
 
-**Un poste avec Chrome, à jour.** Rien à installer en salle: les fichiers des ateliers s'ouvrent par un double-clic, et la voie de salle ne demande ni Node ni installation. Ce qu'elle demande quand même, parce que ce sont des gestes du métier et non des dépendances: deux commandes de Git (la spec part au dépôt avant la génération, chapitre 02) et un compte Google pour les générations du chapitre 03 et suivants. Deux capteurs travaillent aussi en ligne de commande et exigent Node 22.22 ou plus, ou 24.8 dans la branche 24: ils ne sont jamais un prérequis de la salle, et `kit-capteurs/CAPTEURS.md` dit ce qu'ils entraînent avec eux.
+**Un poste avec Chrome, à jour, et Node 22.22 ou plus, ou 24.8 dans la branche 24.** Les fichiers des ateliers s'ouvrent par un double-clic, sans installation. Node ne sert qu'à trois gestes, tous au chapitre 06 : servir la page en HTTP (`npx http-server -p 8000`, qui télécharge le paquet au premier lancement, donc avec un accès réseau une fois), lancer les deux capteurs, vérifier la structure d'un document. `kit-capteurs/CAPTEURS.md` dit ce que Node entraîne avec lui. Ce que la salle demande aussi, parce que ce sont des gestes du métier et non des dépendances: deux commandes de Git (la spec part au dépôt avant la génération, chapitre 02) et un compte Google pour les générations du chapitre 03 et suivants.
 
-Bases du HTML et du CSS, bases de Git et de GitHub. C'est tout — aucune connaissance en design graphique n'est attendue. Aucun logiciel à installer en salle, aucune licence payante : deux outils gratuits suffisent, et les capteurs sont déjà dans le navigateur ou tiennent sur une ligne de commande.
+Bases du HTML et du CSS, bases de Git et de GitHub. C'est tout — aucune connaissance en design graphique n'est attendue. Aucune licence payante, rien à acheter : deux outils gratuits suffisent, et les capteurs sont déjà dans le navigateur ou tiennent sur une ligne de commande.
 
 ## Chapitre par chapitre
 
