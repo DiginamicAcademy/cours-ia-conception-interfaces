@@ -17,6 +17,7 @@
 - **Contrôler** six points d'accessibilité contre un référentiel nommé, pas contre un goût : nom accessible, focus, ordre de tabulation, contraste, taille de cible, hiérarchie des titres.
 - **Conduire** un premier audit d'accessibilité et distinguer ce qu'il trouve de ce qu'il ne peut pas trouver.
 - **Relancer** avec la liste des violations et mesurer l'écart entre la première et la seconde passe.
+- **Écrire** les indicateurs de succès d'un écran de façon qu'une commande les rende vrais ou faux, et distinguer ce que la machine peut en rejouer seule de ce qui reste à votre main.
 
 ## Sommaire
 
@@ -300,6 +301,33 @@ Trois lectures à en tirer : l'écart entre la colonne 1 et la colonne 2 dit ce
 - **Un rapport à zéro item laisse les barrières invisibles** (les 30 % de tout à l'heure). Après le vert, on tabule encore.
 - **La relance ne remplace pas la décision humaine** sur le contenu : un message d'erreur bien balisé mais muet reste muet tant que vous n'avez pas écrit ce qu'il doit dire.
 
+### F. Les indicateurs de succès, et ce que la machine peut en rejouer
+
+Une définition de fini ne sert pas qu'à vous : c'est la seule partie du dossier qu'un programme peut
+rejouer sans vous. Appelez ces lignes des **indicateurs de succès** (KPI, de l'anglais *key
+performance indicators*) : les faits qui doivent être vrais pour que l'écran soit bon, écrits de façon
+qu'un outil les rende vrais ou faux.
+
+Un indicateur utilisable tient à quatre conditions :
+
+- **écrit avant** la génération : un critère découvert en regardant la sortie est une justification,
+  pas un indicateur ;
+- **exécutable** : une commande qui rend zéro erreur, une valeur mesurée (un ratio de contraste, une
+  taille de cible, un nombre de violations), jamais un adjectif ;
+- **stable** : la même mesure, sur le même état de l'écran, rend le même résultat, sans quoi l'écart
+  entre deux passes ne veut rien dire ;
+- **falsifiable** : un écran réellement mauvais doit y échouer. Un indicateur que tout passe ne mesure
+  rien.
+
+Ce que la machine rejoue seule s'arrête à la mesure : elle relance la commande, lit le nombre de
+violations, corrige les points locaux, relit. Ce qu'elle ne peut pas juger d'elle-même : ce qu'un
+message doit dire, l'ordre dans lequel une personne cherche, ce qu'un écran doit faire comprendre. Ces
+indicateurs-là s'écrivent en ligne qu'un humain coche, et c'est vous qui cochez.
+
+D'où le geste de la journée : une sortie qui ne porte aucun indicateur exécutable n'est pas un écran
+prêt, c'est une impression. La machine peut se tromper sur son propre travail, et elle le fait sans le
+dire ; c'est pourquoi on rejoue les indicateurs au lieu de lire son compte rendu.
+
 ---
 
 ## VI. L'atelier — deux passes sur l'écran d'un autre
@@ -362,6 +390,7 @@ Tout ceci est facultatif, et ne change rien aux livrables des deux jours.
 - L'accessibilité se lit dans un référentiel nommé : RGAA 4.1.2 en vigueur en France (arrêté du 18 décembre 2024, 106 critères, 258 tests), WCAG 2.2 en référence internationale. Contraste 4,5:1 en texte courant, cible 24×24 pixels CSS — et un geste de contrôle pour chaque seuil.
 - Les outils automatiques laissent passer environ 30 % des barrières : un rapport vert n'est pas un écran accessible, et un audit lancé sur un seul état n'audite qu'un état sur quatre.
 - « Je te liste ce qui ne va pas » est un capteur, pas une politesse : la relance fait baisser le chiffre, et c'est le chiffre — pas la promesse de la machine — qui le dit.
+- Un indicateur de succès s'écrit avant, s'exécute, reste stable et pourrait échouer : la machine peut en rejouer la mesure, jamais ce qu'un message doit dire.
 
 ## 🧠 Vérifiez vos acquis
 

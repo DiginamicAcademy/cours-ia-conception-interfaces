@@ -1776,6 +1776,18 @@ Personne ne peut le préremplir à votre place, et c'est très exactement la le�
 **Ce que la relance ne garantit pas :** une sortie valide n'est pas un écran accessible. Second audit, même écran, même état.
 
 ---
+
+## G. Les indicateurs de succès, ce que la machine rejoue
+
+Des faits qui doivent être vrais pour que l'écran soit bon, écrits pour qu'un outil les rende vrais ou faux.
+
+- **Écrits avant** la génération : trouvé après, un critère est une justification
+- **Exécutables** : une commande, une valeur mesurée, jamais un adjectif
+- **Stables** : même mesure, même état de l'écran, même résultat
+- **Falsifiables** : un écran réellement mauvais doit y échouer
+- La machine rejoue la mesure ; ce qu'un message doit dire reste à votre main
+
+---
 <!-- _class: section -->
 
 # VI. L'atelier — deux passes sur l'écran d'un autre

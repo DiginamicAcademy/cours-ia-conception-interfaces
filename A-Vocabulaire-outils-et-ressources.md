@@ -72,6 +72,8 @@ pour briller dans un compte rendu.
 - **Contraintes et goût** — les interdits durs (technique, référentiel, composants déjà là) et les références de style, datées et nommées.
 - **Critère d'acceptation** — une condition vérifiable qui doit être vraie pour que l'écran passe. Cinq familles : données affichées, actions possibles, responsive, états, ce qui a été inventé.
 - **Définition de fini** — la liste de ce qui doit être vrai pour dire « c'est bon » sans avoir à le plaider. Sa meilleure forme est une commande qui rend zéro erreur.
+- **Indicateurs de succès (KPI)** - les faits qui doivent être vrais pour que l'écran soit bon, écrits de façon qu'un outil les rende vrais ou faux : écrits avant, exécutables, stables, falsifiables. Ce que la machine peut en rejouer seule s'arrête à la mesure ; ce qu'un message doit dire reste à votre main.
+
 - **Fidélité** — à quel point un objet *ressemble* à la chose finale. Elle ne dit rien de sa justesse : chaque niveau de fidélité répond à une question, et à aucune autre.
 - **Croquis** — le premier niveau de fidélité : l'ordre et le nombre, quitte à le jeter sans que personne moufte. Le coût d'abandon est le vrai sujet.
 - **Maquette** — l'écran léché statique. Elle déplace la conversation sur la finition, et le fond disparaît sous sa présentation.
