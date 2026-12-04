@@ -20,7 +20,7 @@ Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Ce
 
 - `specs/` - la spec, la charte, les données. S'écrit et se commit **avant** tout appel à l'outil ; on n'y touche pas sans décision écrite.
 - `prompts/` - ce qui est envoyé, remonté des sources. Une version conservée d'un prompt ne prouve pas ce qui a été envoyé : la preuve, c'est la sortie brute de l'outil, gardée à côté avec l'outil et la date.
-- `rendus/` - ce qui sort de l'outil, tel quel, puis ce qui se corrige ici. Chaque fichier porte la date, l'outil et l'adresse du commit qui l'a posé.
+- `rendus/` - ce qui sort de l'outil, tel quel, puis ce qui se corrige ici. Chaque fichier porte la date, l'outil et l'adresse du commit qui l'a posé. Cette fiche s'applique a elle-meme : le fichier conserve dans `rendus/` ne porte aucune des trois, il est anterieur a cette convention, et le README le dit ligne par ligne. L'ecart est declare, ce n'est pas un precedent.
 - `controles/` - la fiche de contrôle et les corrections justifiées.
 - `captures/` - à créer à la première génération comparée : une capture datée par génération, avec son verdict écrit.
 
