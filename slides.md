@@ -2371,7 +2371,7 @@ Lighthouse · Accessibilité
 ## F. En salle : on sert la page, on ne l'ouvre pas
 
 ```bash
-cd rendus/02-recherche-produits && python -m http.server 8000
+cd rendus/02-recherche-produits && npx http-server -p 8000
 ```
 
 - Lighthouse se lance sur `http://localhost:8000`, jamais sur `file://`
@@ -2405,7 +2405,7 @@ Adresse              http://localhost:8000   la page servie, jamais le double-cl
 <!-- Repère formateur : 06-tenez-ecran.md — § II.B, point de salle. La page du bas a deux lignes manquantes et le même voyant vert que celle du haut. -->
 
 <div class="flex justify-center">
-<img src="assets/servir-la-page-ou-nimporte-quoi-dautre.svg" alt="Deux chemins partent d'un même fichier index.html. En haut, la branche servie, avec la commande python -m http.server point 8000 et l'adresse localhost port 8000, aboutit à une page complète dont les quatre lignes de contenu sont toutes pleines. En bas, la branche ouverte par double-clic, avec le protocole fichier local, aboutit à la même page dont deux lignes sur quatre sont hachées et vides. Sous chacune des deux pages, une pastille de capteur au point vert, absolument identique." style="max-width: 92%; max-height: 60vh; height: auto;">
+<img src="assets/servir-la-page-ou-nimporte-quoi-dautre.svg" alt="Deux chemins partent d'un même fichier index.html. En haut, la branche servie, avec la commande npx http-server -p 8000 et l'adresse localhost port 8000, aboutit à une page complète dont les quatre lignes de contenu sont toutes pleines. En bas, la branche ouverte par double-clic, avec le protocole fichier local, aboutit à la même page dont deux lignes sur quatre sont hachées et vides. Sous chacune des deux pages, une pastille de capteur au point vert, absolument identique." style="max-width: 92%; max-height: 60vh; height: auto;">
 </div>
 
 **Même pastille, deux pages qui ne se ressemblent pas.**

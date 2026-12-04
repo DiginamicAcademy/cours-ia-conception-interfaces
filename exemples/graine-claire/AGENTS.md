@@ -4,7 +4,7 @@ Règles du lieu pour quiconque - humain ou machine - produit ou répare un écra
 
 ## Commandes
 
-- Servir les pages : à la racine du projet, `python3 -m http.server 8000` ; l'écran se voit alors sur `http://localhost:8000/rendus/recherche.html`
+- Servir les pages : à la racine du projet, `npx http-server -p 8000` ; l'écran se voit alors sur `http://localhost:8000/rendus/recherche.html`
 - Vérifier la structure : `npx html-validate@8 rendus/**/*.html` - version épinglée, pour que la commande rende exactement la même chose d'une machine à l'autre - rendu attendu : zéro erreur. Le `**` est récursif et n'est pas décoratif : sans lui, `rendus/etats/*.html` n'est jamais validé.
 - Auditer le rendu : Lighthouse, dans Chrome DevTools, sur l'adresse `localhost` (jamais sur un double-clic de fichier)
 
