@@ -1675,7 +1675,7 @@ Ce sont des violations **objectives, localisées, corrigeables une par une**. C'
 
 ## B. Ce qu'un audit ne trouvera jamais
 
-**Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité** — donnée du Government Digital Service, reprise dans la documentation de l'outil de test `jest-axe`.
+**Les outils automatiques ne repèrent qu'environ 30 % des barrières d'accessibilité** — donnée du Government Digital Service, reprise dans la documentation de l'outil de test `jest-axe`.
 
 | Ce que l'audit ne juge pas | Pourquoi il passe à côté |
 |---|---|
@@ -1889,7 +1889,7 @@ son contenu, sa sortie, son ton - et le blanc n'est pas un oubli, c'est un défa
 appris. **Ne pas demander les états, c'est les supprimer.**
 - L'accessibilité **se mesure** contre un référentiel nommé et daté : RGAA 4.1.2, WCAG 2.2,
 contraste 4,5:1 en texte courant, cible 24 × 24 pixels CSS.
-- Un rapport vert **n'est pas un écran accessible** : l'automatique laisse passer environ 30 % des
+- Un rapport vert **n'est pas un écran accessible** : l'automatique ne repère qu'environ 30 % des
 barrières et n'audite que l'état où on le lance - quatre états, quatre lancers.
 - "Je te liste ce qui ne va pas" **est un capteur, pas une politesse** : la relance fait baisser le
 chiffre, et c'est le chiffre - pas la promesse de la machine - qui le dit.
@@ -2429,7 +2429,7 @@ Adresse              http://localhost:8000   la page servie, jamais le double-cl
 
 ## I. Un rapport vert n'est pas un écran accessible
 
-- Les outils automatiques laissent passer environ 30 % des barrières (vue au chapitre des états, avec sa source)
+- Les outils automatiques ne repèrent qu'environ 30 % des barrières (vue au chapitre des états, avec sa source)
 - Un capteur qui ne trouve rien a épuisé ce qu'il sait voir
 - Un audit ne juge que l'état affiché — votre écran a quatre états
 - À chercher à la main : tabulation, lecteur d'écran, information portée par la couleur seule

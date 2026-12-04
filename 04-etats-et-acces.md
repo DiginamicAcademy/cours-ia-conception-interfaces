@@ -223,7 +223,7 @@ Sur un export d'interface générée, les items qui remontent le plus souvent so
 
 ### C. Ce qu'il ne trouvera jamais
 
-Les outils automatiques laissent passer **environ 30 % des barrières d'accessibilité** : c'est une donnée du Government Digital Service, le service du gouvernement britannique chargé des services publics numériques, reprise dans la documentation de l'outil de test `jest-axe`. Retenez-la telle quelle : un rapport vert n'est pas un écran accessible, c'est un rapport vert.
+Les outils automatiques ne repèrent qu'**environ 30 % des barrières d'accessibilité** : c'est une donnée du Government Digital Service, le service du gouvernement britannique chargé des services publics numériques, reprise dans la documentation de l'outil de test `jest-axe`. Retenez-la telle quelle : un rapport vert n'est pas un écran accessible, c'est un rapport vert.
 
 Ce qui reste dans l'angle mort n'est pas anecdotique :
 
@@ -298,7 +298,7 @@ Trois lectures à en tirer : l'écart entre la colonne 1 et la colonne 2 dit ce
 
 - **Une sortie « sémantiquement valide » n'est pas un écran accessible.** C'est même le piège documenté par l'étude : la validité rassure, la conformité est ailleurs.
 - **La machine peut annoncer une correction qu'elle n'a pas faite.** On ne vérifie pas la réponse, on vérifie le rendu : second audit, même écran, même état.
-- **Un rapport à zéro item laisse les barrières invisibles** (les 30 % de tout à l'heure). Après le vert, on tabule encore.
+- **Un rapport à zéro item laisse les barrières invisibles** (les 70 % de tout à l'heure). Après le vert, on tabule encore.
 - **La relance ne remplace pas la décision humaine** sur le contenu : un message d'erreur bien balisé mais muet reste muet tant que vous n'avez pas écrit ce qu'il doit dire.
 
 ### F. Les indicateurs de succès, et ce que la machine peut en rejouer
@@ -388,7 +388,7 @@ Tout ceci est facultatif, et ne change rien aux livrables des deux jours.
 - Un écran n'est pas un écran, c'est quatre : vide, chargement, erreur, cas limites. Chacun a son contenu, sa sortie, son ton — et le blanc n'est pas un oubli, c'est un défaut.
 - La machine sert l'état par défaut parce que c'est le plus représenté dans ce qu'elle a appris. Ne pas demander les états, c'est les supprimer.
 - L'accessibilité se lit dans un référentiel nommé : RGAA 4.1.2 en vigueur en France (arrêté du 18 décembre 2024, 106 critères, 258 tests), WCAG 2.2 en référence internationale. Contraste 4,5:1 en texte courant, cible 24×24 pixels CSS — et un geste de contrôle pour chaque seuil.
-- Les outils automatiques laissent passer environ 30 % des barrières : un rapport vert n'est pas un écran accessible, et un audit lancé sur un seul état n'audite qu'un état sur quatre.
+- Les outils automatiques n'en repèrent qu'environ 30 % des barrières : un rapport vert n'est pas un écran accessible, et un audit lancé sur un seul état n'audite qu'un état sur quatre.
 - « Je te liste ce qui ne va pas » est un capteur, pas une politesse : la relance fait baisser le chiffre, et c'est le chiffre — pas la promesse de la machine — qui le dit.
 - Un indicateur de succès s'écrit avant, s'exécute, reste stable et pourrait échouer : la machine peut en rejouer la mesure, jamais ce qu'un message doit dire.
 
@@ -432,7 +432,7 @@ Tout ceci est facultatif, et ne change rien aux livrables des deux jours.
 **1. C.** Les quatre états à exiger sont vide, chargement, erreur, cas limites de données. Le message de confirmation est un élément du parcours, pas un des quatre états qui manquent à un écran généré.
 **Pourquoi :** ce sont les situations où l'écran n'a plus rien de décoratif qui disparaissent — et ce sont elles qui décident si l'application paraît fiable.
 
-**2. B.** Les outils automatiques laissent passer environ 30 % des barrières (donnée du Government Digital Service, reprise par la documentation de `jest-axe`).
+**2. B.** Les outils automatiques ne repèrent qu'environ 30 % des barrières (donnée du Government Digital Service, reprise par la documentation de `jest-axe`).
 **Pourquoi :** un audit juge un document dans un état donné. Un message muet, un ordre illogique ou un libellé sans sens le traversent. Le vert est un début d'argument, jamais une fin.
 
 **3. C.** Une liste numérotée de violations mesurées, avec périmètre figé.

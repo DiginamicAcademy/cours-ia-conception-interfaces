@@ -113,7 +113,7 @@ Un point de salle, sans lequel l'atelier ne démarre pas : **Lighthouse se lanc
 
 ![Deux chemins depuis le même fichier index.html : servi en HTTP, la page s'affiche en entier et le capteur est vert ; ouvert en file://, deux ressources manquent et le capteur est pourtant vert de même.](assets/servir-la-page-ou-nimporte-quoi-dautre.svg)
 
-> ⚠️ **Un rapport vert n'est pas un écran accessible.** Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité : donnée du Government Digital Service (le service numérique du gouvernement britannique), reprise par le README de `jest-axe`. Un capteur qui ne trouve rien n'a pas prouvé qu'il n'y a rien — il a épuisé ce qu'il sait voir. C'est la raison pour laquelle ce chapitre ne vous demande pas un rapport à coller, mais une **correction à justifier**.
+> ⚠️ **Un rapport vert n'est pas un écran accessible.** Les outils automatiques ne repèrent qu'environ 30 % des barrières d'accessibilité : donnée du Government Digital Service (le service numérique du gouvernement britannique), reprise par le README de `jest-axe`. Un capteur qui ne trouve rien n'a pas prouvé qu'il n'y a rien — il a épuisé ce qu'il sait voir. C'est la raison pour laquelle ce chapitre ne vous demande pas un rapport à coller, mais une **correction à justifier**.
 
 ### C. Trois pièges consignés
 
@@ -157,7 +157,7 @@ Un point de salle, sans lequel l'atelier ne démarre pas : **Lighthouse se lanc
 - Rendre dix lignes de rapport et appeler ça un audit. Le rapport n'est pas le travail ; la correction justifiée l'est.
 - Choisir la violation la plus facile à corriger parce qu'elle arrive première dans la sortie. L'ordre de la sortie n'est pas un ordre d'importance.
 - « Corriger » en supprimant l'élément signalé : le contraste était insuffisant, on retire le texte. Le rapport est vert, l'écran est plus pauvre.
-- Conclure d'un rapport sans défaut que l'écran est accessible : les outils automatiques laissent passer environ 30 % des barrières.
+- Conclure d'un rapport sans défaut que l'écran est accessible : les outils automatiques n'en repèrent qu'environ 30 % des barrières.
 - Confondre les deux capteurs, c'est-à-dire demander à Lighthouse ce qui ne va pas dans le fichier, ou à html-validate ce qui ne va pas à l'écran. Chacun est aveugle de l'aveuglement de l'autre, et c'est exactement pour cela qu'ils sont deux.
 
 **Ce qu'il faut retenir.** Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu : c'est le format de travail que vous garderez après le cours. Il tient en quelques minutes par écran, il ne dépend pas de votre forme du jour, et il laisse une trace relisible.
@@ -303,7 +303,7 @@ Les deux dernières cases se cochent par personne, pas par binôme : une coche 
 
 - Un écran que rien ne surveille est du code non surveillé qui se donne pour un livrable : le remède est le même geste que pour le code, pas un regard plus attentif.
 - Deux capteurs choisis pour ce qu'ils mesurent, ce qu'ils pèsent et ce qu'ils installent valent mieux que le reste des dix candidats examinés, dont quatre partagent le même moteur et six téléchargent un navigateur de 150 à 300 Mo.
-- **Un rapport vert n'est pas un écran accessible** : les outils automatiques laissent passer environ 30 % des barrières d'accessibilité. Ce qu'ils ne trouvent pas reste votre responsabilité.
+- **Un rapport vert n'est pas un écran accessible** : les outils automatiques ne repèrent qu'environ 30 % des barrières d'accessibilité. Ce qu'ils ne trouvent pas reste votre responsabilité.
 - **Un audit ne juge que l'état affiché.** Lancé sur l'écran plein, il ne dit rien de l'écran vide ni de l'écran de chargement : les quatre états du chapitre 04 sont quatre occasions de lancer le même rapport.
 - La dette d'une interface générée est là dès la sortie de la machine : valeurs qui dérivent, composants dupliqués, fonctionnalités fantaisie. Elle se règle à l'heure où elle coûte peu.
 - Un commit pour la machine, un commit pour vous : c'est une preuve, pas une politesse. Datez, épinglez, gardez les sorties — le seul avenir de l'outil en ligne, c'est votre dépôt.
@@ -336,7 +336,7 @@ Les deux dernières cases se cochent par personne, pas par binôme : une coche 
 **4.** Un rapport d'accessibilité sans aucun défaut sur votre écran. Qu'en concluez-vous ?
 
 - A. L'écran est accessible : le capteur est bâti sur les mêmes critères que l'audit humain
-- B. Il reste ce que les outils automatiques laissent passer : environ 30 % des barrières
+- B. Il reste ce que les outils automatiques ne repèrent pas : environ 70 % des barrières
 - C. L'écran est accessible au clavier, contraste et libellés restant hors de portée des outils
 - D. Il faut relancer avec un second moteur, le premier étant partial par construction
 
@@ -356,7 +356,7 @@ Les deux dernières cases se cochent par personne, pas par binôme : une coche 
 **3. C.** En `file://`, le navigateur refuse une partie des ressources : l'audit porte alors sur une page qui ne s'affiche pas comme elle s'affichera hébergée.
 **Pourquoi :** un rapport faux est pire qu'aucun rapport — il pose un verdict vert sur une page que personne n'a réellement vue. D'où la page servie en HTTP local en salle.
 
-**4. B.** Les outils automatiques laissent passer environ 30 % des barrières d'accessibilité : donnée du Government Digital Service, reprise par le README de `jest-axe`.
+**4. B.** Les outils automatiques ne repèrent qu'environ 30 % des barrières d'accessibilité : donnée du Government Digital Service, reprise par le README de `jest-axe`.
 **Pourquoi :** un capteur qui ne trouve rien a épuisé ce qu'il sait voir, il n'a pas prouvé qu'il n'y a rien à voir. C'est pourquoi l'atelier rend une correction justifiée et non un rapport collé.
 
 **5.** Attendu : `git log` répond que la première version vient de la machine — export nommé, daté, non retouché — et que le libellé a été ajouté ensuite, dans un commit `fix` dont on peut lire la raison ; une capture d'écran ne dirait ni qui a écrit quoi, ni ce qui a été vérifié, ni ce qui reste non vérifié.

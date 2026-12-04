@@ -248,8 +248,8 @@ affaire, balisé ou non.
 - **La v5 du RGAA est en rédaction**, avec une publication annoncée pour fin 2026. À ce stade, c'est tout ce que l'on peut en dire : on audite avec la version en vigueur, on la nomme, on la date, et on ne l'anticipe pas dans un rapport.
 - **La règle qui tient par-dessus les versions** : un référentiel se cite avec sa version et une date de relevé. Ce qui a changé entre la 2.1 et la 2.2, ou ce qui changera avec la v5, se lit dans le référentiel, pas dans un support de cours.
 
-> ⚠️ **Un rapport vert n'est pas un écran accessible.** Les outils automatiques laissent passer
-> environ **30 % des barrières d'accessibilité** : donnée du Government Digital Service, le service
+> ⚠️ **Un rapport vert n'est pas un écran accessible.** Les outils automatiques ne repèrent
+> qu'environ **30 % des barrières d'accessibilité** : donnée du Government Digital Service, le service
 > britannique chargé des services publics numériques, reprise dans la documentation de l'outil de
 > test `jest-axe`. Un capteur qui ne trouve rien n'a pas prouvé qu'il n'y a rien — il a épuisé ce qu'il
 > sait voir. Après le vert, on tabule encore.
@@ -287,7 +287,7 @@ capteurs (chapitre 06, IV. Déclarer l'usage, tenir les traces).
 - Les deux outils des deux jours sont un maquettage et une application, chez le même éditeur : le premier rend une archive complète **pour lui**, le second un dossier qui se relit avec vos yeux.
 - Ce qui reste disponible se vérifie, ça ne se suppose pas : le compte du jour, la veille ; ce qui est envoyé, avant d'y toucher ; ce que l'archive contient, avant de dire « c'est bon ».
 - Trois seuils, trois critères nommés, trois gestes : 4,5:1 et 3:1 (WCAG 2.2, critère 1.4.3), 24×24 pixels CSS (WCAG 2.2, critère 2.5.8) — et la cible tactile n'existe qu'à partir de WCAG 2.2.
-- **Un rapport vert n'est pas un écran accessible** : environ 30 % des barrières passent au travers des outils automatiques. Le clavier, la voix, les quatre états et la donnée laide restent votre partie.
+- **Un rapport vert n'est pas un écran accessible** : les outils automatiques n'en repèrent qu'environ 30 %. Le clavier, la voix, les quatre états et la donnée laide restent votre partie.
 
 ---
 
