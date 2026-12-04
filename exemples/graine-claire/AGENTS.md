@@ -5,7 +5,7 @@ Règles du lieu pour quiconque - humain ou machine - produit ou répare un écra
 ## Commandes
 
 - Servir les pages : à la racine du projet, `python3 -m http.server 8000` ; l'écran se voit alors sur `http://localhost:8000/rendus/recherche.html`
-- Vérifier la structure : `npx html-validate@8 rendus/*.html` - version épinglée, la dernière exigeant Node 22+ - rendu attendu : zéro erreur
+- Vérifier la structure : `npx html-validate@8 rendus/*.html` - version épinglée, pour que la commande rende exactement la même chose d'une machine à l'autre - rendu attendu : zéro erreur
 - Auditer le rendu : Lighthouse, dans Chrome DevTools, sur l'adresse `localhost` (jamais sur un double-clic de fichier)
 
 Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Ce qui reste exigible en salle, c'est ce que dit la spec - un rendu identique ouvert en HTTP et en double-clic ; on le vérifie avec le kit d'atelier, pas en supposant que le protocole ne change rien. Sans ces commandes, « vérifié » veut dire « relu des yeux ».
@@ -14,7 +14,7 @@ Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Ce
 
 - Les prix, unités et disponibilités viennent de `specs/donnees/catalogue-extrait.csv`. Jamais réinventés, jamais reconstitués.
 - Les valeurs d'écran (couleurs, tailles, espacements, bordures, focus, largeur de contenu) viennent uniquement de `specs/DESIGN.md`. Une valeur absente de cette page est une dette.
-- Le panier ne somme pas des prix dont les unités diffèrent : un pot de 5 litres et une botte de caïeux ne s'additionnent pas. Seule la composition écrite dans la spec (panier témoin) a droit à un total.
+- Le panier ne somme pas des prix dont les unités diffèrent : deux lignes d'unités différentes ne s'additionnent pas, elles se listent. Seule la composition écrite dans la spec (panier témoin) a droit à un total.
 
 ## Arborescence
 
