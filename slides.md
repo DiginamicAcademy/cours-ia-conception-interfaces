@@ -651,22 +651,16 @@ Le mot est le même ; trois personnes l'ont reçu, trois écrans sont sortis.
 
 Un rendu ne montre **qu'un seul état, en général**. Les quatre entrent ici, ou n'existeront jamais.
 
-**Les largeurs qu'on nomme** : téléphone 375 px, tablette 768 px, ordinateur 1280 px, grand écran 1920 px. Ce sont des largeurs de travail, pas des appareils : un écran étroit se comporte comme n'importe quel autre écran étroit.
-
 ---
 
 ## C. Le responsive, ce sont des colonnes qui changent de nombre
-
-| Format | Largeur | Ce qui tient sur une ligne |
-| --- | --- | --- |
-| **Téléphone** | jusqu'à 575 px | une carte |
-| **Tablette** | 576 à 991 px | deux cartes |
-| **Ordinateur** | 992 px et plus | trois cartes |
 
 ```html
 <div class="col-12 col-md-6 col-lg-4">une carte</div>
 ```
 
+- Ce qui les applique : une règle `@media` dans la feuille de style, `@media (max-width: 768px) { ... }`.
+- Deux jeux de nombres : les paliers du framework décident où la grille se déplace ; 375, 768, 1280 et 1920 px sont les largeurs où l'on travaille, jamais des appareils.
 - La grille de composition compte 4 colonnes sur téléphone, 8 sur tablette, 12 sur ordinateur ; celle de Bootstrap en garde **12 partout** : seul change le nombre qu'un bloc en occupe.
 - Un seul HTML, une seule feuille, aucune page dupliquée : c'est cela, le responsive.
 - Pour le montrer : `assets/html/responsive-colonnes.html` dans le dépôt, ouvert en double-clic ; ses boutons forcent 375, 768 et 1280 px sans toucher à la fenêtre.
@@ -1360,7 +1354,7 @@ Un seul écran : celui de *Panier Local*. La spec dit **ce qui est à l'écran**
 <!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
      Consigne de Robin du 03/12 01:39. -->
 
-## Ce que vous gardez - la generation
+## Ce que vous gardez - la génération
 
 - Un service en ligne qui produit votre travail **se vérifie la veille** : le compte du jour, ce
 qu'il autorise, la politique de données lue et datée.
@@ -1860,7 +1854,7 @@ Aucune matière nouvelle n'est apportée : le jour 2 repart de ce qui tient dé
 <!-- Récapitulatif de fin de chapitre : les Points clés du chapitre, une seule diapo.
      Consigne de Robin du 03/12 01:39. -->
 
-## Ce que vous gardez - les quatre etats
+## Ce que vous gardez - les quatre états
 
 - **Un écran n'est pas un écran, c'est quatre** : vide, chargement, erreur, cas limites. Chacun a
 son contenu, sa sortie, son ton - et le blanc n'est pas un oubli, c'est un défaut.
@@ -2217,6 +2211,10 @@ et une relecture nommée avant ce qui est publié.
 
 - I. Vous surveillez le code
 - II. Deux capteurs
+- III. La dette immédiate d'une interface générée
+- IV. Déclarer l'usage, tenir les traces
+- V. Et si l'outil disparaît
+- VI. L'atelier de synthèse — la boucle entière, sans être tenus
 
 ---
 
@@ -2459,8 +2457,14 @@ Vous connaissez ce rendu : vous l'avez vu naître. Le voisin d'à côté n'a pa
 Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu : c'est le format de travail que vous gardez après le cours.
 
 ---
+<!-- _class: section -->
 
-## J. La dette est là à la sortie de la machine
+# III. La dette immédiate d'une interface générée
+
+---
+
+
+## A. La dette est là à la sortie de la machine
 
 - Valeurs de style qui dérivent : un bleu posé, dix écrits par l'outil
 - Chaque valeur est une décision que vous n'avez pas prise
@@ -2472,8 +2476,14 @@ Deux capteurs, une correction justifiée, une ligne sur ce qu'ils n'ont pas vu 
 > Un bouton qui n'est pas dans la spec est une dette, un bouton de la spec qui ne fait rien est un défaut. Les deux se repèrent en relisant l'écran **contre la spec**, jamais contre le rapport.
 
 ---
+<!-- _class: section -->
 
-## K. Ce que le dossier contient déjà
+# IV. Déclarer l'usage, tenir les traces
+
+---
+
+
+## A. Ce que le dossier contient déjà
 
 <div class="split">
 <div class="split-media"><img src="assets/dette-immediate.svg" alt="Trois panneaux côte à côte. « les valeurs qui dérivent » : dix aplats de bleu presque identiques en deux lignes de cinq, un seul cerclé de noir et légendé « le contrat », sous-légende « un bleu posé / dix écrits par l'outil ». « les composants dupliqués » : trois cartes produit voisines mais légèrement différentes, la première coiffée d'une pastille verte de correction, les deux autres d'une pastille pointillée à point d'interrogation, sous-légende « une copie corrigée / deux, jamais signalées ». « les fonctionnalités fantaisie » : trois boutons — Favoris avec une étoile, Code promo, Voir plus — chacun relié par un trait pointillé qui bute sur un trait plein, avec le mot « rien ». Sous l'ensemble, une plaque : « à l'écran, personne ne voit la dérive »."></div>
@@ -2485,7 +2495,7 @@ Le troisième ne se compte pas : c'est celui qu'aucun des deux capteurs ne surv
 
 ---
 
-## L. Un commit pour la machine, un commit pour vous
+## B. Un commit pour la machine, un commit pour vous
 
 ```text
 gen(panier) : export de l'outil de design, aucun fichier retouché
@@ -2502,8 +2512,14 @@ fix(panier) : état vide de la liste, absent de l'export
 - La déclaration reste dans le dépôt : ce qui est généré, vérifié, et **ce qui reste non vérifié**
 
 ---
+<!-- _class: section -->
 
-## M. Et si l'outil disparaît
+# V. Et si l'outil disparaît
+
+---
+
+
+## A. Et si l'outil disparaît
 
 - Datez : l'outil et la date, dans le commit, le fichier, la déclaration
 - Épinglez : la version locale est fixée dans le kit ; chez l'éditeur, on ne peut pas
@@ -2515,7 +2531,7 @@ fix(panier) : état vide de la liste, absent de l'export
 
 ---
 
-## N. Ce qui survit, et où cela se pose
+## B. Ce qui survit, et où cela se pose
 
 <div class="split">
 <div class="split-media"><img src="assets/ce-qui-survit-a-l-outil.svg" alt="Deux zones et une flèche. En haut, zone au contour pointillé intitulée « chez l'éditeur » : une seule étiquette, « la maquette », avec la mention « elle est empruntée · elle change, ou ferme ». En bas, zone au contour plein intitulée « votre dépôt » : trois colonnes — les trois temps, avec spec(panier), gen(panier), fix(panier) ; les traces, avec sorties des capteurs datées, export .zip versionné, fichier de dépendances ; la déclaration, avec ce qui est généré, ce qui est vérifié et ce qui reste non vérifié. La flèche descend de la zone du haut dans celle du bas et s'intitule « la copie, versionnée et datée »."></div>
@@ -2526,6 +2542,12 @@ Sans l'outil, le dossier répond quand même : d'où vient chaque couche, ce qu
 </div>
 
 ---
+<!-- _class: section -->
+
+# VI. L'atelier de synthèse — la boucle entière, sans être tenus
+
+---
+
 
 <!-- _class: exercise -->
 
@@ -2567,7 +2589,7 @@ Des points de contrôle, pas des points : l'atelier ne se note pas.
      Consigne de Robin du 03/12 01:39. Pas de reprise du « environ 30 % » : il est posé
      au chapitre des états, il n'est pas dit deux fois. -->
 
-## Ce que vous gardez - tenir l'ecran
+## Ce que vous gardez - tenir l’écran
 
 - Un écran que rien ne surveille est du **code non surveillé qui se donne pour un livrable** : le
 remède est le même geste que pour le code, pas un regard plus attentif.
