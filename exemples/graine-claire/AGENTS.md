@@ -5,7 +5,7 @@ Règles du lieu pour quiconque - humain ou machine - produit ou répare un écra
 ## Commandes
 
 - Servir les pages : à la racine du projet, `python3 -m http.server 8000` ; l'écran se voit alors sur `http://localhost:8000/rendus/recherche.html`
-- Vérifier la structure : `npx html-validate@8 rendus/*.html` - version épinglée, pour que la commande rende exactement la même chose d'une machine à l'autre - rendu attendu : zéro erreur
+- Vérifier la structure : `npx html-validate@8 rendus/**/*.html` - version épinglée, pour que la commande rende exactement la même chose d'une machine à l'autre - rendu attendu : zéro erreur. Le `**` est récursif et n'est pas décoratif : sans lui, `rendus/etats/*.html` n'est jamais validé.
 - Auditer le rendu : Lighthouse, dans Chrome DevTools, sur l'adresse `localhost` (jamais sur un double-clic de fichier)
 
 Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Ce qui reste exigible en salle, c'est ce que dit la spec - un rendu identique ouvert en HTTP et en double-clic ; on le vérifie avec le kit d'atelier, pas en supposant que le protocole ne change rien. Sans ces commandes, « vérifié » veut dire « relu des yeux ».
@@ -21,6 +21,7 @@ Ces trois commandes ne sont pas dues en salle : elles sont la voie de projet. Ce
 - `specs/` - la spec, la charte, les données. S'écrit et se commit **avant** tout appel à l'outil ; on n'y touche pas sans décision écrite.
 - `prompts/` - ce qui est envoyé, remonté des sources. Une version conservée d'un prompt ne prouve pas ce qui a été envoyé : la preuve, c'est la sortie brute de l'outil, gardée à côté avec l'outil et la date.
 - `rendus/` - ce qui sort de l'outil, tel quel, puis ce qui se corrige ici. Chaque fichier porte la date, l'outil et l'adresse du commit qui l'a posé. Cette fiche s'applique a elle-meme : le fichier conserve dans `rendus/` ne porte aucune des trois, il est anterieur a cette convention, et le README le dit ligne par ligne. L'ecart est declare, ce n'est pas un precedent.
+- `rendus/etats/` - les quatre états de l'écran de recherche, un fichier autonome par état, écrits à la main d'après `rendus/recherche.html` pour qu'un audit se lance sur un état à la fois. Date et absence d'outil de génération sont en tête de chaque fichier ; l'adresse du commit ne peut pas y être, le commit venant après l'écriture : l'écart est déclaré dans le README du dossier et dans leur `LISEZ-MOI.md`.
 - `controles/` - la fiche de contrôle et les corrections justifiées.
 - `captures/` - à créer à la première génération comparée : une capture datée par génération, avec son verdict écrit.
 

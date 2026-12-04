@@ -83,7 +83,7 @@ Paiement, comptes clients, fiche produit détaillée, espace producteur, livrais
 
 ## Définition de « fini » pour cet écran
 
-1. `npx html-validate@8 rendus/*.html` rend zéro.
+1. `npx html-validate@8 rendus/**/*.html` rend zéro. Le `**` est récursif : avec `rendus/*.html`, les pièces de `rendus/etats/` ne sont jamais validées.
 2. Chaque valeur de contrôle ci-dessus se retrouve à l'écran.
 3. Les quatre états s'observent en manipulant la page.
 4. Le passage manuel d'accessibilité est fait : nom accessible, focus visible, ordre de tabulation, contrastes, cibles 24x24 px CSS, hiérarchie des titres.
@@ -94,3 +94,10 @@ Paiement, comptes clients, fiche produit détaillée, espace producteur, livrais
 - [ ] Bouton « Relancer » dans l'état d'erreur : la spec exige une erreur rattrapable ; le mot du bouton est un choix.
 - [ ] Forme du chargement (barres de squelette) : la spec exige une indication rassurante ; la forme est un choix.
 - [ ] Libellé « Catégorie inconnue » : la spec exige de nommer le manque ; le libellé est un choix.
+- [ ] Bouton « Annuler la recherche » dans l'état de chargement : la spec exige une échappatoire au-delà de quelques secondes ; le mot et sa place sont un choix.
+- [ ] Bouton « Voir tout le catalogue de la semaine » dans l'état vide : la spec exige une sortie ; le libellé est un choix.
+
+Deux écarts assumés par les pièces de `rendus/etats/`, un par état, et ils ne sont pas des inventions à corriger :
+
+- Le chargement n'a aucun bouton « Ajouter » à neutraliser : la liste est remplacée par des formes de remplacement, donc aucun bouton n'existe pendant l'attente. C'est plus fort que la demande du point 2 ci-dessus, pas moins.
+- L'état d'erreur n'a pas de bouton de simulation : la pièce est l'état lui-même, elle s'ouvre en erreur et n'a pas à la provoquer.

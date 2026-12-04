@@ -13,6 +13,7 @@ C'est un **exemple de synthèse**, pas un corrigé et pas un exercice à copier.
 5. `prompts/v1.md` - le prompt **assemblé, pas rédigé** : cinq sections de la spec, la charte entière titre compris, les deux phrases d'encadrement, et en tête ce qu'il ne contient pas et pourquoi. `prompts/v2-une-ligne.md` - la ligne qu'on ajoute entre deux générations, et où elle migre.
 6. `controles/fiche-de-controle.md` - la fiche vide : huit sections, les colonnes attendu / obtenu / verdict / type, la ligne « reste à redemander » et celle « ce qui reste non vérifié ».
 7. `rendus/recherche.html` - une **sortie d'outil, non relue**, antérieure à ces documents. Voir plus bas.
+8. `rendus/etats/` - les quatre états de l'écran de recherche, **un fichier autonome par état**, chacun ouvert directement dans son état, sans ressource distante : `recherche-normal.html`, `recherche-chargement.html`, `recherche-vide.html`, `recherche-erreur.html`. Un `LISEZ-MOI.md` dit ce que montre chaque pièce et pourquoi il en faut une par état : un audit se lance sur un état à la fois, et un état qu'il faut aller chercher d'un clic est un état qu'on peut ne pas voir.
 
 ## Ce que ce dossier ne prouve pas
 
@@ -23,6 +24,7 @@ C'est la partie utile de la liste. Un exemple qui prétend avoir vérifié ce qu
 - **Aucun capteur n'a été lancé dans cet exemple.** Ni `html-validate`, ni Lighthouse : les commandes existent, elles sont écrites dans `AGENTS.md`, elles ne sont pas revendiquées ici.
 - **Aucune capture** : pas de dossier `captures/`, parce qu'une capture que personne n'a prise ne prouve rien.
 - **La sortie conservée n'a ni outil ni date.** Le cours demande, devant une production, de répondre « ça sort d'où ? » par une adresse de commit, un outil et une date. Ici, aucune des trois pièces n'est gardée : ce n'est pas un détail de rangement, c'est la trace qui manque, et elle se voit.
+- **Les quatre pièces d'état déclarent leur provenance, sauf l'adresse du commit.** Elles sont écrites à la main le 04/12/2026 d'après `rendus/recherche.html`, sans outil de génération : la date et l'absence d'outil de génération sont en tête de chaque fichier. L'adresse du commit ne peut pas y figurer, puisque le commit qui les pose vient après leur écriture. C'est l'écart, il est écrit ici et dans leur `LISEZ-MOI.md`, il ne se comble pas autrement que par un commit dont on recopierait l'adresse à la main après coup.
 
 ## `rendus/recherche.html` : une sortie d'outil, non relue, de provenance inconnue
 

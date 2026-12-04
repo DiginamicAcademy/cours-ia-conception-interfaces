@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<!--
+  La Graine Claire - écran de recherche de plantes, une pièce par état.
+
+  Pièce d'exemple, hors écran. Quatre fichiers, un par état, pour qu'un audit
+  se lance sur un état à la fois.
+
+  L'état de cette pièce est écrit en dur dans le HTML ci-dessous. Le script de
+  fin de page ne dessine au chargement que deux choses : la liste des résultats
+  de la pièce "normale", une fois, et le panier, vide. Ailleurs, il ne touche
+  ni la liste ni la zone d'état tant qu'on ne clique pas.
+  Une recherche lancée à la main passe par un chargement de 400 ms, comme
+  rendus/recherche.html ; une relance aussi ; une annulation revient au
+  catalogue sans attendre.
+
+  Tout tient dans ce fichier : pas de feuille de style liée, pas de script
+  distant, aucun appel réseau. Le fichier s'ouvre par double-clic.
+-->
+<!--
+  Provenance : écrit à la main le 04/12/2026, d'après rendus/recherche.html,
+  sans aucun outil de génération. L'adresse du commit qui a posé ce fichier ne
+  peut pas figurer ici : le commit n'existe qu'après l'écriture du fichier.
+  Cet écart est déclaré dans le README du dossier et dans LISEZ-MOI.md.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Graine Claire - recherche - état vide, sans correspondance</title>
+<style>
+:root{
+  --accent:#556b2f;
+  --texte:#2d2a26;
+  --fond:#f6f4ee;
+  --carte:#fffef8;
+  --erreur:#a13a2f;
+  --desactive:#98938a;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--fond);
+  color:var(--texte);
+  font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.4;
+}
+/* Bandeau de légende, hors de la zone de l'écran : les jetons de la charte et
+   rien d'autre (fond de zone, texte courant, filet gris de 2 px, 16 px). */
+.legende{
+  margin:0;
+  padding:8px 16px;
+  background:var(--carte);
+  border-bottom:2px solid var(--desactive);
+}
+.ecran{padding:16px;max-width:520px;}
+h1{font-size:24px;margin:0 0 16px;}
+h2{font-size:18px;margin:24px 0 8px;}
+h3{font-size:16px;margin:0 0 8px;}
+header{margin-bottom:16px;}
+label{display:block;font-weight:700;margin-bottom:4px;}
+input[type="search"]{
+  width:100%;max-width:520px;
+  padding:12px;
+  font:inherit;
+  color:var(--texte);
+  background:var(--carte);
+  border:2px solid var(--desactive);
+  border-radius:4px;
+  min-height:24px;
+}
+button{
+  font:inherit;font-weight:700;
+  min-height:24px;min-width:24px;
+  padding:8px 12px;
+  border:2px solid transparent;
+  border-radius:4px;
+  background:var(--accent);
+  color:var(--carte);
+  cursor:pointer;
+}
+button[disabled]{
+  background:var(--desactive);
+  color:var(--carte);
+  cursor:not-allowed;
+}
+:is(a,button,input,summary):focus-visible,
+[tabindex="-1"]:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+ul{list-style:none;margin:0;padding:0;}
+.carte{
+  background:var(--carte);
+  border:1px solid var(--desactive);
+  border-radius:4px;
+  padding:12px;
+  margin-bottom:12px;
+}
+.carte h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere;}
+.meta{margin:0;}
+.prix{font-weight:700;}
+.badge{
+  display:inline-block;
+  font-weight:700;
+  color:var(--erreur);
+  border:2px solid var(--erreur);
+  border-radius:4px;
+  padding:0 4px;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.outils{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;}
+.message{
+  background:var(--carte);
+  border-left:8px solid var(--accent);
+  padding:12px;
+  margin-bottom:16px;
+}
+.message.erreur{border-left-color:var(--erreur);}
+.secondaire{color:var(--texte);font-size:16px;}
+.squelette{background:var(--carte);}
+/* Le gris de la charte est employé ici en remplissage de forme : rôle que
+   DESIGN.md ne liste pas (il le donne pour bordure et bouton neutralisé).
+   C'est la seule dette de ces pièces, déclarée dans LISEZ-MOI.md. */
+.barre{
+  display:block;
+  height:16px;
+  margin:0 0 8px;
+  background:var(--desactive);
+  border-radius:4px;
+}
+.barre-titre{width:60%;}
+.barre-courte{width:40%;margin-bottom:0;}
+</style>
+</head>
+<body data-etat="vide">
+
+<p class="legende">Pièce d'exemple, hors écran - recherche-vide.html : une recherche sans correspondance, avec le fait, l'explication courte et la sortie.</p>
+
+<div class="ecran">
+
+<header>
+  <h1>La Graine Claire - recherche de plantes</h1>
+  <p class="secondaire">Commande jusqu'au vendredi soir, retrait le samedi matin à la boutique.</p>
+</header>
+
+<main>
+  <form id="form-recherche">
+    <label for="recherche">Plante ou producteur</label>
+    <input type="search" id="recherche" name="recherche" autocomplete="off"
+           value="romarin" aria-describedby="aide-recherche">
+    <p class="outils">
+      <button type="submit" id="bouton-rechercher">Rechercher</button>
+    </p>
+    <p id="aide-recherche" class="secondaire">Recherche sur le nom de la plante et sur le nom du producteur. Laissez vide pour voir tout le catalogue de la semaine.</p>
+  </form>
+
+  <section aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats">Résultats</h2>
+    <div id="zone-etat" role="status" aria-live="polite" tabindex="-1">
+      <p id="compte-resultats" class="secondaire">0 résultat pour "romarin".</p>
+      <div class="message">
+        <h3>Aucune plante ni aucun producteur ne correspond à "romarin".</h3>
+        <p>Le catalogue de la semaine compte 10 lignes et 4 producteurs. Essayez un mot plus court, comme "menthe", ou videz le champ pour le revoir en entier.</p>
+        <p class="actions">
+          <button type="button" data-action="voir-catalogue">Voir tout le catalogue de la semaine</button>
+        </p>
+      </div>
+    </div>
+    <div id="zone-erreur" class="message erreur" role="alert" hidden></div>
+    <ul id="resultats"></ul>
+  </section>
+
+  <section aria-labelledby="titre-panier">
+    <h2 id="titre-panier">Panier</h2>
+    <ul id="lignes-panier"></ul>
+    <p id="panier-vide" class="secondaire">Aucune ligne pour l'instant.</p>
+    <p id="note-panier" class="secondaire" hidden>Pas de total : les unités de vente diffèrent (pot, botte, conteneur) et ne s'additionnent pas.</p>
+    <p class="outils">
+      <button type="button" id="bouton-vider" data-action="vider" disabled>Vider le panier</button>
+    </p>
+  </section>
+</main>
+
+</div>
+
+<script>
+/*
+  Écran de recherche de La Graine Claire - les quatre états de l'écran.
+  Ce script est le même dans les quatre pièces : seule la partie visible change.
+  L'état de départ est écrit dans le HTML ; pour la pièce "normale", la liste
+  des résultats est dessinée ici, une fois, au chargement, sans minuterie ;
+  la seule minuterie du script est celle d'une recherche lancée à la main.
+  Cette recherche passe par un chargement de 400 ms, comme
+  rendus/recherche.html. Tout est local : aucun appel réseau.
+*/
+(function () {
+  "use strict";
+
+  // Semaine de référence de la spec (30/11 - 06/12/2026).
+  var SEMAINE_DU = "2026-11-30";
+  var SEMAINE_AU = "2026-12-06";
+
+  // Durée du chargement montré sur une nouvelle recherche.
+  var DELAI_CHARGEMENT = 400;
+
+  // Copie de specs/donnees/catalogue-extrait.csv, dans l'ordre du fichier.
+  // L'écran ne calcule aucun prix et n'invente ni plante ni producteur.
+  var CATALOGUE = [
+    {"produit": "Camellia du Japon 'Alba Plena'", "producteur": "Pépinière du Val Vert", "categorie": "arbustes à fleurs", "prix": "24,90", "unite": "pot de 5 litres", "debut": "2026-02-10", "fin": "2027-04-30"},
+    {"produit": "Rhododendron 'Nova Zembla'", "producteur": "Pépinière du Val Vert", "categorie": "arbustes à fleurs", "prix": "18,50", "unite": "pot de 7,5 litres", "debut": "2026-02-10", "fin": "2027-04-30"},
+    {"produit": "Hellebore 'Onyx Niger'", "producteur": "Jardin de Beaulieu", "categorie": "vivaces", "prix": "9,80", "unite": "pot 9 x 9", "debut": "2026-09-01", "fin": "2027-03-15"},
+    {"produit": "Groseillier à grappes 'Ben Hope'", "producteur": "Verger de Saint-Côme", "categorie": "petits fruitiers", "prix": "16,40", "unite": "conteneur de 3 litres", "debut": "2026-10-01", "fin": "2027-04-15"},
+    {"produit": "Kiwi 'Jenny', femelle autofertile", "producteur": "Verger de Saint-Côme", "categorie": "fruitiers", "prix": "42,00", "unite": "pot de 10 litres", "debut": "2026-03-01", "fin": "2026-12-15"},
+    {"produit": "Menthe", "producteur": "Pépinière du Val Vert", "categorie": "aromatiques", "prix": "5,20", "unite": "pot de 1 litre", "debut": "2026-03-01", "fin": "2026-12-20"},
+    {"produit": "Menthe", "producteur": "Jardin de Beaulieu", "categorie": "aromatiques", "prix": "4,60", "unite": "pot de 1 litre", "debut": "2026-03-01", "fin": "2026-12-20"},
+    {"produit": "Ail violet de Brignoles, semence", "producteur": "Jardin de Beaulieu", "categorie": "plant de légume", "prix": "", "unite": "botte de 20 caïeux", "debut": "2026-09-15", "fin": "2026-11-15"},
+    {"produit": "Laurier sauce", "producteur": "Ferme des Quatre Chemins", "categorie": "", "prix": "6,90", "unite": "pot de 3 litres", "debut": "2026-04-01", "fin": "2027-01-31"},
+    {"produit": "Jasmin d'hiver 'Frimureuse'", "producteur": "Ferme des Quatre Chemins", "categorie": "grimpantes", "prix": "12,30", "unite": "pot de 3 litres", "debut": "2026-05-01", "fin": "2027-02-28"}
+  ];
+
+  var ETAT_DEPART = document.body.getAttribute("data-etat") || "normal";
+
+  var zoneEtat = document.getElementById("zone-etat");
+  var zoneErreur = document.getElementById("zone-erreur");
+  var resultats = document.getElementById("resultats");
+  var compte = document.getElementById("compte-resultats");
+  var champ = document.getElementById("recherche");
+  var boutonRechercher = document.getElementById("bouton-rechercher");
+  var boutonVider = document.getElementById("bouton-vider");
+  var lignesPanier = document.getElementById("lignes-panier");
+  var panierVide = document.getElementById("panier-vide");
+  var notePanier = document.getElementById("note-panier");
+
+  var panier = [];
+
+  // Les pièces qui montrent une attente ou une panne neutralisent les actions
+  // d'écriture tant qu'on n'en est pas sorti : rien ne s'ajoute au panier.
+  var bloque = (ETAT_DEPART === "chargement" || ETAT_DEPART === "erreur");
+
+  // Numéro de la recherche en cours : une annulation l'incrémente pour que la
+  // minuterie déjà posée ne vienne pas réécrire l'écran derrière elle.
+  var appel = 0;
+
+  // Une ligne est en vente si elle porte un prix et si sa période de
+  // disponibilité couvre la semaine de référence (bornes incluses).
+  function enVente(item) {
+    if (!item.prix) { return false; }
+    if (item.fin < SEMAINE_DU || item.debut > SEMAINE_AU) { return false; }
+    return true;
+  }
+
+  // Comparaison sans accent ni majuscule, pour que "pepiniere" trouve
+  // "Pépinière".
+  function normaliser(texte) {
+    return texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function correspond(item, mots) {
+    if (!mots) { return true; }
+    return normaliser(item.produit).indexOf(mots) !== -1 ||
+      normaliser(item.producteur).indexOf(mots) !== -1;
+  }
+
+  // Ordre de la spec : alphabétique par produit, puis par producteur. Les deux
+  // "Menthe" tombent donc côte à côte, et la ligne fermée garde sa place
+  // alphabétique au lieu d'être rejetée en fin de liste.
+  function trier(a, b) {
+    var parProduit = a.produit.localeCompare(b.produit, "fr");
+    if (parProduit !== 0) { return parProduit; }
+    return a.producteur.localeCompare(b.producteur, "fr");
+  }
+
+  // Fabrique un élément. Le contenu est soit un texte, soit une liste de
+  // morceaux [balise, classe, contenu] ; la balise "#texte" pose un noeud texte.
+  function element(balise, classe, contenu) {
+    if (balise === "#texte") { return document.createTextNode(contenu); }
+    var el = document.createElement(balise);
+    if (classe) { el.className = classe; }
+    if (typeof contenu === "string") {
+      el.textContent = contenu;
+    } else if (contenu) {
+      contenu.forEach(function (morceau) {
+        el.appendChild(element(morceau[0], morceau[1], morceau[2]));
+      });
+    }
+    return el;
+  }
+
+  function boutonAction(libelle, action, donnees) {
+    var bouton = element("button", "", libelle);
+    bouton.type = "button";
+    bouton.setAttribute("data-action", action);
+    Object.keys(donnees || {}).forEach(function (cle) {
+      bouton.setAttribute("data-" + cle, donnees[cle]);
+    });
+    return bouton;
+  }
+
+  function rangeeBoutons(libelle, action) {
+    var rangee = element("p", "actions", []);
+    rangee.appendChild(boutonAction(libelle, action, {}));
+    return rangee;
+  }
+
+  // Une fiche de résultat. Le prix garde la graisse de la charte (700), comme
+  // dans rendus/recherche.html. Une ligne fermée garde sa place, avec le badge
+  // "Fermé" et la phrase de la source, sans bouton d'ajout.
+  function carteResultat(item) {
+    var li = element("li", "carte", []);
+    li.appendChild(element("h3", "", item.produit));
+    var producteur = element("p", "meta", []);
+    producteur.appendChild(element("#texte", "", "Chez " + item.producteur));
+    if (!enVente(item)) {
+      producteur.appendChild(element("#texte", "", " - "));
+      producteur.appendChild(element("span", "badge", "Fermé"));
+    }
+    li.appendChild(producteur);
+    li.appendChild(element("p", "meta", item.categorie ? "Catégorie : " + item.categorie : "Catégorie inconnue"));
+    var lignePrix = element("p", "meta", []);
+    if (item.prix) {
+      lignePrix.appendChild(element("strong", "prix", item.prix + " €"));
+      lignePrix.appendChild(element("#texte", "", " - " + item.unite));
+    } else {
+      lignePrix.appendChild(element("#texte", "", "Prix non renseigné dans la source - " + item.unite));
+    }
+    li.appendChild(lignePrix);
+    li.appendChild(element("p", "meta", "Disponibilité : du " + item.debut + " au " + item.fin));
+    var actions = element("p", "actions", []);
+    if (enVente(item)) {
+      actions.appendChild(boutonAction("Ajouter au panier", "ajouter", {
+        produit: item.produit,
+        producteur: item.producteur,
+        unite: item.unite,
+        prix: item.prix
+      }));
+    } else {
+      actions.appendChild(element("#texte", "", "Fermé à la vente sur la semaine de référence : pas d'ajout possible."));
+    }
+    li.appendChild(actions);
+    return li;
+  }
+
+  // Trois formes de remplacement, sans texte : rien à lire, rien à annoncer.
+  function carteSquelette() {
+    var li = element("li", "carte squelette", []);
+    li.setAttribute("aria-hidden", "true");
+    li.appendChild(element("span", "barre barre-titre", ""));
+    li.appendChild(element("span", "barre", ""));
+    li.appendChild(element("span", "barre barre-courte", ""));
+    return li;
+  }
+
+  // Efface les messages de la zone vive sans en retirer le repère de compte :
+  // c'est lui qui annonce le nombre de résultats.
+  function viderMessages() {
+    Array.prototype.slice.call(zoneEtat.childNodes).forEach(function (noeud) {
+      if (noeud !== compte) { zoneEtat.removeChild(noeud); }
+    });
+  }
+
+  function compterProducteurs() {
+    var noms = [];
+    CATALOGUE.forEach(function (item) {
+      if (noms.indexOf(item.producteur) === -1) { noms.push(item.producteur); }
+    });
+    return noms.length;
+  }
+
+  function phraseCompte(montres, mots) {
+    if (mots) {
+      if (!montres.length) { return "0 résultat pour \"" + mots + "\"."; }
+      var enVenteLa = montres.filter(enVente).length;
+      var fermeesLa = montres.length - enVenteLa;
+      var tete = montres.length + (montres.length > 1 ? " résultats" : " résultat");
+      return tete + " pour \"" + mots + "\" - " + enVenteLa + " en vente" +
+        (fermeesLa ? ", " + fermeesLa + " fermée" + (fermeesLa > 1 ? "s" : "") : "") + ".";
+    }
+    var visibles = CATALOGUE.filter(enVente).length;
+    var fermees = CATALOGUE.length - visibles;
+    return CATALOGUE.length + " lignes au catalogue - " + visibles +
+      " en vente cette semaine, " + fermees + " fermée" + (fermees > 1 ? "s" : "") + ".";
+  }
+
+  function majBoutonVider() {
+    boutonVider.disabled = bloque || panier.length === 0;
+  }
+
+  // Une ligne de panier par ajout, comme rendus/recherche.html : deux clics sur
+  // la même plante font deux lignes, pas une quantité.
+  function dessinerPanier() {
+    lignesPanier.textContent = "";
+    if (!panier.length) {
+      panierVide.hidden = false;
+      notePanier.hidden = true;
+      majBoutonVider();
+      return;
+    }
+    panierVide.hidden = true;
+    notePanier.hidden = false;
+    panier.forEach(function (ligne) {
+      var li = element("li", "carte", []);
+      li.appendChild(element("h3", "", ligne.produit));
+      li.appendChild(element("p", "meta", "Chez " + ligne.producteur + " - " + ligne.prix + " € - " + ligne.unite));
+      lignesPanier.appendChild(li);
+    });
+    majBoutonVider();
+  }
+
+  function ajouterAuPanier(bouton) {
+    CATALOGUE.forEach(function (item) {
+      if (item.produit === bouton.getAttribute("data-produit") &&
+          item.producteur === bouton.getAttribute("data-producteur")) {
+        panier.push({
+          produit: item.produit,
+          producteur: item.producteur,
+          unite: item.unite,
+          prix: item.prix
+        });
+      }
+    });
+    dessinerPanier();
+  }
+
+  // L'état de chargement : les formes de remplacement, la recherche neutralisée,
+  // et une échappatoire offerte au clavier comme à la souris.
+  // Le focus ne bouge que si l'on vient d'une action de la page (Relancer) :
+  // sur une recherche soumise, l'utilisateur reste dans le champ pour affiner.
+  function afficherChargement(focaliser) {
+    bloque = true;
+    viderMessages();
+    resultats.textContent = "";
+    resultats.setAttribute("aria-busy", "true");
+    for (var i = 0; i < 3; i += 1) { resultats.appendChild(carteSquelette()); }
+    compte.textContent = "";
+    zoneErreur.hidden = true;
+    boutonRechercher.disabled = true;
+    var bloc = element("div", "message", []);
+    bloc.appendChild(element("p", "", "Chargement des résultats en cours. Les plantes et leurs prix arrivent. Si cela dure, annulez et reprenez."));
+    bloc.appendChild(rangeeBoutons("Annuler la recherche", "annuler"));
+    zoneEtat.appendChild(bloc);
+    majBoutonVider();
+    if (focaliser) { zoneEtat.focus(); }
+  }
+
+  function afficherCatalogue(valeur, focaliser) {
+    bloque = false;
+    viderMessages();
+    resultats.textContent = "";
+    resultats.removeAttribute("aria-busy");
+    zoneErreur.hidden = true;
+    boutonRechercher.disabled = false;
+    var mots = (valeur || "").trim();
+    var cherches = normaliser(mots);
+    var montres = CATALOGUE.slice().sort(trier).filter(function (item) {
+      return correspond(item, cherches);
+    });
+    montres.forEach(function (item) { resultats.appendChild(carteResultat(item)); });
+    compte.textContent = phraseCompte(montres, mots);
+    if (mots && !montres.length) {
+      // Même état vide que la pièce dédiée : le fait, l'explication courte,
+      // et la sortie, jusqu'au même libellé de bouton.
+      var vide = element("div", "message", []);
+      vide.appendChild(element("h3", "", "Aucune plante ni aucun producteur ne correspond à \"" + mots + "\"."));
+      vide.appendChild(element("p", "", "Le catalogue de la semaine compte " + CATALOGUE.length +
+        " lignes et " + compterProducteurs() + " producteurs. Essayez un mot plus court, comme \"menthe\", ou videz le champ pour le revoir en entier."));
+      vide.appendChild(rangeeBoutons("Voir tout le catalogue de la semaine", "voir-catalogue"));
+      zoneEtat.appendChild(vide);
+    } else if (!mots) {
+      zoneEtat.appendChild(element("p", "message", "Aucune recherche lancée. Voici tout le catalogue de la semaine. Tapez un début de mot pour filtrer."));
+    }
+    majBoutonVider();
+    if (focaliser) { zoneEtat.focus(); }
+  }
+
+  // Une recherche passe toujours par le chargement, comme la machine à états
+  // du cours : on voit l'attente, puis le résultat.
+  function lancerRecherche(focaliser) {
+    var valeur = champ.value;
+    appel += 1;
+    var monAppel = appel;
+    afficherChargement(focaliser);
+    window.setTimeout(function () {
+      if (monAppel === appel) { afficherCatalogue(valeur, false); }
+    }, DELAI_CHARGEMENT);
+  }
+
+  document.getElementById("form-recherche").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    // Bouton neutralisé : en chargement ou en erreur, l'écran ne relance rien.
+    if (boutonRechercher.disabled) { return; }
+    // Le bouton soumis se neutralise et le focus tomberait sur body : on le
+    // laisse dans le champ, là où l'utilisateur affine sa recherche.
+    champ.focus();
+    lancerRecherche(false);
+  });
+
+  document.addEventListener("click", function (ev) {
+    var bouton = ev.target && ev.target.closest ? ev.target.closest("button[data-action]") : null;
+    if (!bouton) { return; }
+    var action = bouton.getAttribute("data-action");
+    if (action === "ajouter") {
+      ajouterAuPanier(bouton);
+    } else if (action === "vider") {
+      panier = [];
+      dessinerPanier();
+    } else if (action === "annuler") {
+      appel += 1;
+      champ.value = "";
+      afficherCatalogue("", true);
+    } else if (action === "voir-catalogue") {
+      appel += 1;
+      champ.value = "";
+      afficherCatalogue("", true);
+    } else if (action === "relancer") {
+      lancerRecherche(true);
+    }
+  });
+
+  dessinerPanier();
+  if (ETAT_DEPART === "normal") {
+    afficherCatalogue("", false);
+  }
+})();
+</script>
+</body>
+</html>
