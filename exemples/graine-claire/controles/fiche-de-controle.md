@@ -7,7 +7,7 @@ Elle se remplit **après** une génération, jamais avant : avant, c'est la spec
 | Ce qui doit changer | Ce que je regarde pour le savoir | Attendu | Obtenu | Verdict | Type | Où part la correction |
 |---|---|---|---|---|---|---|
 | Couleur d'action #556b2f | CSS du bouton, du focus | le code exact du tableau | | | | |
-| Une seule couleur d'action, une d'alerte, quatre neutres | CSS complet, couleur par couleur | six valeurs, pas une de plus | | | | |
+| Deux couleurs portent un sens (action, alerte) ; les neutres ne se comptent pas | CSS complet, couleur par couleur | six valeurs au tableau, deux porteuses de sens | | | | |
 | Échelle d'espacements 4-8-12-16-24-32 | CSS des marges et paddings | une valeur de l'échelle | | | | |
 | Valeurs déclarées hors échelle (bordures, focus, 520 px) | CSS des bordures et du focus | 1, 2, 3, 4 px et 520 px | | | | |
 | Trois tailles de texte, deux graisses | CSS des textes | 16, 18, 24 px ; 400, 700 | | | | |
