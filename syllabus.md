@@ -10,7 +10,7 @@
 | **Durée** | 2 jours, soit 14 heures |
 | **Modalité** | Présentiel, conduit par un formateur ; ateliers individuels, atelier de synthèse en binôme |
 | **Évaluation** | Un QCM de 15 items en fin de second jour — la seule note du cours |
-| **Version du cours décrite** | v1.20 |
+| **Version du cours décrite** | v1.21.0 |
 
 ## 2. Public visé
 
@@ -45,9 +45,11 @@ capteurs du second jour tiennent dans le navigateur ou sur une ligne de commande
 
 - rédiger une spec d'écran en trois blocs — surface produit, contexte d'usage, contraintes et goût —
   et la rendre vérifiable ;
-- écrire une charte graphique en cinq listes de valeurs — couleurs, tailles, espacements,
-  composants, interdits —, la joindre à la demande et confronter le rendu à ce qu'elle fixe,
-  décision par décision ;
+- distinguer l'identité visuelle, la charte graphique et le design system, écrire la charte en cinq
+  listes de valeurs — couleurs, tailles, espacements, composants, interdits —, la joindre à la
+  demande et confronter le rendu à ce qu'elle fixe, décision par décision ;
+- partir du `DESIGN.md` exporté par l'outil quand il en propose un, et remplacer ses valeurs par les
+  siennes plutôt que de réécrire le fichier depuis zéro ;
 - piloter un outil de génération d'écrans en surveillant ce qu'on lui donne et ce qu'il en fait ;
 - compléter les quatre états d'un écran que personne ne dessine : vide, chargement, erreur, cas
   limites ;
@@ -65,7 +67,7 @@ Compétences du référentiel que le cours travaille réellement :
 |---|---|---|
 | BC01 — Développer une application sécurisée | Développer des interfaces utilisateur | L'écran de *Panier Local* est produit à partir de la spec et de la charte écrite, complété de ses quatre états, audité puis corrigé ; le dossier de code généré est relu sur ses composants, ses données et ses états. |
 | BC01 — Développer une application sécurisée | Contribuer à la gestion d'un projet informatique | La spec, le `DESIGN.md`, la fiche de contrôle, les relances, les sorties de capteurs et la liste des décisions sont versionnés ; les commits séparent la demande, la sortie de la machine et les corrections. |
-| BC02 — Concevoir et développer une application sécurisée organisée en couches | Analyser les besoins et maquetter une application | La demande est écrite en trois blocs à partir d'une fiche de besoin et de ses contraintes, convertie en croquis et en captures datées ; une charte en valeurs la complète et se confronte au rendu, puis les écrans sont reliés en prototype cliquable. |
+| BC02 — Concevoir et développer une application sécurisée organisée en couches | Analyser les besoins et maquetter une application | La demande est écrite en trois blocs à partir d'une fiche de besoin et de ses contraintes, convertie en croquis et en captures datées ; une charte en valeurs, distincte du design system que l'outil applique déjà, la complète et se confronte au rendu — au besoin à partir du `DESIGN.md` exporté ; les écrans sont ensuite reliés en prototype cliquable. |
 | BC03 — Préparer le déploiement d'une application sécurisée | Préparer et exécuter les plans de tests d'une application | L'audit d'accessibilité se joue en deux passes — sans capteur, puis avec — et la relance est re-mesurée ; deux capteurs, Lighthouse et html-validate, sont ensuite lancés sur le rendu, et leurs sorties reportées. |
 
 Le RGAA 4.1.2 et WCAG 2.2 ne font pas l'objet d'une sensibilisation séparée : ils sont le
@@ -89,11 +91,11 @@ mesurer.
 | 09:55 | 15 min | Pause |
 | 10:10 | 50 min | **Chapitre 02 — Écrire une spec d'écran** (50 min au document, EX-02 compris) : le triptyque, la même demande écrite deux fois, la grille de comparaison remplie |
 | 11:00 | 15 min | Marge — l'atelier qui déborde, les questions du matin |
-| 11:15 | 30 min | **Chapitre 03 — L'écran par la machine** (45 min au document, EX-03 compris, EX-03 joué l'après-midi) : les vérifications avant d'ouvrir l'outil, puis la charte graphique — ce qu'elle fixe, le logo, les couleurs, la police |
+| 11:15 | 30 min | **Chapitre 03 — L'écran par la machine** (45 min au document, EX-03 compris, EX-03 joué l'après-midi) : les vérifications avant d'ouvrir l'outil, puis l'identité, la charte et le design system — ce que chacun fixe et ce qui les sépare ; le logo, les couleurs, la police |
 | 11:45 | 15 min | Pause |
-| 12:00 | 30 min | **Chapitre 03, suite** : les espacements et la grille, ce que la charte ne dit pas, les cinq listes qu'une machine peut recevoir, `DESIGN.md` ; la grille en quatre axes et la relance en quatre morceaux, qui sert à écrire la ligne ajoutée au prompt ; budget et décompte du compte posés au tableau |
+| 12:00 | 30 min | **Chapitre 03, suite** : les espacements et la grille, ce que la charte ne dit pas, les cinq listes qu'une machine peut recevoir, `DESIGN.md` et le thème que Stitch applique à toutes ses pages puis exporte ; la grille en quatre axes et la relance en quatre morceaux, qui sert à écrire la ligne ajoutée au prompt ; budget et décompte du compte posés au tableau |
 | 12:30 | 60 min | Méridienne |
-| 13:30 | 30 min | **EX-03 joué, en quatre étapes** : la charte en cinq listes de valeurs dans `specs/DESIGN.md` (10 min) ; la demande d'EX-02 reprise telle quelle avec la charte entière et une phrase, puis la génération (6 min) ; la vérification des divergences, une ligne par décision, avec un verdict — tenu, approché, ignoré — et un type — contenu manquant, style non tenu, invention — qui dit où va la correction : la spec, la charte ou l'interdit (5 min) ; le prompt complété d'une seule ligne et la relance, avec les deux captures datées `-divergences-v1` puis `-v2` (4 min) ; débrief (5 min) |
+| 13:30 | 30 min | **EX-03 joué, en quatre étapes** : la charte en cinq listes de valeurs dans `specs/DESIGN.md` (10 min), en partant de l'export `DESIGN.md` quand l'outil en propose un et en remplaçant ses valeurs ; la demande d'EX-02 reprise telle quelle avec la charte entière et une phrase, puis la génération (6 min) ; la vérification des divergences, une ligne par décision, avec un verdict — tenu, approché, ignoré — et un type — contenu manquant, style non tenu, invention — qui dit où va la correction : la spec, la charte ou l'interdit (5 min) ; le prompt complété d'une seule ligne et la relance, avec les deux captures datées `-divergences-v1` puis `-v2` (4 min) ; débrief (5 min) |
 | 14:00 | 15 min | Marge — la charte qui déborde, les questions de l'après-midi |
 | 14:15 | 15 min | Pause |
 | 14:30 | 35 min | **Chapitre 04 — Les états et l'accès** (70 min au document, EX-04 compris, suite l'après-midi) : les quatre états, pourquoi la machine ne produit que l'état par défaut, les six points d'accessibilité qui se mesurent |
@@ -232,15 +234,19 @@ conviennent avec l'organisme qui programme la session.
 
 ## 11. Mise à jour
 
-Ce syllabus décrit la **version v1.20** du cours *Concevoir des interfaces avec l'IA : du besoin au
+Ce syllabus décrit la **version v1.21.0** du cours *Concevoir des interfaces avec l'IA : du besoin au
 prototype*, et suit ses versions publiées : il est régénéré à chacune d'elles, à partir de la
 déclaration du cours (`config.yaml`), du contenu du dépôt public et des compétences retenues au
 référentiel RNCP37873.
 
-- Dernière mise à jour : **3 décembre 2026**.
-- Le programme du jour 1 suit EX-03 en quatre étapes : écrire la charte en cinq listes de valeurs,
-  reprendre le prompt d'EX-02 et générer, vérifier les divergences et leur type, puis compléter le
-  prompt du bon côté — spec, charte ou interdit — et relancer, avec deux captures datées.
+- Dernière mise à jour : **4 décembre 2026**.
+- Le programme du jour 1 suit EX-03 en quatre étapes : écrire la charte en cinq listes de valeurs —
+  en partant de l'export `DESIGN.md` quand l'outil en propose un —, reprendre le prompt d'EX-02 et
+  générer, vérifier les divergences et leur type, puis compléter le prompt du bon côté — spec,
+  charte ou interdit — et relancer, avec deux captures datées.
+- Le chapitre 03 distingue l'identité visuelle, la charte graphique et le design system ; il
+  documente le thème qu'un projet Stitch applique à toutes ses pages et son export en `DESIGN.md`,
+  sources citées et datées dans le chapitre.
 - Fiche RNCP37873 relevée sur francecompetences.fr le **3 décembre 2026**.
 - Les libellés d'interface des deux outils, les quotas des offres gratuites et les noms de modes ne
   sont volontairement pas recopiés ici : ils bougent plus vite qu'un support écrit. Ce qui est daté
