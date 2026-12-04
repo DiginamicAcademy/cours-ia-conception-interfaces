@@ -81,8 +81,8 @@ pour briller dans un compte rendu.
 - **Handoff** — la transmission à l'équipe de développement. Le mot dit « passer par-dessus » : c'est le contresens à éviter, on ne balance pas une archive.
 - **Synchro** — la pratique continue qui remplace l'envoi unique : un lien ouvert dans les deux sens, que l'on entretient.
 - **Charte graphique** - le document qui fixe l'identité visuelle d'une marque et les règles d'emploi de ses éléments : logo et ses versions, couleurs et leurs rôles, typographies, éléments graphiques, grille, ton. Ce n'est ni l'identité elle-même, qui est la matière, ni un design system, qui est l'outillage des composants : c'est la règle.
-- **Design system** — les règles de style du produit : valeurs, composants, interdits. Sans lui, la machine invente une charte par écran.
-- **`DESIGN.md`** — le design system réduit à un fichier de règles dures, relu avant chaque demande. La dette immédiate est l'écart entre ce qu'il dit et ce que le CSS contient.
+- **Design system** — les règles de style du produit : jetons nommés, composants et leurs états, règles d'usage, souvent le code. Il reprend de la charte ce qui s'outille, et ne la remplace pas. Un projet Stitch en porte un, que vous l'ayez décidé ou non : il s'applique alors à toutes les pages.
+- **`DESIGN.md`** — le design system écrit : les jetons et les raisons de chaque choix, en markdown lisible par un agent. Exporté par l'outil ou écrit par vous, il vit dans le contexte du projet et se versionne. La dette immédiate est l'écart entre ce qu'il dit et ce que le CSS contient.
 - **État (d'un écran)** — une façon dont l'écran se présente : vide, chargement, erreur, cas limites, plus le contenu normal. Une maquette n'en montre jamais qu'un.
 - **État par défaut** — le cas favorable, celui où tout marche et où les données sont là. C'est le seul que la machine propose sans qu'on le lui demande, parce que c'est le plus représenté dans ce qu'elle a vu.
 - **État vide** — rien à afficher : il doit dire quoi faire, pas seulement qu'il n'y a rien.

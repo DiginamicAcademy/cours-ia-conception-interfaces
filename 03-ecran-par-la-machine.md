@@ -97,6 +97,28 @@ Trois objets voisins se confondent en entretien, et ne se remplacent pas :
 - la **charte graphique** est la règle qui encadre cette matière : où, comment, avec quoi, et ce qui est interdit ;
 - le **design system** est l'outillage d'un produit : des composants (bouton, champ, carte) et les valeurs qui les font tenir ensemble.
 
+Les deux derniers se confondent le plus souvent, et la confusion se paie au moment de générer : on croit avoir donné sa charte à la machine alors qu'on lui a donné l'outillage d'un autre.
+
+| Ce qui les sépare | La charte graphique | Le design system |
+|---|---|---|
+| Ce qu'elle fixe | l'identité : logo et ses versions, couleurs et leurs rôles, typographies, éléments graphiques, ton | les valeurs nommées, les composants et leurs états, les règles d'usage |
+| Son périmètre | la marque, sur tous les supports, imprimé compris | un produit numérique, écran par écran |
+| Son public | la direction, les prestataires, quiconque communique | les équipes qui fabriquent |
+| Sa forme | un document daté, le plus souvent un PDF | des jetons, des composants, du code, de la documentation |
+| Sa vie | révisée quand la marque change | versionnée, maintenue, et un jour arrêtée |
+
+La relation n'est pas une hiérarchie, c'est un recouvrement. Un design system reprend de la charte ce qui est **outillable** : les couleurs et les typographies deviennent des jetons nommés. Il ajoute ce que la charte ne dit pas : des composants, leurs états, la règle qui choisit entre deux variantes, et le code qui les tient. Une charte sans design system reste applicable ; un design system sans charte applique les valeurs de quelqu'un d'autre.
+
+**Le design system que l'outil apporte avec lui.** Un générateur de maquettes ne part pas de rien. Un projet Stitch porte un **thème** - mode de couleur, polices, arrondis - et ce thème s'applique à toutes ses pages : « Stitch holds the design tokens at the project level - you do NOT need to repeat them in generation prompts » (skills officielles Google Labs, consultées le 04/12/2026). Vous ne l'avez pas décidé, il est là. Un écran généré sans votre charte n'est donc pas un écran *sans* charte : il applique des valeurs stables, cohérentes, et sans rapport avec votre marque.
+
+Ce thème s'écrit. Stitch l'exporte en **`DESIGN.md`**, un fichier markdown lisible par un agent, qui porte les jetons et les raisons de chaque choix : « use the new DESIGN.md - an agent-friendly markdown file - to export or import your design rules to or from other design and coding tools » (blog.google, 18/03/2026). Trois usages, et ce sont ceux du cours :
+
+- **dans le contexte du projet**, pour que toutes les pages partagent les mêmes valeurs sans les répéter à chaque demande ;
+- **versionné dans le dépôt**, pour dater le jour où une valeur a changé et lire ce qui a bougé d'une version à l'autre ;
+- **relu avant chaque demande**, comme le contrat qu'il est.
+
+Reste la question qui compte : de qui est ce fichier ? Exporté tel quel, il décrit les décisions de l'outil, et c'est un point de départ utile autant qu'un contrat sans auteur. Ce que vous mettez à la place des valeurs d'origine, c'est votre charte.
+
 ### B. Le logo, et ce qu'on n'a pas le droit d'en faire
 
 Le logo est l'élément que la charte protège le plus, et celui qu'une génération abîme le plus vite : elle le redessine de mémoire, l'étire pour remplir une case, le repose sur une photo chargée. Une charte répond à trois questions, dans cet ordre.
@@ -381,7 +403,7 @@ Rangez-les dans le dépôt, à côté de la spec et de la fiche de contrôle : 
 
 **Déroulé (25 min).**
 
-1. **10 min - écrire la charte.** Les cinq listes du § II.G, pour *Panier Local*, en valeurs : couleurs en hexadécimal avec leur rôle, échelle d'espacement en pixels, trois tailles de texte, composants autorisés, interdits. Deux temps : **relever, 4 min** sur une page que vous connaissez (trois valeurs qu'elle utilise, deux règles qu'elle enfreint), puis **choisir, 6 min**. La fiche *Panier Local*, § V, fait foi quand elle donne une valeur ; sinon vous tranchez. Le fichier se range sous `specs/DESIGN.md`.
+1. **10 min - écrire la charte.** Les cinq listes du § II.G, pour *Panier Local*, en valeurs : couleurs en hexadécimal avec leur rôle, échelle d'espacement en pixels, trois tailles de texte, composants autorisés, interdits. Deux temps : **relever, 4 min** sur une page que vous connaissez (trois valeurs qu'elle utilise, deux règles qu'elle enfreint), puis **choisir, 6 min**. La fiche *Panier Local*, § V, fait foi quand elle donne une valeur ; sinon vous tranchez. Le fichier se range sous `specs/DESIGN.md`. Si l'outil vous en propose déjà un pour ce projet, vous partez de l'export et vous remplacez les valeurs : le fichier reste, l'auteur change.
 
 2. **6 min - reprendre le prompt d'EX-02 et générer.** La spec d'EX-02, les **trois blocs** tels quels, la charte **entière** derrière, puis une phrase : « Génère l'écran décrit par ces blocs. Applique la charte à la lettre : couleurs, tailles, espacements, composants autorisés, rien d'autre. » Vous notez l'état du compte avant de cliquer, et vous générez dans Stitch.
 
